@@ -1,15 +1,21 @@
 package dev.kevin.kevhuit.domain.campaign
 
-import dev.kevin.kevhuit.domain.generator.GenParams
-import dev.kevin.kevhuit.domain.generator.LevelGenerator
-import dev.kevin.kevhuit.domain.model.Level
+import dev.kevin.kevhuit.domain.model.Opponent
+import dev.kevin.kevhuit.domain.model.RuleSet
+import dev.kevin.kevhuit.domain.model.TableConfig
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/**
+ * Le défi du jour : une donne par jour, la même pour tout le monde (la graine vient du jour), toutes
+ * les règles, trois adversaires. La graine retenue est la première du jour dont la donne se gagne.
+ */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    val OPPONENTS = listOf(Opponent.MOUSSA, Opponent.FANTA, Opponent.KOFI)
+    const val HAND = 7
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun config(day: Long): TableConfig {
+        val build = { seed: Long -> TableConfig(Campaign.seats(OPPONENTS), RuleSet.ALL, HAND, seed) }
+        return build(Verifier.firstWinnable(DAY_SEED + day * DAY_STRIDE, build = build))
+    }
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(
@@ -31,4 +37,5 @@ object Daily {
     ): Int = if (day - lastDay <= 1) streak else 0
 
     private const val DAY_SEED = 500_000L
+    private const val DAY_STRIDE = 64L
 }
