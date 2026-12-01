@@ -45,7 +45,7 @@ class DealTest {
     }
 
     @Test
-    fun `meme graine meme donne, autre graine autre donne`() {
+    fun `meme graine meme donne - autre graine autre donne`() {
         assertEquals(Deal.deck(config(42)), Deal.deck(config(42)))
         assertNotEquals(Deal.deck(config(42)), Deal.deck(config(43)))
         assertEquals(Deal.fingerprint(config(42)), Deal.fingerprint(config(42)))

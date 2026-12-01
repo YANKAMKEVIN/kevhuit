@@ -80,7 +80,7 @@ class UseCasesTest {
     }
 
     @Test
-    fun `la partie libre se garde, se compte et retient ses reglages`() {
+    fun `la partie libre se garde - se compte et retient ses reglages`() {
         val table = SavedTable(TableSetup(), 5, SavedRun(listOf(3)))
         SaveTableUseCase(repo)(table)
         assertEquals(table, progress.table)

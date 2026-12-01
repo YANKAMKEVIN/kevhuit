@@ -18,7 +18,7 @@ class SceneTest {
     private val filler = listOf(card("3", T), card("5", F), card("R", S), card("D", T))
 
     @Test
-    fun `les cartes de la main restent des cibles de 44 dp, sans deborder de l'ecran`() {
+    fun `les cartes de la main restent des cibles de 44 dp - sans deborder de l'ecran`() {
         for ((w, h) in listOf(360f to 608f, 412f to 700f, 320f to 500f)) {
             for (players in 2..4) {
                 val g = TableGeometry(w, h, players, 0, 44f)
@@ -38,7 +38,7 @@ class SceneTest {
     }
 
     @Test
-    fun `chaque adversaire a sa place en haut, le joueur en bas`() {
+    fun `chaque adversaire a sa place en haut - le joueur en bas`() {
         val g = TableGeometry(360f, 600f, 4, 0, 44f)
         val seats = (1..3).map { g.seat(it) }
         assertTrue(seats.zipWithNext().all { (a, b) -> a.x < b.x })
@@ -59,7 +59,7 @@ class SceneTest {
     }
 
     @Test
-    fun `un coup devient une chronologie - la carte vole, puis la pioche, avec ses sons`() {
+    fun `un coup devient une chronologie - la carte vole - puis la pioche - avec ses sons`() {
         val scene = TableScene(Timing())
         val s = rigged(RuleSet.ALL, listOf(listOf(card("8", C), card("4", S), card("6", S)), filler), card("9", T), listOf(card("7", F)))
         val played = s.done(Action.Play(card("8", C), S))
@@ -102,7 +102,7 @@ class SceneTest {
     }
 
     @Test
-    fun `chaque evenement a son effet - penalite, passe, sens, annonce, melange, victoire`() {
+    fun `chaque evenement a son effet - penalite - passe - sens - annonce - melange - victoire`() {
         val scene = TableScene(Timing())
         val s =
             rigged(
@@ -136,7 +136,7 @@ class SceneTest {
     }
 
     @Test
-    fun `une carte refusee tremble un instant, et tout est instantane en mode rapide`() {
+    fun `une carte refusee tremble un instant - et tout est instantane en mode rapide`() {
         val scene = TableScene(Timing())
         scene.shake(card("9", F), 100)
         assertTrue(scene.shaking(card("9", F), 200) in 0f..1f)
@@ -152,7 +152,7 @@ class SceneTest {
     private fun play(card: dev.kevin.kevhuit.domain.model.Card) = Action.Play(card)
 
     @Test
-    fun `la main du joueur est montree triee, et la carte piochee y trouve sa place`() {
+    fun `la main du joueur est montree triee - et la carte piochee y trouve sa place`() {
         assertEquals(listOf(card("2", C), card("9", C), card("4", S)), HandOrder.of(listOf(card("4", S), card("9", C), card("2", C))))
         val scene = TableScene(Timing())
         val s = rigged(RuleSet.BASE, listOf(listOf(card("4", S), card("9", T)), filler), card("2", F), listOf(card("3", C)))

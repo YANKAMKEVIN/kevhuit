@@ -55,7 +55,7 @@ class AppControllerTest {
     }
 
     @Test
-    fun `chaque temps fort de la table a son bruit, et presque tous leur vibration`() {
+    fun `chaque temps fort de la table a son bruit - et presque tous leur vibration`() {
         CueKind.entries.forEach { feedback.cue(it) }
         feedback.refused()
         feedback.hint()

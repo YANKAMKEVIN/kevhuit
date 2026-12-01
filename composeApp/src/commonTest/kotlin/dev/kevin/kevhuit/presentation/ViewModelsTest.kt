@@ -83,7 +83,7 @@ class ViewModelsTest {
     ) = SetupViewModel(duo, ObserveProgressUseCase(repo), SaveSetupUseCase(repo), seeds, navigator)
 
     @Test
-    fun `l'accueil d'un nouveau joueur propose le defi 1, annonce le 8 et ferme le defi du jour`() =
+    fun `l'accueil d'un nouveau joueur propose le defi 1 - annonce le 8 et ferme le defi du jour`() =
         withMain {
             val vm = home(FakeProgressRepository())
             val s = vm.state.value
@@ -107,7 +107,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `l'accueil suit la progression - donne en cours, etoiles, coffre, regle qui vient et serie`() =
+    fun `l'accueil suit la progression - donne en cours - etoiles - coffre - regle qui vient et serie`() =
         withMain {
             val repo =
                 FakeProgressRepository(
@@ -174,7 +174,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `le carnet tamponne les etapes finies, ouvre les dos gagnes et compte les parties libres`() =
+    fun `le carnet tamponne les etapes finies - ouvre les dos gagnes et compte les parties libres`() =
         withMain {
             val repo =
                 FakeProgressRepository(
@@ -214,7 +214,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `gagner le defi 1 en posant le 7 de cauri, puis suivant ouvre le defi 2 a la place`() =
+    fun `gagner le defi 1 en posant le 7 de cauri - puis suivant ouvre le defi 2 a la place`() =
         withMain {
             val repo = FakeProgressRepository()
             val sounds = RecordingSounds()
@@ -278,7 +278,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `la partie libre se regle, se distribue et se reprend`() =
+    fun `la partie libre se regle - se distribue et se reprend`() =
         withMain {
             val repo = FakeProgressRepository()
             navigator.open(Route.Setup(duo = false))
@@ -312,7 +312,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `a deux, la table n'a pas besoin d'adversaire et la donne libre perdue ramene a l'accueil`() =
+    fun `a deux - la table n'a pas besoin d'adversaire et la donne libre perdue ramene a l'accueil`() =
         withMain {
             val repo = FakeProgressRepository()
             val vm = setup(repo, duo = true)

@@ -33,7 +33,7 @@ class RulesTest {
     ) = assertIs<Outcome.Refused>(Rules.apply(s, action)).reason
 
     @Test
-    fun `on pose la meme couleur ou la meme valeur, rien d'autre`() {
+    fun `on pose la meme couleur ou la meme valeur - rien d'autre`() {
         val s = rigged(RuleSet.BASE, listOf(listOf(card("7", C), card("4", S), card("9", F)), filler), card("4", C))
         assertEquals(setOf(card("7", C), card("4", S)), Rules.playable(s).toSet())
         assertEquals(Refusal.NO_MATCH, refusal(s, play(card("9", F))))
@@ -87,7 +87,7 @@ class RulesTest {
     }
 
     @Test
-    fun `le 8 va sur tout et demande une couleur, sauf en derniere carte`() {
+    fun `le 8 va sur tout et demande une couleur - sauf en derniere carte`() {
         val rules = RuleSet.of(Rule.HUIT)
         val s = rigged(rules, listOf(listOf(card("8", C), card("4", S)), filler), card("6", T))
         assertEquals(listOf(card("8", C)), Rules.playable(s))
@@ -106,7 +106,7 @@ class RulesTest {
     }
 
     @Test
-    fun `le 2 fait piocher le suivant, qui peut renvoyer avec un 2`() {
+    fun `le 2 fait piocher le suivant - qui peut renvoyer avec un 2`() {
         val rules = RuleSet.of(Rule.DEUX)
         val s =
             rigged(
@@ -166,7 +166,7 @@ class RulesTest {
     }
 
     @Test
-    fun `une pioche vide se refait avec la defausse, melangee avec sa propre graine`() {
+    fun `une pioche vide se refait avec la defausse - melangee avec sa propre graine`() {
         val s = rigged(RuleSet.BASE, listOf(listOf(card("9", S)), filler), card("6", F))
         val empty = s.copy(pile = emptyList(), discard = listOf(card("3", C), card("4", C), card("6", F)))
         val r = empty.done(Action.Draw)

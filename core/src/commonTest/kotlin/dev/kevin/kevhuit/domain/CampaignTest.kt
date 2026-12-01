@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
 
 class CampaignTest {
     @Test
-    fun `chacun des 60 defis se gagne, avec la difficulte voulue`() {
+    fun `chacun des 60 defis se gagne - avec la difficulte voulue`() {
         for (n in 1..Campaign.LEVELS) {
             val c = Campaign.challenge(n)
             assertEquals(n, c.number)
@@ -33,7 +33,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `la difficulte monte - plus d'adversaires, plus forts, plus de regles`() {
+    fun `la difficulte monte - plus d'adversaires - plus forts - plus de regles`() {
         val players = (1..Campaign.LEVELS).map { Campaign.challenge(it).config.players }
         assertEquals(2, players.first())
         assertEquals(4, players.last())
@@ -46,7 +46,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `les regles arrivent une a une, annoncees a l'avance`() {
+    fun `les regles arrivent une a une - annoncees a l'avance`() {
         assertEquals(RuleSet.BASE, Campaign.rulesAt(10))
         assertEquals(RuleSet.of(Rule.HUIT), Campaign.rulesAt(11))
         assertEquals(RuleSet.ALL, Campaign.rulesAt(51))
@@ -112,7 +112,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `apres la campagne et chaque jour, une donne gagnable`() {
+    fun `apres la campagne et chaque jour - une donne gagnable`() {
         val endless = Campaign.challenge(Campaign.LEVELS + 3)
         assertEquals(4, endless.config.players)
         assertTrue(Verifier.humanWins(endless.config))
@@ -122,7 +122,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `la serie du jour avance, tient et retombe`() {
+    fun `la serie du jour avance - tient et retombe`() {
         assertEquals(4, Daily.nextStreak(11, 10, 3))
         assertEquals(3, Daily.nextStreak(10, 10, 3))
         assertEquals(1, Daily.nextStreak(15, 10, 3))

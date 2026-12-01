@@ -53,7 +53,7 @@ class MatchTest {
     }
 
     @Test
-    fun `une partie reprise a partir de sa sauvegarde est identique, a la carte pres`() {
+    fun `une partie reprise a partir de sa sauvegarde est identique - a la carte pres`() {
         val config = Campaign.challenge(57).config
         val live = Match(config)
         repeat(6) {
@@ -81,7 +81,7 @@ class MatchTest {
     }
 
     @Test
-    fun `hors de son tour on ne joue pas, et les adversaires jouent seuls`() {
+    fun `hors de son tour on ne joue pas - et les adversaires jouent seuls`() {
         val m = Match(FreeTable.config(TableSetup(), 11))
         m.human(Action.Draw)
         if (!m.isHumanTurn && !m.isOver) {

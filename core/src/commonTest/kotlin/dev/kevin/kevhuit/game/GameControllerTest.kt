@@ -174,7 +174,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `le 8 ouvre le choix de la couleur, montre la bonne, et se referme si on change d'avis`() =
+    fun `le 8 ouvre le choix de la couleur - montre la bonne - et se referme si on change d'avis`() =
         runTest {
             val c = controller(GameMode.Challenge(11))
             send(c, GameEvent.CardTapped(card("8", C)))
@@ -220,7 +220,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `pause, indice explique, puis la partie reprend la ou elle en etait`() =
+    fun `pause - indice explique - puis la partie reprend la ou elle en etait`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 12, stars = List(11) { 3 }))
             val c = controller(GameMode.Challenge(12), repo)
@@ -294,7 +294,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `a deux sur le meme ecran, on se passe le telephone sans voir la main de l'autre`() =
+    fun `a deux sur le meme ecran - on se passe le telephone sans voir la main de l'autre`() =
         runTest {
             val repo = FakeProgressRepository()
             val mode = GameMode.Table(TableSetup.DUO, 31)
@@ -332,7 +332,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `une partie libre se compte, gagnee ou perdue`() =
+    fun `une partie libre se compte - gagnee ou perdue`() =
         runTest {
             val repo = FakeProgressRepository()
             val c = controller(GameMode.Table(TableSetup(listOf(Opponent.AWA)), 5), repo)
