@@ -19,7 +19,11 @@ object FreeTable {
     /** Le réglage, rendu valide : 2 à 4 joueurs, adversaires distincts, taille de main bornée. */
     fun normalize(setup: TableSetup): TableSetup {
         val max = Campaign.MAX_OPPONENTS - if (setup.duo) 1 else 0
-        var opponents = setup.opponents.distinct().sortedBy { it.ordinal }.take(max)
+        var opponents =
+            setup.opponents
+                .distinct()
+                .sortedBy { it.ordinal }
+                .take(max)
         if (!setup.duo && opponents.isEmpty()) opponents = listOf(Opponent.AWA)
         return setup.copy(opponents = opponents, handSize = setup.handSize.coerceIn(TableSetup.MIN_HAND, TableSetup.MAX_HAND))
     }

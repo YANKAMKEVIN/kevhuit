@@ -46,7 +46,8 @@ object Tutorials {
         suit: Suit,
     ) = Card(suit, rank)
 
-    private val awaHand = listOf(c(Rank.TROIS, Suit.TAMBOUR), c(Rank.CINQ, Suit.CAURI), c(Rank.ROI, Suit.SOLEIL), c(Rank.DAME, Suit.TAMBOUR))
+    private val awaHand =
+        listOf(c(Rank.TROIS, Suit.TAMBOUR), c(Rank.CINQ, Suit.CAURI), c(Rank.ROI, Suit.SOLEIL), c(Rank.DAME, Suit.TAMBOUR))
 
     val BY_NUMBER: Map<Int, Tutorial> =
         mapOf(
@@ -78,7 +79,12 @@ object Tutorials {
                     Rig(
                         listOf(
                             listOf(c(Rank.HUIT, Suit.CAURI), c(Rank.QUATRE, Suit.SOLEIL)),
-                            listOf(c(Rank.TROIS, Suit.TAMBOUR), c(Rank.CINQ, Suit.CAURI), c(Rank.DAME, Suit.TAMBOUR), c(Rank.DIX, Suit.FEUILLE)),
+                            listOf(
+                                c(Rank.TROIS, Suit.TAMBOUR),
+                                c(Rank.CINQ, Suit.CAURI),
+                                c(Rank.DAME, Suit.TAMBOUR),
+                                c(Rank.DIX, Suit.FEUILLE),
+                            ),
                         ),
                         c(Rank.SIX, Suit.TAMBOUR),
                         listOf(c(Rank.SEPT, Suit.CAURI)),
@@ -113,8 +119,18 @@ object Tutorials {
                     Rig(
                         listOf(
                             listOf(c(Rank.AS, Suit.CAURI), c(Rank.SIX, Suit.CAURI)),
-                            listOf(c(Rank.QUATRE, Suit.FEUILLE), c(Rank.SEPT, Suit.SOLEIL), c(Rank.DIX, Suit.TAMBOUR), c(Rank.CINQ, Suit.SOLEIL)),
-                            listOf(c(Rank.TROIS, Suit.TAMBOUR), c(Rank.CINQ, Suit.FEUILLE), c(Rank.ROI, Suit.SOLEIL), c(Rank.NEUF, Suit.SOLEIL)),
+                            listOf(
+                                c(Rank.QUATRE, Suit.FEUILLE),
+                                c(Rank.SEPT, Suit.SOLEIL),
+                                c(Rank.DIX, Suit.TAMBOUR),
+                                c(Rank.CINQ, Suit.SOLEIL),
+                            ),
+                            listOf(
+                                c(Rank.TROIS, Suit.TAMBOUR),
+                                c(Rank.CINQ, Suit.FEUILLE),
+                                c(Rank.ROI, Suit.SOLEIL),
+                                c(Rank.NEUF, Suit.SOLEIL),
+                            ),
                         ),
                         c(Rank.DIX, Suit.CAURI),
                         listOf(c(Rank.QUATRE, Suit.TAMBOUR), c(Rank.NEUF, Suit.FEUILLE)),
@@ -129,9 +145,24 @@ object Tutorials {
                     Rig(
                         listOf(
                             listOf(c(Rank.CINQ, Suit.TAMBOUR), c(Rank.ROI, Suit.TAMBOUR)),
-                            listOf(c(Rank.TROIS, Suit.CAURI), c(Rank.SIX, Suit.FEUILLE), c(Rank.DAME, Suit.SOLEIL), c(Rank.QUATRE, Suit.CAURI)),
-                            listOf(c(Rank.DIX, Suit.SOLEIL), c(Rank.TROIS, Suit.FEUILLE), c(Rank.SIX, Suit.CAURI), c(Rank.DAME, Suit.CAURI)),
-                            listOf(c(Rank.QUATRE, Suit.SOLEIL), c(Rank.SEPT, Suit.CAURI), c(Rank.DIX, Suit.FEUILLE), c(Rank.ROI, Suit.CAURI)),
+                            listOf(
+                                c(Rank.TROIS, Suit.CAURI),
+                                c(Rank.SIX, Suit.FEUILLE),
+                                c(Rank.DAME, Suit.SOLEIL),
+                                c(Rank.QUATRE, Suit.CAURI),
+                            ),
+                            listOf(
+                                c(Rank.DIX, Suit.SOLEIL),
+                                c(Rank.TROIS, Suit.FEUILLE),
+                                c(Rank.SIX, Suit.CAURI),
+                                c(Rank.DAME, Suit.CAURI),
+                            ),
+                            listOf(
+                                c(Rank.QUATRE, Suit.SOLEIL),
+                                c(Rank.SEPT, Suit.CAURI),
+                                c(Rank.DIX, Suit.FEUILLE),
+                                c(Rank.NEUF, Suit.CAURI),
+                            ),
                         ),
                         c(Rank.NEUF, Suit.TAMBOUR),
                         listOf(c(Rank.SIX, Suit.SOLEIL), c(Rank.QUATRE, Suit.FEUILLE), c(Rank.TROIS, Suit.SOLEIL)),

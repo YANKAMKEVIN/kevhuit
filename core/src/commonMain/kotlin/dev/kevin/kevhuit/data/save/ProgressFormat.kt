@@ -75,7 +75,9 @@ object ProgressFormat : SaveFormat<Progress> {
                     haptics = Lenient.bool(settings?.get("haptics"), defaults.settings.haptics),
                 ),
             writes = Lenient.int(raw["writes"], 0, MAX_WRITES, 0),
-        ).let { p -> p.copy(tableWins = p.tableWins.coerceAtMost(p.tablePlayed)) }
+        ).let { p ->
+            p.copy(tableWins = p.tableWins.coerceAtMost(p.tablePlayed), back = p.back.coerceAtMost(FreeTable.backsOpen(p.won) - 1))
+        }
     }
 
     private fun run(e: JsonElement?): SavedRun? {
@@ -84,8 +86,9 @@ object ProgressFormat : SaveFormat<Progress> {
             (o["actions"] as? JsonArray)?.mapNotNull { a ->
                 Lenient.integer(a)?.toInt()?.takeIf { ActionCodec.decode(it) != null }
             }
-        if (actions.isNullOrEmpty() || actions.size > MAX_ACTIONS) return null
-        return SavedRun(actions, Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt())
+        val hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt()
+        if (actions == null || actions.size > MAX_ACTIONS || (actions.isEmpty() && hints == 0)) return null
+        return SavedRun(actions, hints)
     }
 
     private fun setup(

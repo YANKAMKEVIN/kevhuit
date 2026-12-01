@@ -21,7 +21,16 @@ class ObserveProgressUseCase(
 class SaveRunUseCase(
     private val repository: ProgressRepository,
 ) {
-    operator fun invoke(run: SavedRun?): Boolean = repository.update { it.copy(run = run?.takeIf { r -> r.actions.isNotEmpty() }) }
+    operator fun invoke(run: SavedRun?): Boolean =
+        repository.update {
+            it.copy(
+                run =
+                    run?.takeIf { r ->
+                        r.actions.isNotEmpty() ||
+                            r.hints > 0
+                    },
+            )
+        }
 }
 
 /** Garde la partie en cours du défi du jour. */
@@ -33,7 +42,7 @@ class SaveDailyRunUseCase(
         run: SavedRun?,
     ): Boolean =
         repository.update {
-            it.copy(daily = it.daily.copy(runDay = day, run = run?.takeIf { r -> r.actions.isNotEmpty() }))
+            it.copy(daily = it.daily.copy(runDay = day, run = run?.takeIf { r -> r.actions.isNotEmpty() || r.hints > 0 }))
         }
 }
 
@@ -41,7 +50,16 @@ class SaveDailyRunUseCase(
 class SaveTableUseCase(
     private val repository: ProgressRepository,
 ) {
-    operator fun invoke(table: SavedTable?): Boolean = repository.update { it.copy(table = table?.takeIf { t -> t.run.actions.isNotEmpty() }) }
+    operator fun invoke(table: SavedTable?): Boolean =
+        repository.update {
+            it.copy(
+                table =
+                    table?.takeIf { t ->
+                        t.run.actions.isNotEmpty() ||
+                            t.run.hints > 0
+                    },
+            )
+        }
 }
 
 /** Victoire sur le défi [level] de la campagne : étoiles enregistrées, défi suivant ouvert. */
