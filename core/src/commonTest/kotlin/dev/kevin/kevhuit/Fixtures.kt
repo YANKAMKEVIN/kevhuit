@@ -1,13 +1,19 @@
 package dev.kevin.kevhuit
 
-import dev.kevin.kevhuit.domain.model.Bus
-import dev.kevin.kevhuit.domain.model.Dest
-import dev.kevin.kevhuit.domain.model.Dir
-import dev.kevin.kevhuit.domain.model.GameState
-import dev.kevin.kevhuit.domain.model.Level
-import dev.kevin.kevhuit.domain.model.MoveResult
+import dev.kevin.kevhuit.domain.model.Action
+import dev.kevin.kevhuit.domain.model.Card
+import dev.kevin.kevhuit.domain.model.Opponent
+import dev.kevin.kevhuit.domain.model.Outcome
 import dev.kevin.kevhuit.domain.model.Progress
+import dev.kevin.kevhuit.domain.model.Rank
+import dev.kevin.kevhuit.domain.model.Rig
+import dev.kevin.kevhuit.domain.model.RuleSet
+import dev.kevin.kevhuit.domain.model.Seat
+import dev.kevin.kevhuit.domain.model.Suit
+import dev.kevin.kevhuit.domain.model.TableConfig
+import dev.kevin.kevhuit.domain.model.TableState
 import dev.kevin.kevhuit.domain.repository.ProgressRepository
+import dev.kevin.kevhuit.domain.rules.Deal
 import dev.kevin.kevhuit.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,35 +36,32 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+/** Raccourci : `card("7", Suit.CAURI)`. */
+fun card(
+    rank: String,
+    suit: Suit,
+): Card = Card(suit, Rank.entries.first { it.short == rank })
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+val C = Suit.CAURI
+val T = Suit.TAMBOUR
+val F = Suit.FEUILLE
+val S = Suit.SOLEIL
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+/** Une donne arrangée : mains et carte visible imposées, pioche dans l'ordre donné. */
+fun rigged(
+    rules: RuleSet,
+    hands: List<List<Card>>,
+    top: Card,
+    pile: List<Card> = emptyList(),
+    seed: Long = 1,
+    bots: List<Opponent> = List(hands.size - 1) { Opponent.AWA },
+): TableState {
+    val seats = listOf<Seat>(Seat.Human()) + bots.map { Seat.Bot(it) }
+    return Deal.initial(TableConfig(seats, rules, 0, seed, Rig(hands, top, pile)))
+}
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+fun TableState.done(action: Action): Outcome.Done = Rules.apply(this, action) as Outcome.Done
 
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+fun TableState.then(action: Action): TableState = done(action).state
+
+fun play(card: Card) = Action.Play(card)

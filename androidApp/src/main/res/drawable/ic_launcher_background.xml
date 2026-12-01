@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fond de l'icône : le turquoise du jeu, plus clair derrière Zémi. -->
+<!-- Fond de l'icône : le violet d'action du jeu, plus clair derrière Margo. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <gradient
-        android:centerColor="#3CC9B8"
+        android:centerColor="#A564C4"
         android:centerX="0.5"
         android:centerY="0.42"
-        android:endColor="#0E9384"
+        android:endColor="#7E3AA0"
         android:gradientRadius="76dp"
-        android:startColor="#3CC9B8"
+        android:startColor="#A564C4"
         android:type="radial" />
 </shape>
