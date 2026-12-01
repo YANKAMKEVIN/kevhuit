@@ -111,7 +111,7 @@ class TableScene(
             when (event) {
                 is TableEvent.Played -> {
                     val hand = hands[event.seat]
-                    val index = hand.indexOf(event.card).coerceAtLeast(0)
+                    val index = slot(hand, event.card, event.seat == viewer)
                     hand.remove(event.card)
                     flights += Flight(event.card, Spot.Hand(event.seat, index), Spot.Discard, t, timing.playMs, faceUp = true)
                     cues += Cue(t, CueKind.PLAY)
@@ -129,8 +129,9 @@ class TableScene(
                     val hand = hands[event.seat]
                     event.cards.forEachIndexed { i, card ->
                         val at = t + i * timing.drawGapMs
-                        flights += Flight(card, Spot.Pile, Spot.Hand(event.seat, hand.size), at, timing.drawMs, event.seat == viewer)
+                        val mine = event.seat == viewer
                         hand += card
+                        flights += Flight(card, Spot.Pile, Spot.Hand(event.seat, slot(hand, card, mine)), at, timing.drawMs, mine)
                         cues += Cue(at, CueKind.DRAW)
                     }
                     t += (event.cards.size - 1).coerceAtLeast(0) * timing.drawGapMs + timing.drawMs
@@ -162,6 +163,13 @@ class TableScene(
         bursts.forEach { settle(it.start + it.duration) }
         return cues
     }
+
+    /** Rang d'une carte dans la main telle qu'elle est montrée (triée pour le joueur du bas). */
+    private fun slot(
+        hand: List<Card>,
+        card: Card,
+        sorted: Boolean,
+    ): Int = (if (sorted) HandOrder.of(hand) else hand).indexOf(card).coerceAtLeast(0)
 
     /** La carte [card] refusée tremble à l'instant [now]. */
     fun shake(
@@ -213,4 +221,9 @@ class TableScene(
     private companion object {
         const val PAST = Long.MIN_VALUE / 4
     }
+}
+
+/** Ordre d'affichage de la main du joueur : par enseigne, puis de l'as au roi. */
+object HandOrder {
+    fun of(hand: List<Card>): List<Card> = hand.sortedWith(compareBy({ it.suit.ordinal }, { it.rank.ordinal }))
 }

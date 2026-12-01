@@ -4,6 +4,7 @@ import dev.kevin.kevhuit.data.repository.ProgressRepositoryImpl
 import dev.kevin.kevhuit.data.repository.SAVE_KEY
 import dev.kevin.kevhuit.data.save.ProgressFormat
 import dev.kevin.kevhuit.data.time.SystemCalendar
+import dev.kevin.kevhuit.data.time.SystemWallClock
 import dev.kevin.kevhuit.domain.model.DailyProgress
 import dev.kevin.kevhuit.domain.model.GameSettings
 import dev.kevin.kevhuit.domain.model.Opponent
@@ -153,5 +154,6 @@ class SaveTest {
     fun `le calendrier du telephone donne un jour plausible`() {
         // Entre 2025 et 2100, en jours depuis 1970.
         assertTrue(SystemCalendar().today() in 20_000L..47_500L)
+        assertTrue(SystemWallClock().millis() > 1_700_000_000_000L)
     }
 }

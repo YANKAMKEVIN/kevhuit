@@ -7,6 +7,7 @@ import dev.kevin.kevhuit.domain.model.SavedTable
 import dev.kevin.kevhuit.domain.model.TableSetup
 import dev.kevin.kevhuit.domain.session.SavedRun
 import dev.kevin.kevhuit.domain.usecase.ChooseBackUseCase
+import dev.kevin.kevhuit.domain.usecase.NewSeedUseCase
 import dev.kevin.kevhuit.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevhuit.domain.usecase.RecordDailyWinUseCase
 import dev.kevin.kevhuit.domain.usecase.RecordTableUseCase
@@ -128,5 +129,6 @@ class UseCasesTest {
     @Test
     fun `le jour vient du calendrier fourni`() {
         assertEquals(20_800L, TodayUseCase { 20_800L }())
+        assertEquals(123_456L, NewSeedUseCase { 5_000_123_456L }())
     }
 }

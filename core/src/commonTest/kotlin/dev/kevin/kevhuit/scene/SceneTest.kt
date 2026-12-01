@@ -150,4 +150,20 @@ class SceneTest {
     }
 
     private fun play(card: dev.kevin.kevhuit.domain.model.Card) = Action.Play(card)
+
+    @Test
+    fun `la main du joueur est montree triee, et la carte piochee y trouve sa place`() {
+        assertEquals(listOf(card("2", C), card("9", C), card("4", S)), HandOrder.of(listOf(card("4", S), card("9", C), card("2", C))))
+        val scene = TableScene(Timing())
+        val s = rigged(RuleSet.BASE, listOf(listOf(card("4", S), card("9", T)), filler), card("2", F), listOf(card("3", C)))
+        val drew = s.done(Action.Draw)
+        scene.apply(s, drew.events, 0, viewer = 0)
+        assertEquals(
+            Spot.Hand(0, 0),
+            scene
+                .flying(0)
+                .single()
+                .flight.to,
+        )
+    }
 }

@@ -1,10 +1,10 @@
 package dev.kevin.kevhuit.ui
 
 import androidx.compose.ui.graphics.Color
-import dev.kevin.kevhuit.domain.model.Dest
-import dev.kevin.kevhuit.ui.theme.GareColors
+import dev.kevin.kevhuit.domain.model.Suit
+import dev.kevin.kevhuit.ui.theme.MaquisColors
 import dev.kevin.kevhuit.ui.theme.colors
-import dev.kevin.kevhuit.ui.theme.glyph
+import dev.kevin.kevhuit.ui.theme.edge
 import kotlin.math.cbrt
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -12,8 +12,9 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
- * La palette est vérifiée, pas supposée : contraste des textes (WCAG), lisibilité des pictogrammes,
- * et destinations qui restent distinctes pour les trois daltonismes (simulation de Machado, 2009).
+ * La palette est vérifiée, pas supposée : contraste des textes (WCAG), lisibilité des symboles et des
+ * valeurs sur la carte blanche, et enseignes qui restent distinctes pour les trois daltonismes
+ * (simulation de Machado, 2009).
  */
 class PaletteTest {
     private fun linear(c: Float): Double = if (c <= 0.04045f) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
@@ -55,15 +56,19 @@ class PaletteTest {
     fun `les textes ont un contraste suffisant sur leurs fonds`() {
         val pairs =
             listOf(
-                "encre sur papier" to (GareColors.Ink to GareColors.Paper),
-                "encre sur sable" to (GareColors.Ink to GareColors.Sand),
-                "encre sur sable fonce" to (GareColors.Ink to GareColors.SandDeep),
-                "encre sur jaune" to (GareColors.Ink to GareColors.Sun),
-                "encre douce sur papier" to (GareColors.InkSoft to GareColors.Paper),
-                "encre douce sur sable" to (GareColors.InkSoft to GareColors.Sand),
-                "encre douce sur sable fonce" to (GareColors.InkSoft to GareColors.SandDeep),
-                "blanc sur son contour de bouton" to (GareColors.White to GareColors.ActionDeep),
-                "blanc sur le voile" to (GareColors.White to Color(0xFF2A1608)),
+                "encre sur papier" to (MaquisColors.Ink to MaquisColors.Paper),
+                "encre sur sable" to (MaquisColors.Ink to MaquisColors.Sand),
+                "encre sur sable fonce" to (MaquisColors.Ink to MaquisColors.SandDeep),
+                "encre sur jaune" to (MaquisColors.Ink to MaquisColors.Sun),
+                "encre douce sur papier" to (MaquisColors.InkSoft to MaquisColors.Paper),
+                "encre douce sur sable" to (MaquisColors.InkSoft to MaquisColors.Sand),
+                "encre douce sur sable fonce" to (MaquisColors.InkSoft to MaquisColors.SandDeep),
+                "blanc sur son contour de bouton" to (MaquisColors.White to MaquisColors.ActionDeep),
+                "blanc sur le voile" to (MaquisColors.White to Color(0xFF2A1608)),
+                "encre sur la natte" to (MaquisColors.Ink to MaquisColors.Mat),
+                "blanc sur la bulle d'annonce" to (MaquisColors.White to MaquisColors.Action),
+                "blanc sur la pastille de penalite" to (MaquisColors.White to MaquisColors.Danger),
+                "blanc sur la bulle de passe" to (MaquisColors.White to MaquisColors.InkSoft),
             )
         pairs.forEach { (name, colors) ->
             val ratio = contrast(colors.first, colors.second)
@@ -72,42 +77,39 @@ class PaletteTest {
     }
 
     @Test
-    fun `chaque pictogramme se lit sur sa couleur et sur sa pastille blanche`() {
-        Dest.entries.forEach { dest ->
-            val onColor = contrast(dest.glyph, dest.colors.main)
-            val onBadge = contrast(dest.colors.dark, GareColors.White)
-            assertTrue(onColor >= GLYPH_CONTRAST, "$dest sur sa couleur : $onColor")
-            assertTrue(onBadge >= GLYPH_CONTRAST, "$dest sur sa pastille : $onBadge")
+    fun `valeurs et symboles se lisent sur la carte blanche`() {
+        Suit.entries.forEach { suit ->
+            val value = contrast(suit.colors.dark, MaquisColors.CardFace)
+            val symbol = contrast(suit.edge, MaquisColors.CardFace)
+            assertTrue(value >= TEXT_CONTRAST, "valeur $suit : $value")
+            assertTrue(symbol >= SYMBOL_CONTRAST, "symbole $suit : $symbol")
         }
     }
 
     @Test
-    fun `les destinations restent distinctes pour les trois daltonismes`() {
+    fun `les enseignes restent distinctes pour les trois daltonismes`() {
         val views = mapOf("vision courante" to NORMAL, "protanopie" to PROTAN, "deuteranopie" to DEUTAN, "tritanopie" to TRITAN)
         views.forEach { (view, matrix) ->
-            val seen = Dest.entries.associateWith { lab(simulate(it.colors.main, matrix)) }
-            for (a in Dest.entries) {
-                for (b in Dest.entries) {
+            val seen = Suit.entries.associateWith { lab(simulate(it.colors.main, matrix)) }
+            for (a in Suit.entries) {
+                for (b in Suit.entries) {
                     if (a.ordinal < b.ordinal) {
                         val d = distance(seen.getValue(a), seen.getValue(b))
                         assertTrue(d >= MIN_DISTANCE, "$view : $a et $b trop proches ($d)")
                     }
                 }
             }
-        }
-    }
-
-    @Test
-    fun `aucune destination ne ressemble a la couleur d'action`() {
-        Dest.entries.forEach { dest ->
-            val d = distance(lab(rgb(dest.colors.main)), lab(rgb(GareColors.Action)))
-            assertTrue(d >= MIN_DISTANCE, "$dest trop proche du turquoise ($d)")
+            val action = lab(simulate(MaquisColors.Action, matrix))
+            Suit.entries.forEach { suit ->
+                val d = distance(seen.getValue(suit), action)
+                assertTrue(d >= MIN_DISTANCE, "$view : $suit trop proche du violet d'action ($d)")
+            }
         }
     }
 
     private companion object {
         const val TEXT_CONTRAST = 4.5
-        const val GLYPH_CONTRAST = 3.0
+        const val SYMBOL_CONTRAST = 3.0
 
         /** Écart de couleur (ΔE 1976) en dessous duquel deux teintes se confondent d'un coup d'œil. */
         const val MIN_DISTANCE = 12.0

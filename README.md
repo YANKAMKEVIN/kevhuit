@@ -1,28 +1,38 @@
 # Huit du maquis (kevhuit)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Le « 8 américain » des cours et des grins d'Afrique de l'Ouest, en solo contre quatre voisins ou à deux
+sur le même téléphone. On pose une carte de la même couleur ou de la même valeur que celle du dessus,
+sinon on pioche ; le premier qui vide sa main gagne. Les règles qui pimentent la table (le 8 qui change
+la couleur, le 2 qui fait piocher, le valet qui saute, l'as qui inverse, l'annonce « Dernière ! »)
+s'activent une à une, au fil de la campagne ou à la carte dans la partie libre.
 
-« Huit du maquis » est un nom de travail : le nom public et l'icône restent à choisir.
+« Huit du maquis » est un nom de travail : le nom public reste à choisir.
 
 **Android** : [télécharger la dernière version](https://github.com/YANKAMKEVIN/kevhuit/releases/latest/download/kevhuit.apk)
 
 ## Le parti pris
 
-Le genre est dominé par des jeux bien faits mais plombés par la publicité. Celui-ci est aussi soigné
-et plus juste :
+- aucune publicité, aucun achat, pas de vies, pas d'attente, pas de compte, pas de connexion ;
+- le premier défi se gagne en un geste : poser la carte que montre la main fantôme ;
+- l'indice est gratuit et dit le coup **et** pourquoi ; un coup refusé dit ce qui était attendu ;
+- un échec explique la règle qui a manqué et la donne se rejoue d'un toucher ;
+- chaque donne est reproductible : sa graine est affichée, on peut la rejouer à l'identique ;
+- la couleur n'est jamais seule : chaque famille a son symbole (cauri, tambour, feuille, soleil) et la
+  palette est vérifiée pour les trois daltonismes.
 
-- aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
-- annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+Contenu :
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+- une campagne de 60 défis en 6 étapes de 10 (La cour, Le marché, Le grin du soir, Le maquis, La fête
+  du quartier, Le grand tournoi) ; chaque étape introduit une règle, annoncée à l'avance, avec un
+  tutoriel d'un seul geste ; des défis sans fin ensuite ;
+- quatre adversaires de force croissante : Awa (hasard pondéré), Moussa (pressé), Tantie Fanta (garde
+  ses 8, attaque qui va gagner) et le doyen Kofi (compte les cartes) ;
+- le défi du jour (le même pour tous, toujours gagnable, toutes les règles) et sa série ;
+- un coffre toutes les 10 victoires, qui ouvre un nouveau dos de cartes en pagne (7 en tout) ;
+- la partie libre (2 à 4 joueurs, règles et taille de main au choix) et la partie à deux sur le même
+  écran, avec un écran de passage qui cache la main de l'autre.
+
+Margo, le margouillat des murs de la cour, est la mascotte : il réagit aux victoires et aux échecs.
 
 ## Architecture
 
@@ -32,26 +42,28 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 | --- | --- |
 | `kit:core` | Socle réutilisable, Kotlin pur : hasard reproductible, sauvegarde versionnée, pile d'écrans |
 | `kit:ui` | Socle réutilisable, Compose : vibrations, sons, stockage, retour, veille |
-| `core` | Le jeu en Kotlin pur : règles, solveur, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
+| `core` | Le jeu en Kotlin pur : cartes, règles activables, donne à graine, adversaires, conseiller, campagne, défi du jour, sauvegarde, scène animée |
 | `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée |
 | `androidApp` | Coquille Android |
 | `iosApp` | Coquille iOS (projet Xcode généré par XcodeGen) |
 
 Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
 en Kotlin pur que l'écran lit à chaque image : le plateau ne redessine que pendant une animation.
-Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
+Une donne est entièrement déterminée par sa configuration (places, règles, taille de main, graine) :
+elle se rejoue coup pour coup, ce qui sert à la reprise après fermeture et aux tests. Les 60 défis et
+le défi du jour sont vérifiés gagnables dans les tests (joués par le conseiller).
 
 ## Commandes
 
 ```bash
 ./gradlew ktlintCheck detekt                       # style et analyse
-./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, solveur, campagne, sauvegarde, scène)
+./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, donne, IA, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
 ./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau
 ./gradlew :androidApp:assembleDebug                # APK de développement
 python3 outils/sons.py                             # régénère la banque de sons (synthèse, déterministe)
-python3 outils/icone.py                            # régénère icônes et écrans de démarrage
+python3 outils/icone.py                            # régénère icônes (Margo et son 8), variante de fin d'année
 ```
 
 Sans SDK Android, seuls `kit:core` et `core` sont inclus : ils se compilent et se testent partout.
@@ -71,5 +83,5 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
-le jeu, par synthèse et dessin en code.
+Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône, cartes, dos et illustrations créés
+pour le jeu, par synthèse et dessin en code.

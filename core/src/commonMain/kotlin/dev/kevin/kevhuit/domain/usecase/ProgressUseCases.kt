@@ -8,6 +8,7 @@ import dev.kevin.kevhuit.domain.model.SavedTable
 import dev.kevin.kevhuit.domain.model.TableSetup
 import dev.kevin.kevhuit.domain.repository.Calendar
 import dev.kevin.kevhuit.domain.repository.ProgressRepository
+import dev.kevin.kevhuit.domain.repository.WallClock
 import dev.kevin.kevhuit.domain.session.SavedRun
 import kotlinx.coroutines.flow.StateFlow
 
@@ -141,4 +142,11 @@ class TodayUseCase(
     private val calendar: Calendar,
 ) {
     operator fun invoke(): Long = calendar.today()
+}
+
+/** Graine d'une nouvelle donne libre (affichée en fin de partie, elle permet de la rejouer). */
+class NewSeedUseCase(
+    private val clock: WallClock,
+) {
+    operator fun invoke(): Long = FreeTable.freshSeed(clock.millis())
 }

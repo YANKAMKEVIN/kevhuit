@@ -1,21 +1,34 @@
 package dev.kevin.kevhuit.presentation
 
 import dev.kevin.kevhuit.domain.campaign.Campaign
+import dev.kevin.kevhuit.domain.model.Card
 import dev.kevin.kevhuit.domain.model.DailyProgress
+import dev.kevin.kevhuit.domain.model.Opponent
 import dev.kevin.kevhuit.domain.model.Progress
+import dev.kevin.kevhuit.domain.model.Rank
+import dev.kevin.kevhuit.domain.model.Rule
+import dev.kevin.kevhuit.domain.model.SavedTable
+import dev.kevin.kevhuit.domain.model.Suit
+import dev.kevin.kevhuit.domain.model.TableSetup
 import dev.kevin.kevhuit.domain.repository.Calendar
 import dev.kevin.kevhuit.domain.session.SavedRun
+import dev.kevin.kevhuit.domain.usecase.ChooseBackUseCase
+import dev.kevin.kevhuit.domain.usecase.NewSeedUseCase
 import dev.kevin.kevhuit.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevhuit.domain.usecase.RecordDailyWinUseCase
+import dev.kevin.kevhuit.domain.usecase.RecordTableUseCase
 import dev.kevin.kevhuit.domain.usecase.RecordWinUseCase
 import dev.kevin.kevhuit.domain.usecase.ResetProgressUseCase
 import dev.kevin.kevhuit.domain.usecase.SaveDailyRunUseCase
 import dev.kevin.kevhuit.domain.usecase.SaveRunUseCase
+import dev.kevin.kevhuit.domain.usecase.SaveSetupUseCase
+import dev.kevin.kevhuit.domain.usecase.SaveTableUseCase
 import dev.kevin.kevhuit.domain.usecase.TodayUseCase
 import dev.kevin.kevhuit.domain.usecase.UpdateSettingsUseCase
 import dev.kevin.kevhuit.game.GameDeps
 import dev.kevin.kevhuit.game.GameEvent
 import dev.kevin.kevhuit.game.GameMode
+import dev.kevin.kevhuit.game.GameStore
 import dev.kevin.kevhuit.game.Overlay
 import dev.kevin.kevhuit.presentation.album.AlbumViewModel
 import dev.kevin.kevhuit.presentation.feedback.Sounds
@@ -26,8 +39,9 @@ import dev.kevin.kevhuit.presentation.navigation.AppNavigator
 import dev.kevin.kevhuit.presentation.navigation.Route
 import dev.kevin.kevhuit.presentation.settings.SettingsEvent
 import dev.kevin.kevhuit.presentation.settings.SettingsViewModel
+import dev.kevin.kevhuit.presentation.setup.SetupEvent
+import dev.kevin.kevhuit.presentation.setup.SetupViewModel
 import dev.kevin.kevhuit.scene.Timing
-import kotlinx.coroutines.Dispatchers
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -39,6 +53,7 @@ class ViewModelsTest {
     private val calendar = Calendar { day }
     private val navigator = AppNavigator()
     private val config = AppConfig(fast = true, version = "1.2.3")
+    private val seeds = NewSeedUseCase { 4_242L }
 
     private fun home(repo: FakeProgressRepository) = HomeViewModel(ObserveProgressUseCase(repo), TodayUseCase(calendar), navigator, config)
 
@@ -49,23 +64,26 @@ class ViewModelsTest {
     ): GameViewModel {
         val feedback = feedbackFor(repo, sounds)
         val clock = GameClock()
-        val deps =
-            GameDeps(
-                observeProgress = ObserveProgressUseCase(repo),
-                saveRun = SaveRunUseCase(repo),
-                saveDailyRun = SaveDailyRunUseCase(repo),
-                recordWin = RecordWinUseCase(repo),
-                recordDailyWin = RecordDailyWinUseCase(repo),
-                feedback = feedback,
-                timing = Timing.INSTANT,
-                clock = clock::now,
-                solver = Dispatchers.Unconfined,
+        val store =
+            GameStore(
+                ObserveProgressUseCase(repo),
+                SaveRunUseCase(repo),
+                SaveDailyRunUseCase(repo),
+                SaveTableUseCase(repo),
+                RecordWinUseCase(repo),
+                RecordDailyWinUseCase(repo),
+                RecordTableUseCase(repo),
             )
-        return GameViewModel(mode, deps, navigator, feedback, clock)
+        return GameViewModel(mode, GameDeps(store, feedback, Timing.INSTANT, clock::now), navigator, feedback, clock, seeds)
     }
 
+    private fun setup(
+        repo: FakeProgressRepository,
+        duo: Boolean,
+    ) = SetupViewModel(duo, ObserveProgressUseCase(repo), SaveSetupUseCase(repo), seeds, navigator)
+
     @Test
-    fun `l'accueil d'un nouveau joueur propose le niveau 1 et ferme le depart du jour`() =
+    fun `l'accueil d'un nouveau joueur propose le defi 1, annonce le 8 et ferme le defi du jour`() =
         withMain {
             val vm = home(FakeProgressRepository())
             val s = vm.state.value
@@ -73,16 +91,23 @@ class ViewModelsTest {
             assertEquals(0, s.stage)
             assertFalse(s.inProgress)
             assertFalse(s.dailyOpen)
+            assertEquals(Rule.HUIT, s.nextRule)
             assertEquals(Campaign.STAGE, s.toChest)
             assertEquals("1.2.3", s.version)
             vm.onEvent(HomeEvent.DailyClicked)
             assertEquals(Route.Home, navigator.current)
             vm.onEvent(HomeEvent.PlayClicked)
-            assertEquals(Route.Game(GameMode.Route(1)), navigator.current)
+            assertEquals(Route.Game(GameMode.Challenge(1)), navigator.current)
+            navigator.home()
+            vm.onEvent(HomeEvent.FreeClicked)
+            assertEquals(Route.Setup(duo = false), navigator.current)
+            navigator.home()
+            vm.onEvent(HomeEvent.DuoClicked)
+            assertEquals(Route.Setup(duo = true), navigator.current)
         }
 
     @Test
-    fun `l'accueil suit la progression - partie en cours et etoiles et coffre et serie`() =
+    fun `l'accueil suit la progression - donne en cours, etoiles, coffre, regle qui vient et serie`() =
         withMain {
             val repo =
                 FakeProgressRepository(
@@ -100,6 +125,7 @@ class ViewModelsTest {
             assertTrue(s.inProgress)
             assertEquals(26, s.stars)
             assertEquals(7, s.toChest)
+            assertEquals(Rule.DEUX, s.nextRule)
             assertTrue(s.dailyOpen)
             assertFalse(s.dailyDone)
             assertEquals(4, s.streak)
@@ -114,11 +140,11 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `une serie interrompue retombe a zero et le depart du jour gagne se ferme`() =
+    fun `une serie interrompue retombe a zero et le defi du jour gagne se ferme`() =
         withMain {
-            val broken = home(FakeProgressRepository(Progress(level = 9, daily = DailyProgress(lastWin = day - 3, streak = 5))))
+            val broken = home(FakeProgressRepository(Progress(level = 12, daily = DailyProgress(lastWin = day - 3, streak = 5))))
             assertEquals(0, broken.state.value.streak)
-            val done = home(FakeProgressRepository(Progress(level = 9, daily = DailyProgress(lastWin = day, streak = 5))))
+            val done = home(FakeProgressRepository(Progress(level = 12, daily = DailyProgress(lastWin = day, streak = 5))))
             assertTrue(done.state.value.dailyDone)
             assertEquals(5, done.state.value.streak)
         }
@@ -148,11 +174,14 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `le carnet tamponne les gares finies et montre la gare en cours`() =
+    fun `le carnet tamponne les etapes finies, ouvre les dos gagnes et compte les parties libres`() =
         withMain {
-            val repo = FakeProgressRepository(Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6)))
+            val repo =
+                FakeProgressRepository(
+                    Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6), tableWins = 2, tablePlayed = 5),
+                )
             navigator.open(Route.Album)
-            val vm = AlbumViewModel(ObserveProgressUseCase(repo), navigator)
+            val vm = AlbumViewModel(ObserveProgressUseCase(repo), ChooseBackUseCase(repo), navigator)
             val s = vm.state.value
             assertEquals(Campaign.STAGES, s.stages.size)
             assertTrue(s.stages[0].stamped)
@@ -164,28 +193,36 @@ class ViewModelsTest {
             assertEquals(39, s.stars)
             assertEquals(6, s.bestStreak)
             assertEquals(0, s.beyond)
+            assertEquals(2, s.backsOpen)
+            assertEquals(2 to 5, s.tableWins to s.tablePlayed)
+            assertTrue(vm.onBackChosen(1))
+            assertEquals(1, vm.state.value.back)
+            vm.onBackChosen(5)
+            assertEquals(1, vm.state.value.back)
             vm.onBack()
             assertEquals(Route.Home, navigator.current)
         }
 
     @Test
-    fun `apres la route le carnet compte les niveaux en plus`() =
+    fun `apres la campagne le carnet compte les defis en plus`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 64, stars = List(63) { 1 }))
-            val s = AlbumViewModel(ObserveProgressUseCase(repo), navigator).state.value
+            val s = AlbumViewModel(ObserveProgressUseCase(repo), ChooseBackUseCase(repo), navigator).state.value
             assertTrue(s.stages.all { it.stamped && !it.current })
             assertEquals(3, s.beyond)
+            assertEquals(Campaign.STAGES + 1, s.backsOpen)
         }
 
     @Test
-    fun `gagner le niveau 1 puis suivant ouvre le niveau 2 a la place`() =
+    fun `gagner le defi 1 en posant le 7 de cauri, puis suivant ouvre le defi 2 a la place`() =
         withMain {
             val repo = FakeProgressRepository()
             val sounds = RecordingSounds()
-            navigator.open(Route.Game(GameMode.Route(1)))
-            val vm = game(repo, GameMode.Route(1), sounds)
+            navigator.open(Route.Game(GameMode.Challenge(1)))
+            val vm = game(repo, GameMode.Challenge(1), sounds)
             assertTrue(vm.now() >= 0)
-            vm.onEvent(GameEvent.BusTapped(0))
+            assertEquals(0, vm.back)
+            vm.onEvent(GameEvent.CardTapped(Card(Suit.CAURI, Rank.SEPT)))
             val won = assertIs<Overlay.Won>(vm.state.value.overlay)
             assertEquals(3, won.stars)
             assertEquals(2, repo.progress.value.level)
@@ -193,28 +230,43 @@ class ViewModelsTest {
             vm.chestShown()
             assertEquals(listOf(Sounds.star(0), Sounds.CHEST), sounds.played.takeLast(2))
             vm.onEvent(GameEvent.NextClicked)
-            assertEquals(listOf(Route.Home, Route.Game(GameMode.Route(2))), navigator.entries.value.map { it.route })
+            assertEquals(listOf(Route.Home, Route.Game(GameMode.Challenge(2))), navigator.entries.value.map { it.route })
         }
 
     @Test
-    fun `le retour systeme ouvre la pause puis la referme et quitte une partie finie`() =
+    fun `le retour systeme ouvre la pause puis la referme et quitte une donne finie`() =
         withMain {
             val repo = FakeProgressRepository()
-            navigator.open(Route.Game(GameMode.Route(1)))
-            val vm = game(repo, GameMode.Route(1))
+            navigator.open(Route.Game(GameMode.Challenge(1)))
+            val vm = game(repo, GameMode.Challenge(1))
             vm.onBack()
             assertEquals(Overlay.Pause, vm.state.value.overlay)
             vm.onBack()
             assertEquals(Overlay.None, vm.state.value.overlay)
-            vm.onEvent(GameEvent.BusTapped(0))
+            vm.onEvent(GameEvent.CardTapped(Card(Suit.CAURI, Rank.SEPT)))
             vm.onBack()
             assertEquals(Route.Home, navigator.current)
         }
 
     @Test
-    fun `accueil depuis la pause et suite du depart du jour ramenent a l'accueil`() =
+    fun `le retour systeme referme le choix de couleur du 8`() =
         withMain {
-            val repo = FakeProgressRepository(Progress(level = 9))
+            val repo = FakeProgressRepository(Progress(level = 11))
+            val vm = game(repo, GameMode.Challenge(11))
+            val eight =
+                vm.state.value.table
+                    .handOf(0)
+                    .first { it.rank == Rank.HUIT }
+            vm.onEvent(GameEvent.CardTapped(eight))
+            assertIs<Overlay.ChooseSuit>(vm.state.value.overlay)
+            vm.onBack()
+            assertEquals(Overlay.None, vm.state.value.overlay)
+        }
+
+    @Test
+    fun `accueil depuis la pause et suite du defi du jour ramenent a l'accueil`() =
+        withMain {
+            val repo = FakeProgressRepository(Progress(level = 12))
             navigator.open(Route.Game(GameMode.Daily(day)))
             val vm = game(repo, GameMode.Daily(day))
             vm.onEvent(GameEvent.PauseClicked)
@@ -222,6 +274,56 @@ class ViewModelsTest {
             assertEquals(Route.Home, navigator.current)
             navigator.open(Route.Game(GameMode.Daily(day)))
             vm.onEvent(GameEvent.NextClicked)
+            assertEquals(Route.Home, navigator.current)
+        }
+
+    @Test
+    fun `la partie libre se regle, se distribue et se reprend`() =
+        withMain {
+            val repo = FakeProgressRepository()
+            navigator.open(Route.Setup(duo = false))
+            val vm = setup(repo, duo = false)
+            assertEquals(listOf(Opponent.AWA), vm.state.value.setup.opponents)
+            vm.onEvent(SetupEvent.OpponentToggled(Opponent.KOFI))
+            vm.onEvent(SetupEvent.OpponentToggled(Opponent.FANTA))
+            assertFalse(vm.state.value.canAdd)
+            vm.onEvent(SetupEvent.RuleToggled(Rule.AS))
+            vm.onEvent(SetupEvent.HandMinus)
+            vm.onEvent(SetupEvent.HandPlus)
+            vm.onEvent(SetupEvent.HandPlus)
+            val s = vm.state.value.setup
+            assertEquals(listOf(Opponent.AWA, Opponent.FANTA, Opponent.KOFI), s.opponents)
+            assertFalse(Rule.AS in s.rules)
+            assertEquals(TableSetup.DEFAULT_HAND + 1, s.handSize)
+            assertEquals(s, repo.progress.value.solo)
+            assertFalse(vm.state.value.canResume)
+            vm.onEvent(SetupEvent.ResumeClicked)
+            assertEquals(Route.Setup(duo = false), navigator.current)
+            vm.onEvent(SetupEvent.PlayClicked)
+            assertEquals(Route.Game(GameMode.Table(s, 4_242L)), navigator.current)
+            repo.update { it.copy(table = SavedTable(s, 77L, SavedRun(listOf(3)))) }
+            navigator.home()
+            navigator.open(Route.Setup(duo = false))
+            assertTrue(vm.state.value.canResume)
+            vm.onEvent(SetupEvent.ResumeClicked)
+            assertEquals(Route.Game(GameMode.Table(s, 77L)), navigator.current)
+            vm.onEvent(SetupEvent.BackClicked)
+            assertEquals(Route.Home, navigator.current)
+        }
+
+    @Test
+    fun `a deux, la table n'a pas besoin d'adversaire et la donne libre perdue ramene a l'accueil`() =
+        withMain {
+            val repo = FakeProgressRepository()
+            val vm = setup(repo, duo = true)
+            assertTrue(vm.state.value.setup.duo)
+            assertEquals(emptyList<Opponent>(), vm.state.value.setup.opponents)
+            vm.onEvent(SetupEvent.OpponentToggled(Opponent.MOUSSA))
+            assertEquals(listOf(Opponent.MOUSSA), repo.progress.value.duo.opponents)
+            val table = game(repo, GameMode.Table(TableSetup.DUO, 9L))
+            assertEquals(2, table.state.value.table.config.players)
+            navigator.open(Route.Game(GameMode.Table(TableSetup.DUO, 9L)))
+            table.onEvent(GameEvent.NextClicked)
             assertEquals(Route.Home, navigator.current)
         }
 }

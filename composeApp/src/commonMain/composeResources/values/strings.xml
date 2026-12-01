@@ -1,113 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Huit\ndu maquis</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_resume">Reprendre le défi %1$d</string>
+    <string name="home_daily_locked">Défi du jour après %1$d défis</string>
+    <string name="home_daily_done">Défi du jour gagné</string>
+    <string name="upcoming">Bientôt : %1$s (défi %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre dans %1$d défi</item>
+        <item quantity="other">Coffre dans %1$d défis</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">La cour</string>
+    <string name="stage_1">Le marché</string>
+    <string name="stage_2">Le grin du soir</string>
+    <string name="stage_3">Le maquis</string>
+    <string name="stage_4">La fête du quartier</string>
+    <string name="stage_5">Le grand tournoi</string>
 
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
-
-    <!-- Partie -->
-    <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <!-- Barre de partie -->
+    <string name="game_challenge">Défi %1$d</string>
+    <string name="game_daily">Défi du jour</string>
+    <string name="game_free">Partie libre</string>
+    <string name="game_duo">À deux</string>
+    <string name="game_hard">Défi corsé</string>
+    <string name="game_beyond">Au-delà du tournoi</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+    <plurals name="game_rules_count">
+        <item quantity="one">%1$d règle de quartier</item>
+        <item quantity="other">%1$d règles de quartier</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
-    <string name="tool_undo">Annuler</string>
+
+    <!-- Outils -->
+    <string name="tool_announce">Dernière !</string>
+    <string name="tool_announced">Annoncée</string>
     <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="tool_pass">Passer</string>
+    <string name="tool_restart">Recommencer</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">cauri</string>
+    <string name="suit_tambour">tambour</string>
+    <string name="suit_feuille">feuille</string>
+    <string name="suit_soleil">soleil</string>
+    <string name="rank_as">as</string>
+    <string name="rank_valet">valet</string>
+    <string name="rank_dame">dame</string>
+    <string name="rank_roi">roi</string>
+    <string name="card_label">%1$s de %2$s</string>
+    <string name="state_playable">jouable</string>
+    <string name="state_waiting">ne va pas maintenant</string>
+    <plurals name="pile_label">
+        <item quantity="one">Pioche, %1$d carte</item>
+        <item quantity="other">Pioche, %1$d cartes</item>
+    </plurals>
+    <string name="discard_label">Défausse : %1$s</string>
+    <string name="discard_asked">Défausse : %1$s. Couleur demandée : %2$s</string>
+    <string name="player_name">Joueur %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_moussa">Moussa</string>
+    <string name="opponent_fanta">Tantie Fanta</string>
+    <string name="opponent_kofi">Doyen Kofi</string>
+    <string name="opponent_awa_text">Elle joue à l’instinct, et oublie parfois d’annoncer.</string>
+    <string name="opponent_moussa_text">Pressé : il pose sa plus grosse carte dès qu’il peut.</string>
+    <string name="opponent_fanta_text">Elle garde ses 8 pour la fin et attaque qui s’approche du but.</string>
+    <string name="opponent_kofi_text">Il compte les cartes et sait quelles couleurs te manquent.</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">Le 8</string>
+    <string name="rule_deux">Le 2</string>
+    <string name="rule_valet">Le valet</string>
+    <string name="rule_as">L’as</string>
+    <string name="rule_annonce">« Dernière ! »</string>
+    <string name="rule_huit_text">Il se pose sur tout et choisit la couleur demandée.</string>
+    <string name="rule_deux_text">Le suivant pioche 2 cartes, sauf s’il renvoie avec un 2 (ça s’additionne).</string>
+    <string name="rule_valet_text">Le suivant passe son tour.</string>
+    <string name="rule_as_text">Le sens du jeu s’inverse (à deux, tu rejoues).</string>
+    <string name="rule_annonce_text">Avant de poser ton avant-dernière carte, annonce « Dernière ! », sinon tu pioches 2 cartes.</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
-    <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="lesson_play">Pose une carte de la même couleur que la défausse : touche le 7 de cauri.</string>
+    <string name="lesson_draw">Aucune carte ne va : touche la pioche pour prendre une carte.</string>
+    <string name="lesson_eight">Nouveau : le 8 se pose sur tout. Pose-le, puis choisis la couleur demandée.</string>
+    <string name="lesson_two">Nouveau : le 2 fait piocher 2 cartes au suivant. Pose-le !</string>
+    <string name="lesson_jack">Nouveau : le valet fait sauter le tour du suivant.</string>
+    <string name="lesson_ace">Nouveau : l’as inverse le sens du jeu.</string>
+    <string name="lesson_announce">Nouveau : plus que deux cartes ? Touche « Dernière ! » avant de poser.</string>
+    <string name="refused_no_match">Il faut la couleur %1$s ou la valeur %2$s.</string>
+    <string name="refused_not_your_turn">Attends ton tour.</string>
+    <string name="refused_must_stack">Renvoie avec un 2, ou pioche les %1$d cartes.</string>
+    <string name="refused_only_drawn">Après la pioche, seule la carte piochée peut se poser.</string>
+    <string name="refused_needs_suit">Choisis la couleur demandée.</string>
+    <string name="refused_not_in_hand">Cette carte n’est pas dans ta main.</string>
+    <string name="refused_cannot_pass">Pioche d’abord : on ne passe qu’après avoir pioché.</string>
+    <string name="refused_game_over">La donne est finie.</string>
+    <string name="status_turn">À toi : couleur %1$s ou valeur %2$s, sinon pioche.</string>
+    <string name="status_turn_wild">À toi : couleur %1$s, valeur %2$s ou un 8, sinon pioche.</string>
+    <string name="status_penalty">On t’attaque : renvoie avec un 2, ou pioche %1$d cartes.</string>
+    <string name="status_drawn">Pose la carte piochée, ou passe.</string>
+    <string name="status_thinking">%1$s réfléchit…</string>
+    <string name="hint_nothing_fits">Rien ne va sur la défausse : pioche.</string>
+    <string name="hint_take_penalty">Tu n’as pas de 2 pour renvoyer : pioche les %1$d cartes.</string>
+    <string name="hint_stack">Renvoie l’attaque avec ton %1$s : c’est le suivant qui piochera.</string>
+    <string name="hint_play_drawn">La carte piochée va : pose le %1$s.</string>
+    <string name="hint_attack">%2$s est près de gagner : freine-le avec le %1$s.</string>
+    <string name="hint_eight_only">Seul ton 8 passe : pose-le et demande la couleur %1$s, celle la mieux fournie.</string>
+    <string name="hint_follow_suit">Suis la couleur avec le %1$s et garde tes 8 pour plus tard.</string>
+    <string name="hint_switch_suit">Change de couleur avec le %1$s : tu as plus de cartes dans celle-là.</string>
+    <string name="hint_reverse">Pose le %1$s : le sens s’inverse et la main la plus courte attend.</string>
+    <string name="hint_announce">Et annonce « Dernière ! » avant de poser.</string>
 
-    <!-- Pause -->
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">Dernière !</string>
+    <string name="bubble_forgot">Oubli ! +2</string>
+    <string name="bubble_pass">Je passe</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">Quelle couleur demandes-tu ?</string>
+    <plurals name="suit_count">
+        <item quantity="one">%1$d en main</item>
+        <item quantity="other">%1$d en main</item>
+    </plurals>
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">La donne est gardée : tu la retrouveras telle quelle.</string>
+    <string name="pause_rules">Règles en jeu</string>
+    <string name="pause_base_rule">Pose une carte de la même couleur ou de la même valeur. Le premier qui n’a plus de cartes gagne.</string>
     <string name="pause_resume">Reprendre</string>
-    <string name="pause_restart">Recommencer</string>
+    <string name="pause_restart">Recommencer la donne</string>
     <string name="pause_home">Accueil</string>
-
-    <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">Au prochain niveau : %1$s.</string>
-    <string name="win_continue">Continuer</string>
+    <string name="handover_title">Au tour du joueur %1$d</string>
+    <string name="handover_text">Passe le téléphone sans regarder : ta main est cachée.</string>
+    <string name="handover_go">C’est moi, je joue</string>
+    <string name="seed_line">Donne n° %1$s · empreinte %2$s</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
-    <string name="lost_restart">Recommencer</string>
+    <string name="lost_title">%1$s a gagné cette donne</string>
+    <string name="lost_replay">Rejouer la même donne</string>
+    <string name="tip_announce">À retenir : avant ta dernière carte, touche « Dernière ! », sinon tu pioches 2 cartes.</string>
+    <string name="tip_stack">À retenir : garde un 2 pour renvoyer une attaque au lieu de piocher.</string>
+    <string name="tip_eight">À retenir : garde ton 8 pour le moment où rien d’autre ne passe.</string>
+    <string name="tip_follow">À retenir : suis la couleur où tu as le plus de cartes.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Joli coup !</string>
+    <string name="win_title_1">Main de maître !</string>
+    <string name="win_title_2">C’est gâté !</string>
+    <string name="win_title_3">Imbattable !</string>
+    <string name="win_title_4">Quelle partie !</string>
+    <string name="win_title_5">Le maquis t’applaudit !</string>
+    <string name="win_title_6">Bien vu !</string>
+    <string name="win_title_7">Tu as le flair !</string>
+    <string name="win_praise_3">Sans indice, en %1$d tours : du grand art.</string>
+    <string name="win_praise_hints">Gagné en %1$d tours. La prochaine, essaie sans indice.</string>
+    <string name="win_praise_2">Bien joué, en %1$d tours.</string>
+    <string name="win_praise_1">Gagné en %1$d tours. Vise plus court pour la 3ᵉ étoile.</string>
+    <string name="win_continue">Continuer</string>
+    <string name="win_new_deal">Nouvelle donne</string>
+    <string name="win_duo">Bravo, joueur %1$d !</string>
+    <string name="win_chest_open">Coffre de l’étape « %1$s » ouvert : un nouveau dos de cartes !</string>
+    <string name="win_unlock">Au prochain défi : %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Deux joueurs sur le même téléphone : on se le passe à chaque tour, la main reste cachée.</string>
+    <string name="setup_opponents">Autour de la table</string>
+    <string name="setup_rules">Règles de quartier</string>
+    <string name="setup_hand">%1$d cartes en main</string>
+    <string name="setup_hand_less">Une carte de moins</string>
+    <string name="setup_hand_more">Une carte de plus</string>
+    <string name="setup_play">Distribuer</string>
+    <string name="setup_resume">Reprendre la donne en cours</string>
+    <string name="setup_score">Parties libres : %1$d gagnées sur %2$d</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -115,27 +190,31 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Pose une carte de la même couleur (cauri, tambour, feuille, soleil) ou de la même valeur que la défausse.</string>
+    <string name="how_2">Aucune ne va ? Touche la pioche. Si la carte piochée va, tu peux la poser ; sinon, passe.</string>
+    <string name="how_3">Les règles de quartier arrivent une à une : le 8, le 2, le valet, l’as, puis « Dernière ! ».</string>
+    <string name="how_4">Chaque donne a son numéro : le même numéro redonne exactement les mêmes cartes.</string>
+    <string name="settings_fair">Ici, pas de pub, pas d’achat, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
-    <string name="album_locked">S’ouvre au niveau %1$d</string>
+    <!-- Carnet -->
+    <string name="album_title">Carnet</string>
+    <string name="album_progress">%1$d / %2$d défis</string>
+    <string name="album_locked">S’ouvre au défi %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
     <string name="album_stamp_todo">Tampon à gagner</string>
+    <string name="album_backs">Dos de cartes</string>
+    <string name="album_backs_text">Chaque coffre ouvre un nouveau pagne. Touche celui que tu veux.</string>
+    <string name="album_back">Dos n° %1$d</string>
+    <string name="album_back_locked">Dos n° %1$d, encore fermé</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">%1$d défi gagné au-delà du tournoi</item>
+        <item quantity="other">%1$d défis gagnés au-delà du tournoi</item>
     </plurals>
 </resources>

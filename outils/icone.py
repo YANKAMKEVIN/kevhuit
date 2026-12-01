@@ -3,8 +3,9 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est le visage de Margo, le margouillat mascotte, qui brandit un 8 (mêmes couleurs que
+ui/components/Mascot.kt) : pas de texte, lisible à 48 px. La variante de fin d’année (bonnet de fête, ruban sur la carte) est
+rendue à côté, dans vitrine/.
 """
 import json
 import pathlib
@@ -19,62 +20,74 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+INK = "#2B1B33"
+HEAD = "#F28A2E"
+HEAD_DARK = "#C0611A"
+CREST = "#E0482B"
+BODY = "#3B6FD0"
+BODY_DARK = "#274C93"
+EIGHT = "#7E3AA0"
+ACTION = "#7E3AA0"
+ACTION_LIGHT = "#A564C4"
+CARD = "#FFFBF3"
+CARD_EDGE = "#D9C9AE"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
-    )
+def carte(saison: bool) -> str:
+    """Le 8 que Margo brandit, penché, en bas à droite (l'objet signature du jeu)."""
+    ruban = ""
     if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
-    eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
+        ruban = '<path d="M20 0V34M0 29H24" stroke="#1E9450" stroke-width="3"/>'
+    return (
+        '<g transform="translate(60 52) rotate(14)">'
+        f'<rect x="-1.500" y="-1.500" width="27" height="37" rx="4.500" fill="{CARD_EDGE}"/>'
+        f'<rect width="24" height="34" rx="3.500" fill="{CARD}"/>'
+        + ruban
+        + f'<circle cx="12" cy="11.500" r="4.800" fill="none" stroke="{EIGHT}" stroke-width="2.800"/>'
+        f'<circle cx="12" cy="22.500" r="5.600" fill="none" stroke="{EIGHT}" stroke-width="2.800"/>'
+        "</g>"
     )
-    garland = ""
+
+
+def margo(saison: bool = False) -> str:
+    """Le visage de Margo en gros plan (mêmes couleurs que Mascot.kt, humeur joyeuse), dans un repère 100 x 100."""
+    crete = "".join(f'<circle cx="{38 + i * 12}" cy="{15 - (3 if i == 1 else 0)}" r="5.400" fill="{CREST}"/>' for i in range(3))
+    yeux = "".join(
+        f'<circle cx="{x}" cy="40" r="12" fill="{HEAD_DARK}"/><circle cx="{x}" cy="40" r="10" fill="#fff"/>'
+        f'<circle cx="{x}" cy="40" r="5.400" fill="{INK}"/><circle cx="{x - 2}" cy="37.800" r="1.900" fill="#fff"/>'
+        for x in (26, 74)
+    )
+    bonnet = ""
     if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
+        # Fin d'année : un bonnet de fête en pagne, pompon clair, à la place de la crête.
+        crete = ""
+        bonnet = (
+            '<path d="M30 21Q50 -8 76 6L72 22Z" fill="#AE1D24"/>'
+            '<path d="M44 12L52 20M56 6L64 16M66 3L70 10" stroke="#FFC53D" stroke-width="2.400" stroke-linecap="round"/>'
+            '<circle cx="78" cy="6" r="5.500" fill="#FFF3C4"/>'
+            '<rect x="26" y="17" width="50" height="8" rx="4" fill="#FFF3C4"/>'
         )
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
-        + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        '<ellipse cx="50" cy="93" rx="34" ry="4" fill="#1A0D24" opacity=".22"/>'
+        f'<ellipse cx="50" cy="86" rx="26" ry="14" fill="{BODY_DARK}"/>'
+        f'<ellipse cx="50" cy="87" rx="23.500" ry="12" fill="{BODY}"/>'
+        + crete
+        + f'<ellipse cx="50" cy="47" rx="42" ry="33" fill="{HEAD_DARK}"/>'
+        f'<ellipse cx="50" cy="46.500" rx="39.500" ry="30.500" fill="{HEAD}"/>'
+        '<ellipse cx="38" cy="25" rx="14" ry="4" fill="#fff" opacity=".25"/>'
+        + bonnet
+        + f'<ellipse cx="17" cy="57" rx="8" ry="5" fill="{CREST}" opacity=".4"/>'
+        f'<ellipse cx="83" cy="57" rx="8" ry="5" fill="{CREST}" opacity=".4"/>'
+        + yeux
+        + f'<path d="M34 58Q50 72 66 58" stroke="{INK}" stroke-width="3.400" fill="none" stroke-linecap="round"/>'
+        f'<circle cx="44" cy="49" r="1.400" fill="{HEAD_DARK}"/><circle cx="56" cy="49" r="1.400" fill="{HEAD_DARK}"/>'
+        + carte(saison)
+        + f'<ellipse cx="54" cy="77" rx="5" ry="4" fill="{BODY}"/>'
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond violet (la couleur d'action du jeu) en dégradé, avec un halo clair derrière Margo."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
         f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
@@ -87,9 +100,9 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Margo centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{margo(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
@@ -97,7 +110,7 @@ def icone(saison: bool = False) -> str:
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Margo dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -106,7 +119,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Margo seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 
