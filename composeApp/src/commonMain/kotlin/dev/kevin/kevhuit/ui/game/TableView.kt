@@ -29,6 +29,7 @@ import dev.kevin.kevhuit.game.GameEvent
 import dev.kevin.kevhuit.game.GameUiState
 import dev.kevin.kevhuit.game.Overlay
 import dev.kevin.kevhuit.game.Pointer
+import dev.kevin.kevhuit.scene.Box as Area
 import dev.kevin.kevhuit.scene.HandOrder
 import dev.kevin.kevhuit.scene.TableGeometry
 import dev.kevin.kevhuit.scene.TableScene
@@ -36,6 +37,7 @@ import dev.kevin.kevhuit.ui.cards.CardInk
 import dev.kevin.kevhuit.ui.components.GhostHand
 import dev.kevin.kevhuit.ui.components.LocalAnimated
 import dev.kevin.kevhuit.ui.text.StateText
+import dev.kevin.kevhuit.ui.text.cardIndices
 import dev.kevin.kevhuit.ui.text.cardLabel
 import dev.kevin.kevhuit.ui.text.discardLabel
 import dev.kevin.kevhuit.ui.text.pileLabel
@@ -43,7 +45,6 @@ import dev.kevin.kevhuit.ui.text.stateText
 import dev.kevin.kevhuit.ui.theme.Dimens
 import dev.kevin.kevhuit.ui.theme.MaquisTheme
 import kotlin.math.roundToInt
-import dev.kevin.kevhuit.scene.Box as Area
 
 /** Les textes que la table écrit elle-même (noms, bulles), déjà traduits, et leurs styles. */
 class TableLabels(
@@ -85,6 +86,7 @@ fun TableView(
     val measurer = rememberTextMeasurer(cacheSize = TEXT_CACHE)
     val labels = tableLabels(state)
     val type = MaquisTheme.type
+    val indices = cardIndices()
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val minTarget = with(density) { Dimens.minTarget.toPx() }
@@ -98,7 +100,7 @@ fun TableView(
                     minTarget,
                 )
             }
-        val paint = TablePaint(CardInk(measurer, type.number), labels, back, animated)
+        val paint = TablePaint(CardInk(measurer, type.number, indices), labels, back, animated)
         Canvas(Modifier.fillMaxSize().testTag("table")) { drawTable(g, state, scene, frame, paint) }
         Targets(g, state, onEvent)
         val pointed = pointerArea(g, state)

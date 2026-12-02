@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续挑战 %1$d</string>
+    <string name="home_daily_locked">完成 %1$d 个挑战后开启每日挑战</string>
+    <string name="home_daily_done">今日挑战已获胜</string>
+    <string name="upcoming">即将解锁：%1$s（挑战 %2$d）</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 个挑战开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">院子里</string>
+    <string name="stage_1">集市</string>
+    <string name="stage_2">傍晚茶话会</string>
+    <string name="stage_3">街边小馆</string>
+    <string name="stage_4">街坊联欢</string>
+    <string name="stage_5">大赛</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">挑战 %1$d</string>
+    <string name="game_daily">每日挑战</string>
+    <string name="game_free">自由对局</string>
+    <string name="game_duo">双人</string>
+    <string name="game_hard">高难挑战</string>
+    <string name="game_beyond">大赛之后</string>
+    <string name="game_pause">暂停</string>
+    <plurals name="game_rules_count">
+        <item quantity="other">%1$d 条街坊规则</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">最后一张！</string>
+    <string name="tool_announced">已报牌</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_pass">过</string>
+    <string name="tool_restart">重新开始</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">贝壳</string>
+    <string name="suit_tambour">鼓</string>
+    <string name="suit_feuille">叶子</string>
+    <string name="suit_soleil">太阳</string>
+    <string name="rank_as">A</string>
+    <string name="rank_valet">J</string>
+    <string name="rank_dame">Q</string>
+    <string name="rank_roi">K</string>
+    <string name="card_label">%2$s%1$s</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">J</string>
+    <string name="card_index_dame">Q</string>
+    <string name="card_index_roi">K</string>
+    <string name="state_playable">可以出</string>
+    <string name="state_waiting">暂时出不了</string>
+    <plurals name="pile_label">
+        <item quantity="other">摸牌堆，%1$d 张</item>
+    </plurals>
+    <string name="discard_label">弃牌堆：%1$s</string>
+    <string name="discard_asked">弃牌堆：%1$s。指定花色：%2$s</string>
+    <string name="player_name">玩家 %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">阿娃</string>
+    <string name="opponent_moussa">穆萨</string>
+    <string name="opponent_fanta">芬塔阿姨</string>
+    <string name="opponent_kofi">科菲长老</string>
+    <string name="opponent_awa_text">她凭感觉出牌，有时会忘记报牌。</string>
+    <string name="opponent_moussa_text">总是急匆匆：一有机会就出最大的牌。</string>
+    <string name="opponent_fanta_text">她把 8 留到最后，谁快赢了就攻击谁。</string>
+    <string name="opponent_kofi_text">他会记牌，知道你缺哪些花色。</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">8</string>
+    <string name="rule_deux">2</string>
+    <string name="rule_valet">J</string>
+    <string name="rule_as">A</string>
+    <string name="rule_annonce">“最后一张！”</string>
+    <string name="rule_huit_text">可以压在任何牌上，并指定花色。</string>
+    <string name="rule_deux_text">下家摸 2 张牌，除非用 2 反击（罚牌会累加）。</string>
+    <string name="rule_valet_text">下家跳过一轮。</string>
+    <string name="rule_as_text">出牌方向反转（双人时你再出一次）。</string>
+    <string name="rule_annonce_text">出倒数第二张牌之前，要报“最后一张！”，否则摸 2 张牌。</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">出一张和弃牌堆同花色的牌：点贝壳7。</string>
+    <string name="lesson_draw">没有能出的牌：点摸牌堆摸一张。</string>
+    <string name="lesson_eight">新规则：8 可以压在任何牌上。出 8，然后指定花色。</string>
+    <string name="lesson_two">新规则：2 让下家摸 2 张牌。出吧！</string>
+    <string name="lesson_jack">新规则：J 让下家跳过一轮。</string>
+    <string name="lesson_ace">新规则：A 让出牌方向反转。</string>
+    <string name="lesson_announce">新规则：只剩两张牌？出牌前先点“最后一张！”。</string>
+    <string name="refused_no_match">要出%1$s花色，或者点数 %2$s。</string>
+    <string name="refused_not_your_turn">还没轮到你。</string>
+    <string name="refused_must_stack">用 2 反击，或者摸 %1$d 张牌。</string>
+    <string name="refused_only_drawn">摸牌后，只能出刚摸到的那张。</string>
+    <string name="refused_needs_suit">请指定花色。</string>
+    <string name="refused_not_in_hand">这张牌不在你手里。</string>
+    <string name="refused_cannot_pass">先摸牌：摸过牌才能过。</string>
+    <string name="refused_game_over">这一局结束了。</string>
+    <string name="status_turn">轮到你：出%1$s或点数 %2$s，否则摸牌。</string>
+    <string name="status_turn_wild">轮到你：出%1$s、点数 %2$s 或 8，否则摸牌。</string>
+    <string name="status_penalty">你被攻击了：用 2 反击，或者摸 %1$d 张牌。</string>
+    <string name="status_drawn">出刚摸到的牌，或者过。</string>
+    <string name="status_thinking">%1$s 正在思考…</string>
+    <string name="hint_nothing_fits">弃牌堆上什么都接不上：摸牌吧。</string>
+    <string name="hint_take_penalty">你没有 2 可以反击：摸 %1$d 张牌。</string>
+    <string name="hint_stack">用你的%1$s把攻击反弹回去：让下家去摸牌。</string>
+    <string name="hint_play_drawn">摸到的牌能出：出%1$s。</string>
+    <string name="hint_attack">%2$s 快赢了：用%1$s拦住对方。</string>
+    <string name="hint_eight_only">只有 8 能出：出 8，指定%1$s，你这门花色最多。</string>
+    <string name="hint_follow_suit">出%1$s跟花色，把 8 留到后面。</string>
+    <string name="hint_switch_suit">用%1$s换花色：你这门花色的牌更多。</string>
+    <string name="hint_reverse">出%1$s：方向反转，牌最少的人只能等着。</string>
+    <string name="hint_announce">出牌前记得报“最后一张！”。</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">最后一张！</string>
+    <string name="bubble_forgot">忘报了！+2</string>
+    <string name="bubble_pass">过</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">你要指定哪种花色？</string>
+    <plurals name="suit_count">
+        <item quantity="other">手里 %1$d 张</item>
+    </plurals>
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">这一局已保存：回来时一切照旧。</string>
+    <string name="pause_rules">当前规则</string>
+    <string name="pause_rule_line">%1$s：%2$s</string>
+    <string name="pause_base_rule">出一张同花色或同点数的牌。最先出完手牌的人获胜。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重开这一局</string>
+    <string name="pause_home">主页</string>
+    <string name="handover_title">轮到玩家 %1$d</string>
+    <string name="handover_text">把手机递过去，别偷看：你的牌是藏起来的。</string>
+    <string name="handover_go">是我，开始</string>
+    <string name="seed_line">牌局编号 %1$s · 指纹 %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s 赢下了这一局</string>
+    <string name="lost_replay">重玩同一局</string>
+    <string name="tip_announce">记住：出最后一张牌之前，点“最后一张！”，否则要摸 2 张牌。</string>
+    <string name="tip_stack">记住：留一张 2 用来反击，而不是摸牌。</string>
+    <string name="tip_eight">记住：把 8 留到别的牌都出不了的时候。</string>
+    <string name="tip_follow">记住：跟你牌最多的那门花色。</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">漂亮一手！</string>
+    <string name="win_title_1">大师手笔！</string>
+    <string name="win_title_2">太绝了！</string>
+    <string name="win_title_3">无人能敌！</string>
+    <string name="win_title_4">精彩对局！</string>
+    <string name="win_title_5">整个小馆都在为你鼓掌！</string>
+    <string name="win_title_6">眼光真准！</string>
+    <string name="win_title_7">你真有牌感！</string>
+    <string name="win_praise_3">没用提示，%1$d 轮获胜：堪称艺术。</string>
+    <string name="win_praise_hints">%1$d 轮获胜。下次试试不用提示。</string>
+    <string name="win_praise_2">打得好，%1$d 轮获胜。</string>
+    <string name="win_praise_1">%1$d 轮获胜。再快一点就能拿到第 3 颗星。</string>
+    <string name="win_continue">继续</string>
+    <string name="win_new_deal">新的一局</string>
+    <string name="win_duo">玩家 %1$d，干得好！</string>
+    <string name="win_chest_open">“%1$s”的宝箱打开了：一款新牌背！</string>
+    <string name="win_unlock">下一个挑战：%1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">两人共用一部手机：每轮把手机递给对方，手牌始终藏着。</string>
+    <string name="setup_opponents">牌桌上的人</string>
+    <string name="setup_rules">街坊规则</string>
+    <string name="setup_hand">每人 %1$d 张手牌</string>
+    <string name="setup_hand_less">少一张</string>
+    <string name="setup_hand_more">多一张</string>
+    <string name="setup_play">发牌</string>
+    <string name="setup_resume">继续当前牌局</string>
+    <string name="setup_score">自由对局：%2$d 场中赢了 %1$d 场</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">出一张与弃牌堆同花色（贝壳、鼓、叶子、太阳）或同点数的牌。</string>
+    <string name="how_2">没牌能出？点摸牌堆。摸到的牌能出就可以出；不能就过。</string>
+    <string name="how_3">街坊规则会一条一条解锁：8、2、J、A，然后是“最后一张！”。</string>
+    <string name="how_4">每局都有编号：同一个编号会发出完全相同的牌。</string>
+    <string name="settings_fair">这里没有广告、没有内购、没有体力、不用等待、不用注册。一切都能离线玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即可全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">手账</string>
+    <string name="album_progress">%1$d / %2$d 个挑战</string>
+    <string name="album_locked">挑战 %1$d 时开启</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得的印章</string>
+    <string name="album_backs">牌背</string>
+    <string name="album_backs_text">每个宝箱都会解锁一款新的非洲花布图案。点你喜欢的那款。</string>
+    <string name="album_back">牌背 %1$d 号</string>
+    <string name="album_back_locked">牌背 %1$d 号，尚未解锁</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最佳连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">大赛之后赢了 %1$d 个挑战</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

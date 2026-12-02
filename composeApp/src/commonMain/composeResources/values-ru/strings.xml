@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить испытание %1$d</string>
+    <string name="home_daily_locked">Испытание дня — после %1$d испытаний</string>
+    <string name="home_daily_done">Испытание дня пройдено</string>
+    <string name="upcoming">Скоро: %1$s (испытание %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d испытание</item>
+        <item quantity="few">Сундук через %1$d испытания</item>
+        <item quantity="many">Сундук через %1$d испытаний</item>
+        <item quantity="other">Сундук через %1$d испытания</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">Двор</string>
+    <string name="stage_1">Рынок</string>
+    <string name="stage_2">Вечерние посиделки за чаем</string>
+    <string name="stage_3">Уличное кафе</string>
+    <string name="stage_4">Праздник квартала</string>
+    <string name="stage_5">Большой турнир</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Испытание %1$d</string>
+    <string name="game_daily">Испытание дня</string>
+    <string name="game_free">Свободная игра</string>
+    <string name="game_duo">Вдвоём</string>
+    <string name="game_hard">Трудное испытание</string>
+    <string name="game_beyond">За пределами турнира</string>
+    <string name="game_pause">Пауза</string>
+    <plurals name="game_rules_count">
+        <item quantity="one">%1$d дворовое правило</item>
+        <item quantity="few">%1$d дворовых правила</item>
+        <item quantity="many">%1$d дворовых правил</item>
+        <item quantity="other">%1$d дворового правила</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">Последняя!</string>
+    <string name="tool_announced">Объявлено</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_pass">Пас</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">каури</string>
+    <string name="suit_tambour">барабаны</string>
+    <string name="suit_feuille">листья</string>
+    <string name="suit_soleil">солнца</string>
+    <string name="rank_as">туз</string>
+    <string name="rank_valet">валет</string>
+    <string name="rank_dame">дама</string>
+    <string name="rank_roi">король</string>
+    <string name="card_label">%1$s (%2$s)</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">Т</string>
+    <string name="card_index_valet">В</string>
+    <string name="card_index_dame">Д</string>
+    <string name="card_index_roi">К</string>
+    <string name="state_playable">можно сыграть</string>
+    <string name="state_waiting">сейчас не подходит</string>
+    <plurals name="pile_label">
+        <item quantity="one">Колода, %1$d карта</item>
+        <item quantity="few">Колода, %1$d карты</item>
+        <item quantity="many">Колода, %1$d карт</item>
+        <item quantity="other">Колода, %1$d карты</item>
+    </plurals>
+    <string name="discard_label">Сброс: %1$s</string>
+    <string name="discard_asked">Сброс: %1$s. Заказанная масть: %2$s</string>
+    <string name="player_name">Игрок %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">Ава</string>
+    <string name="opponent_moussa">Муса</string>
+    <string name="opponent_fanta">Тётя Фанта</string>
+    <string name="opponent_kofi">Старейшина Кофи</string>
+    <string name="opponent_awa_text">Играет по наитию и иногда забывает объявить.</string>
+    <string name="opponent_moussa_text">Вечно торопится: кладёт самую крупную карту, как только может.</string>
+    <string name="opponent_fanta_text">Бережёт восьмёрки на конец и атакует того, кто близок к победе.</string>
+    <string name="opponent_kofi_text">Считает карты и знает, каких мастей у тебя нет.</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">Восьмёрка</string>
+    <string name="rule_deux">Двойка</string>
+    <string name="rule_valet">Валет</string>
+    <string name="rule_as">Туз</string>
+    <string name="rule_annonce">«Последняя!»</string>
+    <string name="rule_huit_text">Кладётся на любую карту и заказывает масть.</string>
+    <string name="rule_deux_text">Следующий берёт 2 карты, если не ответит своей двойкой (тогда штраф растёт).</string>
+    <string name="rule_valet_text">Следующий пропускает ход.</string>
+    <string name="rule_as_text">Направление игры меняется (вдвоём ты ходишь ещё раз).</string>
+    <string name="rule_annonce_text">Перед тем как положить предпоследнюю карту, скажи «Последняя!», иначе возьмёшь 2 карты.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">Положи карту той же масти, что в сбросе: коснись семёрки каури.</string>
+    <string name="lesson_draw">Ни одна карта не подходит: коснись колоды, чтобы взять карту.</string>
+    <string name="lesson_eight">Новое: восьмёрка кладётся на любую карту. Положи её и закажи масть.</string>
+    <string name="lesson_two">Новое: двойка заставляет следующего взять 2 карты. Клади!</string>
+    <string name="lesson_jack">Новое: валет заставляет следующего пропустить ход.</string>
+    <string name="lesson_ace">Новое: туз меняет направление игры.</string>
+    <string name="lesson_announce">Новое: осталось две карты? Нажми «Последняя!», прежде чем ходить.</string>
+    <string name="refused_no_match">Нужна масть: %1$s, или значение: %2$s.</string>
+    <string name="refused_not_your_turn">Подожди своего хода.</string>
+    <string name="refused_must_stack">Ответь двойкой или возьми карты: %1$d.</string>
+    <string name="refused_only_drawn">После добора можно положить только взятую карту.</string>
+    <string name="refused_needs_suit">Закажи масть.</string>
+    <string name="refused_not_in_hand">Этой карты нет у тебя в руке.</string>
+    <string name="refused_cannot_pass">Сначала возьми карту: пасовать можно только после добора.</string>
+    <string name="refused_game_over">Раздача окончена.</string>
+    <string name="status_turn">Твой ход: масть — %1$s, значение — %2$s, иначе бери из колоды.</string>
+    <string name="status_turn_wild">Твой ход: масть — %1$s, значение — %2$s или восьмёрка, иначе бери из колоды.</string>
+    <string name="status_penalty">Тебя атакуют: ответь двойкой или возьми карты: %1$d.</string>
+    <string name="status_drawn">Положи взятую карту или пасуй.</string>
+    <string name="status_thinking">%1$s думает…</string>
+    <string name="hint_nothing_fits">К сбросу ничего не подходит: бери из колоды.</string>
+    <string name="hint_take_penalty">Двойки для ответа нет: возьми карты (%1$d).</string>
+    <string name="hint_stack">Отбей атаку, твоя карта: %1$s. Брать придётся следующему.</string>
+    <string name="hint_play_drawn">Взятая карта подходит: клади её — %1$s.</string>
+    <string name="hint_attack">%2$s вот-вот выиграет. Притормози соперника, твоя карта: %1$s.</string>
+    <string name="hint_eight_only">Подходит только восьмёрка: клади её и закажи масть «%1$s» — её у тебя больше всего.</string>
+    <string name="hint_follow_suit">Ходи в масть, твоя карта: %1$s. Восьмёрки прибереги на потом.</string>
+    <string name="hint_switch_suit">Смени масть, твоя карта: %1$s. Этой масти у тебя больше.</string>
+    <string name="hint_reverse">Твоя карта: %1$s. Направление сменится, и самой короткой руке придётся подождать.</string>
+    <string name="hint_announce">И скажи «Последняя!», прежде чем ходить.</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">Последняя!</string>
+    <string name="bubble_forgot">Не объявлено! +2</string>
+    <string name="bubble_pass">Пас</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">Какую масть заказываешь?</string>
+    <plurals name="suit_count">
+        <item quantity="one">в руке: %1$d</item>
+        <item quantity="few">в руке: %1$d</item>
+        <item quantity="many">в руке: %1$d</item>
+        <item quantity="other">в руке: %1$d</item>
+    </plurals>
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Раздача сохранена: ты найдёшь её точно такой же.</string>
+    <string name="pause_rules">Правила в игре</string>
+    <string name="pause_rule_line">%1$s: %2$s</string>
+    <string name="pause_base_rule">Клади карту той же масти или того же значения. Побеждает тот, кто первым избавится от карт.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать раздачу заново</string>
+    <string name="pause_home">Главная</string>
+    <string name="handover_title">Ход игрока %1$d</string>
+    <string name="handover_text">Передай телефон, не подглядывая: твои карты скрыты.</string>
+    <string name="handover_go">Это я, играю</string>
+    <string name="seed_line">Раздача № %1$s · отпечаток %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s выигрывает эту раздачу</string>
+    <string name="lost_replay">Сыграть эту же раздачу ещё раз</string>
+    <string name="tip_announce">Запомни: перед последней картой нажми «Последняя!», иначе возьмёшь 2 карты.</string>
+    <string name="tip_stack">Запомни: держи двойку, чтобы отбить атаку, а не брать карты.</string>
+    <string name="tip_eight">Запомни: береги восьмёрку на момент, когда больше ничего не подходит.</string>
+    <string name="tip_follow">Запомни: ходи в ту масть, которой у тебя больше всего.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Красивый ход!</string>
+    <string name="win_title_1">Рука мастера!</string>
+    <string name="win_title_2">Огонь!</string>
+    <string name="win_title_3">Непобедимо!</string>
+    <string name="win_title_4">Вот это партия!</string>
+    <string name="win_title_5">Всё кафе аплодирует!</string>
+    <string name="win_title_6">Метко!</string>
+    <string name="win_title_7">Вот это чутьё!</string>
+    <string name="win_praise_3">Без подсказок, ходов: %1$d. Высший класс.</string>
+    <string name="win_praise_hints">Победа, ходов: %1$d. В следующий раз попробуй без подсказок.</string>
+    <string name="win_praise_2">Хорошая игра, ходов: %1$d.</string>
+    <string name="win_praise_1">Победа, ходов: %1$d. Сыграй быстрее, чтобы получить 3-ю звезду.</string>
+    <string name="win_continue">Дальше</string>
+    <string name="win_new_deal">Новая раздача</string>
+    <string name="win_duo">Браво, игрок %1$d!</string>
+    <string name="win_chest_open">Сундук этапа «%1$s» открыт: новая рубашка карт!</string>
+    <string name="win_unlock">В следующем испытании: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Двое на одном телефоне: передавайте его друг другу каждый ход, карты остаются скрытыми.</string>
+    <string name="setup_opponents">За столом</string>
+    <string name="setup_rules">Дворовые правила</string>
+    <string name="setup_hand">%1$d карт в руке</string>
+    <string name="setup_hand_less">На одну карту меньше</string>
+    <string name="setup_hand_more">На одну карту больше</string>
+    <string name="setup_play">Раздать</string>
+    <string name="setup_resume">Продолжить текущую раздачу</string>
+    <string name="setup_score">Свободные игры: выиграно %1$d из %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Клади карту той же масти (каури, барабаны, листья, солнца) или того же значения, что и в сбросе.</string>
+    <string name="how_2">Ничего не подходит? Коснись колоды. Если взятая карта подходит, её можно положить; если нет — пасуй.</string>
+    <string name="how_3">Дворовые правила появляются по одному: восьмёрка, двойка, валет, туз, потом «Последняя!».</string>
+    <string name="how_4">У каждой раздачи свой номер: тот же номер сдаёт ровно те же карты.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Блокнот</string>
+    <string name="album_progress">%1$d / %2$d испытаний</string>
+    <string name="album_locked">Откроется на испытании %1$d</string>
+    <string name="album_stamp_done">Печать получена</string>
+    <string name="album_stamp_todo">Печать ещё впереди</string>
+    <string name="album_backs">Рубашки карт</string>
+    <string name="album_backs_text">Каждый сундук открывает новый узор африканской ткани. Выбери тот, что нравится.</string>
+    <string name="album_back">Рубашка № %1$d</string>
+    <string name="album_back_locked">Рубашка № %1$d, ещё закрыта</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d испытание выиграно за пределами турнира</item>
+        <item quantity="few">%1$d испытания выиграно за пределами турнира</item>
+        <item quantity="many">%1$d испытаний выиграно за пределами турнира</item>
+        <item quantity="other">%1$d испытания выиграно за пределами турнира</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

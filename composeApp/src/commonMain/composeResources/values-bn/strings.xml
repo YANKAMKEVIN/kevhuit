@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">চ্যালেঞ্জ %1$d চালিয়ে যান</string>
+    <string name="home_daily_locked">%1$dটি চ্যালেঞ্জের পর আজকের চ্যালেঞ্জ</string>
+    <string name="home_daily_done">আজকের চ্যালেঞ্জ জেতা হয়েছে</string>
+    <string name="upcoming">শিগগিরই: %1$s (চ্যালেঞ্জ %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$dটি চ্যালেঞ্জ পরে সিন্দুক</item>
+        <item quantity="other">আর %1$dটি চ্যালেঞ্জ পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">উঠোন</string>
+    <string name="stage_1">হাট</string>
+    <string name="stage_2">সন্ধ্যার চায়ের আড্ডা</string>
+    <string name="stage_3">রাস্তার ধারের হোটেল</string>
+    <string name="stage_4">পাড়ার উৎসব</string>
+    <string name="stage_5">বড় টুর্নামেন্ট</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">চ্যালেঞ্জ %1$d</string>
+    <string name="game_daily">আজকের চ্যালেঞ্জ</string>
+    <string name="game_free">মুক্ত খেলা</string>
+    <string name="game_duo">দুজনে</string>
+    <string name="game_hard">কঠিন চ্যালেঞ্জ</string>
+    <string name="game_beyond">টুর্নামেন্টের পরে</string>
+    <string name="game_pause">বিরতি</string>
+    <plurals name="game_rules_count">
+        <item quantity="one">পাড়ার %1$dটি নিয়ম</item>
+        <item quantity="other">পাড়ার %1$dটি নিয়ম</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">শেষটা!</string>
+    <string name="tool_announced">বলা হয়েছে</string>
+    <string name="tool_hint">ইঙ্গিত</string>
+    <string name="tool_pass">পাস</string>
+    <string name="tool_restart">আবার শুরু</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">কড়ি</string>
+    <string name="suit_tambour">ঢোল</string>
+    <string name="suit_feuille">পাতা</string>
+    <string name="suit_soleil">সূর্য</string>
+    <string name="rank_as">টেক্কা</string>
+    <string name="rank_valet">গোলাম</string>
+    <string name="rank_dame">বিবি</string>
+    <string name="rank_roi">সাহেব</string>
+    <string name="card_label">%1$s (%2$s)</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">J</string>
+    <string name="card_index_dame">Q</string>
+    <string name="card_index_roi">K</string>
+    <string name="state_playable">খেলা যায়</string>
+    <string name="state_waiting">এখন খেলা যাবে না</string>
+    <plurals name="pile_label">
+        <item quantity="one">তাসের গাদা, %1$dটি তাস</item>
+        <item quantity="other">তাসের গাদা, %1$dটি তাস</item>
+    </plurals>
+    <string name="discard_label">ফেলা তাস: %1$s</string>
+    <string name="discard_asked">ফেলা তাস: %1$s। চাওয়া রং: %2$s</string>
+    <string name="player_name">খেলোয়াড় %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">আওয়া</string>
+    <string name="opponent_moussa">মুসা</string>
+    <string name="opponent_fanta">ফান্তা খালা</string>
+    <string name="opponent_kofi">কোফি দাদু</string>
+    <string name="opponent_awa_text">সে আন্দাজে খেলে, আর মাঝে মাঝে বলতে ভুলে যায়।</string>
+    <string name="opponent_moussa_text">সবসময় তাড়াহুড়ো: সুযোগ পেলেই সবচেয়ে বড় তাসটা দেয়।</string>
+    <string name="opponent_fanta_text">তিনি নিজের ৮গুলো শেষের জন্য রাখেন, আর যে জেতার কাছাকাছি তাকে আক্রমণ করেন।</string>
+    <string name="opponent_kofi_text">তিনি তাস গোনেন আর জানেন আপনার কোন রং নেই।</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">৮</string>
+    <string name="rule_deux">২</string>
+    <string name="rule_valet">গোলাম</string>
+    <string name="rule_as">টেক্কা</string>
+    <string name="rule_annonce">“শেষটা!”</string>
+    <string name="rule_huit_text">যেকোনো তাসের ওপর পড়ে, আর রং চেয়ে নেয়।</string>
+    <string name="rule_deux_text">পরের জন ২টি তাস তোলে, যদি না সে নিজের ২ দিয়ে ফিরিয়ে দেয় (তখন সংখ্যা বাড়তে থাকে)।</string>
+    <string name="rule_valet_text">পরের জনের পালা বাদ যায়।</string>
+    <string name="rule_as_text">খেলার দিক উল্টে যায় (দুজনে খেললে আপনি আবার খেলেন)।</string>
+    <string name="rule_annonce_text">শেষের আগের তাসটা দেওয়ার আগে “শেষটা!” বলুন, না হলে ২টি তাস তুলতে হবে।</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">ফেলা তাসের রঙের একটা তাস দিন: কড়ির ৭ ছুঁয়ে দিন।</string>
+    <string name="lesson_draw">কোনো তাস মেলে না: একটা তাস তুলতে গাদাটা ছুঁয়ে দিন।</string>
+    <string name="lesson_eight">নতুন: ৮ যেকোনো তাসের ওপর পড়ে। দিন, তারপর রং বেছে নিন।</string>
+    <string name="lesson_two">নতুন: ২ দিলে পরের জনকে ২টি তাস তুলতে হয়। দিন!</string>
+    <string name="lesson_jack">নতুন: গোলাম দিলে পরের জনের পালা বাদ যায়।</string>
+    <string name="lesson_ace">নতুন: টেক্কা খেলার দিক উল্টে দেয়।</string>
+    <string name="lesson_announce">নতুন: মাত্র দুটো তাস বাকি? দেওয়ার আগে “শেষটা!” ছুঁয়ে দিন।</string>
+    <string name="refused_no_match">রং %1$s বা মান %2$s লাগবে।</string>
+    <string name="refused_not_your_turn">আপনার পালার অপেক্ষা করুন।</string>
+    <string name="refused_must_stack">২ দিয়ে ফিরিয়ে দিন, নয়তো %1$dটি তাস তুলুন।</string>
+    <string name="refused_only_drawn">তোলার পর শুধু তোলা তাসটাই দেওয়া যায়।</string>
+    <string name="refused_needs_suit">যে রং চান, সেটা বেছে নিন।</string>
+    <string name="refused_not_in_hand">এই তাস আপনার হাতে নেই।</string>
+    <string name="refused_cannot_pass">আগে তাস তুলুন: তোলার পরেই পাস দেওয়া যায়।</string>
+    <string name="refused_game_over">দান শেষ।</string>
+    <string name="status_turn">আপনার পালা: রং %1$s বা মান %2$s, নয়তো তাস তুলুন।</string>
+    <string name="status_turn_wild">আপনার পালা: রং %1$s, মান %2$s বা একটা ৮, নয়তো তাস তুলুন।</string>
+    <string name="status_penalty">আপনাকে আক্রমণ করা হয়েছে: ২ দিয়ে ফিরিয়ে দিন, নয়তো %1$dটি তাস তুলুন।</string>
+    <string name="status_drawn">তোলা তাসটা দিন, নয়তো পাস দিন।</string>
+    <string name="status_thinking">%1$s ভাবছে…</string>
+    <string name="hint_nothing_fits">ফেলা তাসের ওপর কিছুই মেলে না: তাস তুলুন।</string>
+    <string name="hint_take_penalty">ফিরিয়ে দেওয়ার মতো ২ নেই: %1$dটি তাস তুলুন।</string>
+    <string name="hint_stack">আপনার %1$s দিয়ে আক্রমণ ফিরিয়ে দিন: এবার পরের জন তুলবে।</string>
+    <string name="hint_play_drawn">তোলা তাসটা মেলে: %1$s দিন।</string>
+    <string name="hint_attack">%2$s জেতার কাছাকাছি: %1$s দিয়ে তাকে আটকান।</string>
+    <string name="hint_eight_only">শুধু আপনার ৮ চলে: সেটা দিন আর রং %1$s চান, ওটাই আপনার সবচেয়ে বেশি।</string>
+    <string name="hint_follow_suit">%1$s দিয়ে রং মেলান, আর ৮গুলো পরের জন্য রাখুন।</string>
+    <string name="hint_switch_suit">%1$s দিয়ে রং বদলান: ওই রঙের তাস আপনার বেশি।</string>
+    <string name="hint_reverse">%1$s দিন: দিক উল্টে যাবে, আর সবচেয়ে ছোট হাতকে অপেক্ষা করতে হবে।</string>
+    <string name="hint_announce">আর দেওয়ার আগে “শেষটা!” বলুন।</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">শেষটা!</string>
+    <string name="bubble_forgot">ভুলে গেছে! +২</string>
+    <string name="bubble_pass">পাস</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">কোন রং চাইবেন?</string>
+    <plurals name="suit_count">
+        <item quantity="one">হাতে %1$dটি</item>
+        <item quantity="other">হাতে %1$dটি</item>
+    </plurals>
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">দান সংরক্ষিত: ফিরে এসে ঠিক যেমন ছিল তেমনই পাবেন।</string>
+    <string name="pause_rules">চালু নিয়ম</string>
+    <string name="pause_rule_line">%1$s: %2$s</string>
+    <string name="pause_base_rule">একই রং বা একই মানের তাস দিন। যার তাস আগে ফুরোয়, সে জেতে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">দান আবার শুরু করুন</string>
+    <string name="pause_home">হোম</string>
+    <string name="handover_title">খেলোয়াড় %1$d-এর পালা</string>
+    <string name="handover_text">না দেখে ফোনটা এগিয়ে দিন: আপনার তাস লুকানো আছে।</string>
+    <string name="handover_go">আমি, চলুন খেলি</string>
+    <string name="seed_line">দান নং %1$s · ছাপ %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">এই দান জিতল %1$s</string>
+    <string name="lost_replay">একই দান আবার খেলুন</string>
+    <string name="tip_announce">মনে রাখবেন: শেষ তাসের আগে “শেষটা!” ছুঁয়ে দিন, না হলে ২টি তাস তুলতে হবে।</string>
+    <string name="tip_stack">মনে রাখবেন: তাস তোলার বদলে আক্রমণ ফেরাতে একটা ২ রেখে দিন।</string>
+    <string name="tip_eight">মনে রাখবেন: ৮ রাখুন সেই সময়ের জন্য, যখন আর কিছুই চলে না।</string>
+    <string name="tip_follow">মনে রাখবেন: যে রঙের তাস সবচেয়ে বেশি, সেই রং মেলান।</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">দারুণ চাল!</string>
+    <string name="win_title_1">ওস্তাদের হাত!</string>
+    <string name="win_title_2">জমে গেছে!</string>
+    <string name="win_title_3">অপরাজেয়!</string>
+    <string name="win_title_4">কী খেলা!</string>
+    <string name="win_title_5">পুরো হোটেল হাততালি দিচ্ছে!</string>
+    <string name="win_title_6">ঠিক ধরেছেন!</string>
+    <string name="win_title_7">আপনার নাক আছে!</string>
+    <string name="win_praise_3">কোনো ইঙ্গিত ছাড়া, %1$d চালে: একেবারে শিল্প।</string>
+    <string name="win_praise_hints">%1$d চালে জয়। পরের বার ইঙ্গিত ছাড়া চেষ্টা করুন।</string>
+    <string name="win_praise_2">দারুণ খেলেছেন, %1$d চালে।</string>
+    <string name="win_praise_1">%1$d চালে জয়। ৩য় তারার জন্য আরও কম চালে জিতুন।</string>
+    <string name="win_continue">এগিয়ে চলুন</string>
+    <string name="win_new_deal">নতুন দান</string>
+    <string name="win_duo">সাবাশ, খেলোয়াড় %1$d!</string>
+    <string name="win_chest_open">“%1$s” ধাপের সিন্দুক খুলেছে: তাসের নতুন পিঠ!</string>
+    <string name="win_unlock">পরের চ্যালেঞ্জে: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">একই ফোনে দুজন: প্রতি পালায় ফোনটা একে অপরকে দিন, তাস লুকানো থাকে।</string>
+    <string name="setup_opponents">টেবিল ঘিরে</string>
+    <string name="setup_rules">পাড়ার নিয়ম</string>
+    <string name="setup_hand">হাতে %1$dটি তাস</string>
+    <string name="setup_hand_less">একটা তাস কম</string>
+    <string name="setup_hand_more">একটা তাস বেশি</string>
+    <string name="setup_play">তাস বাঁটুন</string>
+    <string name="setup_resume">চলতি দান চালিয়ে যান</string>
+    <string name="setup_score">মুক্ত খেলা: %2$dটির মধ্যে %1$dটি জয়</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">ফেলা তাসের মতো একই রং (কড়ি, ঢোল, পাতা, সূর্য) বা একই মানের তাস দিন।</string>
+    <string name="how_2">কিছুই মেলে না? গাদাটা ছুঁয়ে দিন। তোলা তাস মিললে দিতে পারেন; না মিললে পাস দিন।</string>
+    <string name="how_3">পাড়ার নিয়ম আসে একে একে: ৮, ২, গোলাম, টেক্কা, তারপর “শেষটা!”।</string>
+    <string name="how_4">প্রতিটি দানের নিজস্ব নম্বর আছে: একই নম্বর হুবহু একই তাস আবার বাঁটে।</string>
+    <string name="settings_fair">এখানে কোনো বিজ্ঞাপন নেই, কেনাকাটা নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছে ফেলুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">খাতা</string>
+    <string name="album_progress">%1$d / %2$dটি চ্যালেঞ্জ</string>
+    <string name="album_locked">চ্যালেঞ্জ %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিল পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিল পাওয়া বাকি</string>
+    <string name="album_backs">তাসের পিঠ</string>
+    <string name="album_backs_text">প্রতিটি সিন্দুক আফ্রিকান ছাপা কাপড়ের নতুন নকশা খোলে। যেটা পছন্দ, সেটা ছুঁয়ে দিন।</string>
+    <string name="album_back">পিঠ নং %1$d</string>
+    <string name="album_back_locked">পিঠ নং %1$d, এখনো বন্ধ</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">টুর্নামেন্টের পরে %1$dটি চ্যালেঞ্জ জয়</item>
+        <item quantity="other">টুর্নামেন্টের পরে %1$dটি চ্যালেঞ্জ জয়</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

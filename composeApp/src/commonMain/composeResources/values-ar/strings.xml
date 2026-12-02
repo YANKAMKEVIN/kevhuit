@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة التحدي %1$d</string>
+    <string name="home_daily_locked">تحدي اليوم بعد الفوز بـ%1$d من التحديات</string>
+    <string name="home_daily_done">فزت بتحدي اليوم</string>
+    <string name="upcoming">قريبًا: %1$s (التحدي %2$d)</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d تحدٍّ</item>
+        <item quantity="one">صندوق بعد تحدٍّ واحد</item>
+        <item quantity="two">صندوق بعد تحدّيين</item>
+        <item quantity="few">صندوق بعد %1$d تحديات</item>
+        <item quantity="many">صندوق بعد %1$d تحديًا</item>
+        <item quantity="other">صندوق بعد %1$d تحدٍّ</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">الفناء</string>
+    <string name="stage_1">السوق</string>
+    <string name="stage_2">جلسة الشاي المسائية</string>
+    <string name="stage_3">المقهى الشعبي</string>
+    <string name="stage_4">عيد الحيّ</string>
+    <string name="stage_5">البطولة الكبرى</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">التحدي %1$d</string>
+    <string name="game_daily">تحدي اليوم</string>
+    <string name="game_free">لعبة حرّة</string>
+    <string name="game_duo">لاعبان</string>
+    <string name="game_hard">تحدٍّ صعب</string>
+    <string name="game_beyond">ما بعد البطولة</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <plurals name="game_rules_count">
+        <item quantity="zero">%1$d قاعدة من قواعد الحيّ</item>
+        <item quantity="one">قاعدة واحدة من قواعد الحيّ</item>
+        <item quantity="two">قاعدتان من قواعد الحيّ</item>
+        <item quantity="few">%1$d قواعد من قواعد الحيّ</item>
+        <item quantity="many">%1$d قاعدة من قواعد الحيّ</item>
+        <item quantity="other">%1$d قاعدة من قواعد الحيّ</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">الأخيرة!</string>
+    <string name="tool_announced">تمّ الإعلان</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_pass">تمرير</string>
+    <string name="tool_restart">من جديد</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">الودع</string>
+    <string name="suit_tambour">الطبول</string>
+    <string name="suit_feuille">الأوراق</string>
+    <string name="suit_soleil">الشموس</string>
+    <string name="rank_as">آس</string>
+    <string name="rank_valet">ولد</string>
+    <string name="rank_dame">بنت</string>
+    <string name="rank_roi">شايب</string>
+    <string name="card_label">%1$s %2$s</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">J</string>
+    <string name="card_index_dame">Q</string>
+    <string name="card_index_roi">K</string>
+    <string name="state_playable">يمكن لعبها</string>
+    <string name="state_waiting">لا تناسب الآن</string>
+    <plurals name="pile_label">
+        <item quantity="zero">كومة السحب، %1$d بطاقة</item>
+        <item quantity="one">كومة السحب، بطاقة واحدة</item>
+        <item quantity="two">كومة السحب، بطاقتان</item>
+        <item quantity="few">كومة السحب، %1$d بطاقات</item>
+        <item quantity="many">كومة السحب، %1$d بطاقة</item>
+        <item quantity="other">كومة السحب، %1$d بطاقة</item>
+    </plurals>
+    <string name="discard_label">كومة الرمي: %1$s</string>
+    <string name="discard_asked">كومة الرمي: %1$s. النوع المطلوب: %2$s</string>
+    <string name="player_name">اللاعب %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">أوا</string>
+    <string name="opponent_moussa">موسى</string>
+    <string name="opponent_fanta">الخالة فانتا</string>
+    <string name="opponent_kofi">الجدّ كوفي</string>
+    <string name="opponent_awa_text">تلعب على هواها، وتنسى أحيانًا أن تعلن.</string>
+    <string name="opponent_moussa_text">مستعجل دائمًا: يرمي أكبر بطاقة لديه متى استطاع.</string>
+    <string name="opponent_fanta_text">تحتفظ ببطاقات 8 للنهاية وتهاجم كل من يقترب من الفوز.</string>
+    <string name="opponent_kofi_text">يعدّ البطاقات ويعرف الأنواع التي تنقصك.</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">الـ8</string>
+    <string name="rule_deux">الـ2</string>
+    <string name="rule_valet">الولد</string>
+    <string name="rule_as">الآس</string>
+    <string name="rule_annonce">«الأخيرة!»</string>
+    <string name="rule_huit_text">تُلعب فوق أي بطاقة وتختار النوع المطلوب.</string>
+    <string name="rule_deux_text">يسحب اللاعب التالي بطاقتين، إلا إذا ردّ بـ2 أخرى (فتتراكم).</string>
+    <string name="rule_valet_text">يخسر اللاعب التالي دوره.</string>
+    <string name="rule_as_text">ينعكس اتجاه اللعب (في لعبة لاعبَين، تلعب مرة أخرى).</string>
+    <string name="rule_annonce_text">قبل أن ترمي بطاقتك قبل الأخيرة، أعلن «الأخيرة!»، وإلا سحبت بطاقتين.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">ارمِ بطاقة من نوع كومة الرمي نفسه: المس 7 الودع.</string>
+    <string name="lesson_draw">لا تناسب أي بطاقة: المس كومة السحب لتأخذ بطاقة.</string>
+    <string name="lesson_eight">جديد: الـ8 تُلعب فوق أي بطاقة. ارمها، ثم اختر النوع المطلوب.</string>
+    <string name="lesson_two">جديد: الـ2 تجعل اللاعب التالي يسحب بطاقتين. ارمها!</string>
+    <string name="lesson_jack">جديد: الولد يجعل اللاعب التالي يخسر دوره.</string>
+    <string name="lesson_ace">جديد: الآس يعكس اتجاه اللعب.</string>
+    <string name="lesson_announce">جديد: بقيت لديك بطاقتان فقط؟ المس «الأخيرة!» قبل أن ترمي.</string>
+    <string name="refused_no_match">يجب أن تكون البطاقة من نوع %1$s أو بقيمة %2$s.</string>
+    <string name="refused_not_your_turn">انتظر دورك.</string>
+    <string name="refused_must_stack">ردّ بـ2، أو اسحب البطاقات الـ%1$d.</string>
+    <string name="refused_only_drawn">بعد السحب، لا يمكن رمي إلا البطاقة المسحوبة.</string>
+    <string name="refused_needs_suit">اختر النوع المطلوب.</string>
+    <string name="refused_not_in_hand">هذه البطاقة ليست في يدك.</string>
+    <string name="refused_cannot_pass">اسحب أولًا: لا تمرير إلا بعد السحب.</string>
+    <string name="refused_game_over">انتهت الجولة.</string>
+    <string name="status_turn">دورك: النوع %1$s أو القيمة %2$s، وإلا فاسحب.</string>
+    <string name="status_turn_wild">دورك: النوع %1$s أو القيمة %2$s أو 8، وإلا فاسحب.</string>
+    <string name="status_penalty">أنت تتعرّض لهجوم: ردّ بـ2، أو اسحب بطاقات العقوبة (%1$d).</string>
+    <string name="status_drawn">ارمِ البطاقة المسحوبة، أو مرّر.</string>
+    <string name="status_thinking">دور %1$s، لحظة تفكير…</string>
+    <string name="hint_nothing_fits">لا شيء يناسب كومة الرمي: اسحب.</string>
+    <string name="hint_take_penalty">ليست لديك 2 للردّ: اسحب البطاقات الـ%1$d.</string>
+    <string name="hint_stack">ردّ الهجوم بـ%1$s: سيسحب اللاعب التالي.</string>
+    <string name="hint_play_drawn">البطاقة المسحوبة تناسب: ارمِ %1$s.</string>
+    <string name="hint_attack">%2$s على وشك الفوز: أوقف تقدّمه بـ%1$s.</string>
+    <string name="hint_eight_only">لا يناسب إلا الـ8: ارمها واطلب %1$s، النوع الأكثر لديك.</string>
+    <string name="hint_follow_suit">تابع النوع بـ%1$s واحتفظ ببطاقات 8 لما بعد.</string>
+    <string name="hint_switch_suit">غيّر النوع بـ%1$s: لديك بطاقات أكثر منه.</string>
+    <string name="hint_reverse">ارمِ %1$s: ينعكس الاتجاه وتنتظر اليد الأقصر.</string>
+    <string name="hint_announce">وأعلن «الأخيرة!» قبل أن ترمي.</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">الأخيرة!</string>
+    <string name="bubble_forgot">نسيان! +2</string>
+    <string name="bubble_pass">تمرير</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">أيّ نوع تطلب؟</string>
+    <plurals name="suit_count">
+        <item quantity="zero">في اليد: %1$d</item>
+        <item quantity="one">في اليد: %1$d</item>
+        <item quantity="two">في اليد: %1$d</item>
+        <item quantity="few">في اليد: %1$d</item>
+        <item quantity="many">في اليد: %1$d</item>
+        <item quantity="other">في اليد: %1$d</item>
+    </plurals>
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">الجولة محفوظة: ستجدها كما تركتها تمامًا.</string>
+    <string name="pause_rules">القواعد المعمول بها</string>
+    <string name="pause_rule_line">%1$s: %2$s</string>
+    <string name="pause_base_rule">ارمِ بطاقة من النوع نفسه أو بالقيمة نفسها. أول من تنفد بطاقاته يفوز.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">إعادة الجولة من البداية</string>
+    <string name="pause_home">الرئيسية</string>
+    <string name="handover_title">دور اللاعب %1$d</string>
+    <string name="handover_text">مرّر الهاتف دون أن تنظر: بطاقاتك مخفية.</string>
+    <string name="handover_go">أنا هنا، لنلعب</string>
+    <string name="seed_line">الجولة رقم %1$s · البصمة %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">الفوز في هذه الجولة لـ%1$s</string>
+    <string name="lost_replay">إعادة الجولة نفسها</string>
+    <string name="tip_announce">تذكّر: قبل بطاقتك الأخيرة، المس «الأخيرة!»، وإلا سحبت بطاقتين.</string>
+    <string name="tip_stack">تذكّر: احتفظ بـ2 لتردّ الهجوم بدل أن تسحب.</string>
+    <string name="tip_eight">تذكّر: احتفظ بالـ8 للحظة التي لا يناسب فيها شيء آخر.</string>
+    <string name="tip_follow">تذكّر: تابع النوع الذي لديك منه أكثر البطاقات.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">ضربة جميلة!</string>
+    <string name="win_title_1">يد معلّم!</string>
+    <string name="win_title_2">رهيب!</string>
+    <string name="win_title_3">لا يُقهر!</string>
+    <string name="win_title_4">يا لها من لعبة!</string>
+    <string name="win_title_5">المقهى كله يصفّق لك!</string>
+    <string name="win_title_6">نظرة ثاقبة!</string>
+    <string name="win_title_7">لديك حسّ اللعب!</string>
+    <string name="win_praise_3">بلا تلميح، والأدوار: %1$d. فنّ حقيقي.</string>
+    <string name="win_praise_hints">فوز، والأدوار: %1$d. في المرة القادمة جرّب بلا تلميح.</string>
+    <string name="win_praise_2">لعب جيد، والأدوار: %1$d.</string>
+    <string name="win_praise_1">فوز، والأدوار: %1$d. أسرِع أكثر لتنال النجمة الثالثة.</string>
+    <string name="win_continue">متابعة</string>
+    <string name="win_new_deal">جولة جديدة</string>
+    <string name="win_duo">أحسنت يا لاعب %1$d!</string>
+    <string name="win_chest_open">فُتح صندوق مرحلة «%1$s»: ظهر بطاقات جديد!</string>
+    <string name="win_unlock">في التحدي القادم: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">لاعبان على الهاتف نفسه: تتبادلانه في كل دور، وتبقى البطاقات مخفية.</string>
+    <string name="setup_opponents">حول الطاولة</string>
+    <string name="setup_rules">قواعد الحيّ</string>
+    <string name="setup_hand">%1$d بطاقات في اليد</string>
+    <string name="setup_hand_less">بطاقة أقل</string>
+    <string name="setup_hand_more">بطاقة أكثر</string>
+    <string name="setup_play">وزّع البطاقات</string>
+    <string name="setup_resume">متابعة الجولة الجارية</string>
+    <string name="setup_score">الألعاب الحرّة: فزت بـ%1$d من %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">ارمِ بطاقة من نوع كومة الرمي نفسه (الودع، الطبول، الأوراق، الشموس) أو بقيمتها نفسها.</string>
+    <string name="how_2">لا شيء يناسب؟ المس كومة السحب. إن ناسبت البطاقة المسحوبة يمكنك رميها، وإلا فمرّر.</string>
+    <string name="how_3">تصل قواعد الحيّ واحدة تلو الأخرى: الـ8، الـ2، الولد، الآس، ثم «الأخيرة!».</string>
+    <string name="how_4">لكل جولة رقمها: الرقم نفسه يوزّع البطاقات نفسها تمامًا.</string>
+    <string name="settings_fair">لا إعلانات هنا، ولا مشتريات، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">الدفتر</string>
+    <string name="album_progress">%1$d / %2$d من التحديات</string>
+    <string name="album_locked">يُفتح في التحدي %1$d</string>
+    <string name="album_stamp_done">ختم مكتسب</string>
+    <string name="album_stamp_todo">ختم ينتظرك</string>
+    <string name="album_backs">ظهور البطاقات</string>
+    <string name="album_backs_text">كل صندوق يفتح نقشة جديدة من القماش الأفريقي. المس النقشة التي تريدها.</string>
+    <string name="album_back">الظهر رقم %1$d</string>
+    <string name="album_back_locked">الظهر رقم %1$d، ما زال مقفلًا</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">%1$d تحدٍّ فزت به بعد البطولة</item>
+        <item quantity="one">تحدٍّ واحد فزت به بعد البطولة</item>
+        <item quantity="two">تحدّيان فزت بهما بعد البطولة</item>
+        <item quantity="few">%1$d تحديات فزت بها بعد البطولة</item>
+        <item quantity="many">%1$d تحديًا فزت به بعد البطولة</item>
+        <item quantity="other">%1$d تحدٍّ فزت به بعد البطولة</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

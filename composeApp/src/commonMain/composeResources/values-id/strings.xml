@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan tantangan %1$d</string>
+    <string name="home_daily_locked">Tantangan harian setelah %1$d tantangan</string>
+    <string name="home_daily_done">Tantangan harian dimenangkan</string>
+    <string name="upcoming">Segera: %1$s (tantangan %2$d)</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d tantangan</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">Halaman rumah</string>
+    <string name="stage_1">Pasar</string>
+    <string name="stage_2">Obrolan teh sore</string>
+    <string name="stage_3">Warung</string>
+    <string name="stage_4">Pesta kampung</string>
+    <string name="stage_5">Turnamen besar</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Tantangan %1$d</string>
+    <string name="game_daily">Tantangan harian</string>
+    <string name="game_free">Permainan bebas</string>
+    <string name="game_duo">Berdua</string>
+    <string name="game_hard">Tantangan sulit</string>
+    <string name="game_beyond">Di luar turnamen</string>
+    <string name="game_pause">Jeda</string>
+    <plurals name="game_rules_count">
+        <item quantity="other">%1$d aturan kampung</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">Terakhir!</string>
+    <string name="tool_announced">Sudah diumumkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_pass">Lewat</string>
+    <string name="tool_restart">Ulangi</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">kerang</string>
+    <string name="suit_tambour">gendang</string>
+    <string name="suit_feuille">daun</string>
+    <string name="suit_soleil">matahari</string>
+    <string name="rank_as">as</string>
+    <string name="rank_valet">jack</string>
+    <string name="rank_dame">queen</string>
+    <string name="rank_roi">king</string>
+    <string name="card_label">%1$s %2$s</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">J</string>
+    <string name="card_index_dame">Q</string>
+    <string name="card_index_roi">K</string>
+    <string name="state_playable">bisa dimainkan</string>
+    <string name="state_waiting">belum cocok sekarang</string>
+    <plurals name="pile_label">
+        <item quantity="other">Tumpukan ambil, %1$d kartu</item>
+    </plurals>
+    <string name="discard_label">Tumpukan buang: %1$s</string>
+    <string name="discard_asked">Tumpukan buang: %1$s. Jenis yang diminta: %2$s</string>
+    <string name="player_name">Pemain %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_moussa">Moussa</string>
+    <string name="opponent_fanta">Tante Fanta</string>
+    <string name="opponent_kofi">Pak Kofi</string>
+    <string name="opponent_awa_text">Dia main pakai feeling, dan kadang lupa mengumumkan.</string>
+    <string name="opponent_moussa_text">Selalu terburu-buru: dia memasang kartu terbesarnya begitu bisa.</string>
+    <string name="opponent_fanta_text">Dia menyimpan kartu 8 untuk akhir dan menyerang siapa pun yang hampir menang.</string>
+    <string name="opponent_kofi_text">Dia menghitung kartu dan tahu jenis apa yang tidak kamu punya.</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">Kartu 8</string>
+    <string name="rule_deux">Kartu 2</string>
+    <string name="rule_valet">Jack</string>
+    <string name="rule_as">As</string>
+    <string name="rule_annonce">“Terakhir!”</string>
+    <string name="rule_huit_text">Bisa dipasang di atas kartu apa saja dan memilih jenis yang diminta.</string>
+    <string name="rule_deux_text">Pemain berikutnya mengambil 2 kartu, kecuali dia membalas dengan kartu 2 (jumlahnya bertambah).</string>
+    <string name="rule_valet_text">Pemain berikutnya kehilangan giliran.</string>
+    <string name="rule_as_text">Arah permainan berbalik (kalau berdua, kamu main lagi).</string>
+    <string name="rule_annonce_text">Sebelum memasang kartu kedua dari terakhir, umumkan “Terakhir!”, kalau tidak kamu mengambil 2 kartu.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">Pasang kartu dengan jenis yang sama dengan tumpukan buang: sentuh 7 kerang.</string>
+    <string name="lesson_draw">Tak ada kartu yang cocok: sentuh tumpukan ambil untuk mengambil satu kartu.</string>
+    <string name="lesson_eight">Baru: kartu 8 bisa dipasang di atas apa saja. Pasang, lalu pilih jenis yang diminta.</string>
+    <string name="lesson_two">Baru: kartu 2 membuat pemain berikutnya mengambil 2 kartu. Pasang!</string>
+    <string name="lesson_jack">Baru: jack membuat pemain berikutnya kehilangan giliran.</string>
+    <string name="lesson_ace">Baru: as membalik arah permainan.</string>
+    <string name="lesson_announce">Baru: tinggal dua kartu? Sentuh “Terakhir!” sebelum memasang.</string>
+    <string name="refused_no_match">Harus jenis %1$s atau angka %2$s.</string>
+    <string name="refused_not_your_turn">Tunggu giliranmu.</string>
+    <string name="refused_must_stack">Balas dengan kartu 2, atau ambil %1$d kartu itu.</string>
+    <string name="refused_only_drawn">Setelah mengambil, hanya kartu yang diambil yang boleh dipasang.</string>
+    <string name="refused_needs_suit">Pilih jenis yang diminta.</string>
+    <string name="refused_not_in_hand">Kartu itu tidak ada di tanganmu.</string>
+    <string name="refused_cannot_pass">Ambil kartu dulu: lewat hanya boleh setelah mengambil.</string>
+    <string name="refused_game_over">Ronde sudah selesai.</string>
+    <string name="status_turn">Giliranmu: jenis %1$s atau angka %2$s, kalau tidak ambil kartu.</string>
+    <string name="status_turn_wild">Giliranmu: jenis %1$s, angka %2$s, atau kartu 8, kalau tidak ambil kartu.</string>
+    <string name="status_penalty">Kamu diserang: balas dengan kartu 2, atau ambil %1$d kartu.</string>
+    <string name="status_drawn">Pasang kartu yang diambil, atau lewat.</string>
+    <string name="status_thinking">%1$s sedang berpikir…</string>
+    <string name="hint_nothing_fits">Tak ada yang cocok dengan tumpukan buang: ambil kartu.</string>
+    <string name="hint_take_penalty">Kamu tak punya kartu 2 untuk membalas: ambil %1$d kartu itu.</string>
+    <string name="hint_stack">Balas serangan dengan %1$s: pemain berikutnya yang harus mengambil.</string>
+    <string name="hint_play_drawn">Kartu yang diambil cocok: pasang %1$s.</string>
+    <string name="hint_attack">%2$s hampir menang: hambat dengan %1$s.</string>
+    <string name="hint_eight_only">Hanya kartu 8 yang bisa: pasang dan minta %1$s, jenis yang paling banyak kamu punya.</string>
+    <string name="hint_follow_suit">Ikuti jenisnya dengan %1$s dan simpan kartu 8 untuk nanti.</string>
+    <string name="hint_switch_suit">Ganti jenis dengan %1$s: kartumu lebih banyak di jenis itu.</string>
+    <string name="hint_reverse">Pasang %1$s: arah berbalik dan tangan paling sedikit harus menunggu.</string>
+    <string name="hint_announce">Lalu umumkan “Terakhir!” sebelum memasang.</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">Terakhir!</string>
+    <string name="bubble_forgot">Lupa! +2</string>
+    <string name="bubble_pass">Lewat</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">Jenis apa yang kamu minta?</string>
+    <plurals name="suit_count">
+        <item quantity="other">%1$d di tangan</item>
+    </plurals>
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Ronde ini tersimpan: kamu akan menemukannya persis seperti tadi.</string>
+    <string name="pause_rules">Aturan yang berlaku</string>
+    <string name="pause_rule_line">%1$s: %2$s</string>
+    <string name="pause_base_rule">Pasang kartu dengan jenis atau angka yang sama. Yang pertama kehabisan kartu menang.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Ulangi ronde</string>
+    <string name="pause_home">Beranda</string>
+    <string name="handover_title">Giliran pemain %1$d</string>
+    <string name="handover_text">Berikan ponsel tanpa mengintip: kartumu tersembunyi.</string>
+    <string name="handover_go">Ini aku, ayo main</string>
+    <string name="seed_line">Ronde no. %1$s · sidik %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s memenangkan ronde ini</string>
+    <string name="lost_replay">Main lagi ronde yang sama</string>
+    <string name="tip_announce">Ingat: sebelum kartu terakhirmu, sentuh “Terakhir!”, kalau tidak kamu mengambil 2 kartu.</string>
+    <string name="tip_stack">Ingat: simpan kartu 2 untuk membalas serangan daripada mengambil kartu.</string>
+    <string name="tip_eight">Ingat: simpan kartu 8 untuk saat tak ada kartu lain yang bisa.</string>
+    <string name="tip_follow">Ingat: ikuti jenis yang kartunya paling banyak kamu punya.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Langkah jitu!</string>
+    <string name="win_title_1">Tangan ahli!</string>
+    <string name="win_title_2">Mantap!</string>
+    <string name="win_title_3">Tak terkalahkan!</string>
+    <string name="win_title_4">Permainan yang seru!</string>
+    <string name="win_title_5">Seisi warung bertepuk tangan!</string>
+    <string name="win_title_6">Jeli sekali!</string>
+    <string name="win_title_7">Nalurimu tajam!</string>
+    <string name="win_praise_3">Tanpa petunjuk, dalam %1$d giliran: luar biasa.</string>
+    <string name="win_praise_hints">Menang dalam %1$d giliran. Lain kali, coba tanpa petunjuk.</string>
+    <string name="win_praise_2">Main bagus, dalam %1$d giliran.</string>
+    <string name="win_praise_1">Menang dalam %1$d giliran. Coba lebih cepat untuk bintang ke-3.</string>
+    <string name="win_continue">Lanjut</string>
+    <string name="win_new_deal">Ronde baru</string>
+    <string name="win_duo">Hebat, pemain %1$d!</string>
+    <string name="win_chest_open">Peti tahap “%1$s” terbuka: punggung kartu baru!</string>
+    <string name="win_unlock">Di tantangan berikutnya: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Dua pemain di satu ponsel: kalian bergantian memegangnya tiap giliran, kartu tetap tersembunyi.</string>
+    <string name="setup_opponents">Di sekeliling meja</string>
+    <string name="setup_rules">Aturan kampung</string>
+    <string name="setup_hand">%1$d kartu di tangan</string>
+    <string name="setup_hand_less">Kurangi satu kartu</string>
+    <string name="setup_hand_more">Tambah satu kartu</string>
+    <string name="setup_play">Bagikan kartu</string>
+    <string name="setup_resume">Lanjutkan ronde yang sedang berjalan</string>
+    <string name="setup_score">Permainan bebas: menang %1$d dari %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Pasang kartu dengan jenis yang sama (kerang, gendang, daun, matahari) atau angka yang sama dengan tumpukan buang.</string>
+    <string name="how_2">Tak ada yang cocok? Sentuh tumpukan ambil. Kalau kartu yang diambil cocok, kamu boleh memasangnya; kalau tidak, lewat.</string>
+    <string name="how_3">Aturan kampung datang satu per satu: kartu 8, kartu 2, jack, as, lalu “Terakhir!”.</string>
+    <string name="how_4">Setiap ronde punya nomor: nomor yang sama membagikan kartu yang persis sama.</string>
+    <string name="settings_fair">Tanpa iklan, tanpa pembelian, tanpa nyawa, tanpa menunggu, tanpa akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Sentuh lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Buku catatan</string>
+    <string name="album_progress">%1$d / %2$d tantangan</string>
+    <string name="album_locked">Terbuka di tantangan %1$d</string>
+    <string name="album_stamp_done">Stempel didapat</string>
+    <string name="album_stamp_todo">Stempel yang bisa didapat</string>
+    <string name="album_backs">Punggung kartu</string>
+    <string name="album_backs_text">Setiap peti membuka motif kain Afrika baru. Sentuh yang kamu suka.</string>
+    <string name="album_back">Punggung no. %1$d</string>
+    <string name="album_back_locked">Punggung no. %1$d, masih terkunci</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">%1$d tantangan dimenangkan di luar turnamen</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>
