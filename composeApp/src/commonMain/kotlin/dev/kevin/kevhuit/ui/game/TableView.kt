@@ -29,7 +29,6 @@ import dev.kevin.kevhuit.game.GameEvent
 import dev.kevin.kevhuit.game.GameUiState
 import dev.kevin.kevhuit.game.Overlay
 import dev.kevin.kevhuit.game.Pointer
-import dev.kevin.kevhuit.scene.Box as Area
 import dev.kevin.kevhuit.scene.HandOrder
 import dev.kevin.kevhuit.scene.TableGeometry
 import dev.kevin.kevhuit.scene.TableScene
@@ -45,6 +44,7 @@ import dev.kevin.kevhuit.ui.text.stateText
 import dev.kevin.kevhuit.ui.theme.Dimens
 import dev.kevin.kevhuit.ui.theme.MaquisTheme
 import kotlin.math.roundToInt
+import dev.kevin.kevhuit.scene.Box as Area
 
 /** Les textes que la table écrit elle-même (noms, bulles), déjà traduits, et leurs styles. */
 class TableLabels(
