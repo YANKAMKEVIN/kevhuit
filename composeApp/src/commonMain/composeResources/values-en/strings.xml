@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume challenge %1$d</string>
+    <string name="home_daily_locked">Challenge of the day after %1$d challenges</string>
+    <string name="home_daily_done">Challenge of the day won</string>
+    <string name="upcoming">Coming soon: %1$s (challenge %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d challenge</item>
+        <item quantity="other">Chest in %1$d challenges</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">The Yard</string>
+    <string name="stage_1">The Market</string>
+    <string name="stage_2">The Evening Tea Circle</string>
+    <string name="stage_3">The Street Café</string>
+    <string name="stage_4">The Block Party</string>
+    <string name="stage_5">The Grand Tournament</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Challenge %1$d</string>
+    <string name="game_daily">Challenge of the day</string>
+    <string name="game_free">Free game</string>
+    <string name="game_duo">Two players</string>
+    <string name="game_hard">Tough challenge</string>
+    <string name="game_beyond">Beyond the tournament</string>
+    <string name="game_pause">Pause</string>
+    <plurals name="game_rules_count">
+        <item quantity="one">%1$d house rule</item>
+        <item quantity="other">%1$d house rules</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">Last card!</string>
+    <string name="tool_announced">Announced</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_pass">Pass</string>
+    <string name="tool_restart">Start over</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">cowries</string>
+    <string name="suit_tambour">drums</string>
+    <string name="suit_feuille">leaves</string>
+    <string name="suit_soleil">suns</string>
+    <string name="rank_as">ace</string>
+    <string name="rank_valet">jack</string>
+    <string name="rank_dame">queen</string>
+    <string name="rank_roi">king</string>
+    <string name="card_label">%1$s of %2$s</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">J</string>
+    <string name="card_index_dame">Q</string>
+    <string name="card_index_roi">K</string>
+    <string name="state_playable">playable</string>
+    <string name="state_waiting">doesn't fit right now</string>
+    <plurals name="pile_label">
+        <item quantity="one">Draw pile, %1$d card</item>
+        <item quantity="other">Draw pile, %1$d cards</item>
+    </plurals>
+    <string name="discard_label">Discard pile: %1$s</string>
+    <string name="discard_asked">Discard pile: %1$s. Suit asked for: %2$s</string>
+    <string name="player_name">Player %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_moussa">Moussa</string>
+    <string name="opponent_fanta">Auntie Fanta</string>
+    <string name="opponent_kofi">Elder Kofi</string>
+    <string name="opponent_awa_text">She plays on instinct, and sometimes forgets to announce.</string>
+    <string name="opponent_moussa_text">Always in a hurry: he plays his biggest card as soon as he can.</string>
+    <string name="opponent_fanta_text">She saves her 8s for the end and attacks whoever gets close to winning.</string>
+    <string name="opponent_kofi_text">He counts the cards and knows which suits you're missing.</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">The 8</string>
+    <string name="rule_deux">The 2</string>
+    <string name="rule_valet">The jack</string>
+    <string name="rule_as">The ace</string>
+    <string name="rule_annonce">“Last card!”</string>
+    <string name="rule_huit_text">It goes on anything and picks the suit asked for.</string>
+    <string name="rule_deux_text">The next player draws 2 cards, unless they send it back with a 2 (it adds up).</string>
+    <string name="rule_valet_text">The next player misses a turn.</string>
+    <string name="rule_as_text">The direction of play reverses (with two players, you play again).</string>
+    <string name="rule_annonce_text">Before playing your second-to-last card, announce “Last card!”, or you draw 2 cards.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">Play a card of the same suit as the discard pile: tap the 7 of cowries.</string>
+    <string name="lesson_draw">No card fits: tap the draw pile to take a card.</string>
+    <string name="lesson_eight">New: the 8 goes on anything. Play it, then choose the suit to ask for.</string>
+    <string name="lesson_two">New: the 2 makes the next player draw 2 cards. Play it!</string>
+    <string name="lesson_jack">New: the jack makes the next player miss a turn.</string>
+    <string name="lesson_ace">New: the ace reverses the direction of play.</string>
+    <string name="lesson_announce">New: only two cards left? Tap “Last card!” before you play.</string>
+    <string name="refused_no_match">You need %1$s, or another %2$s.</string>
+    <string name="refused_not_your_turn">Wait for your turn.</string>
+    <string name="refused_must_stack">Send it back with a 2, or draw the %1$d cards.</string>
+    <string name="refused_only_drawn">After drawing, only the card you drew can be played.</string>
+    <string name="refused_needs_suit">Choose the suit to ask for.</string>
+    <string name="refused_not_in_hand">That card isn't in your hand.</string>
+    <string name="refused_cannot_pass">Draw first: you can only pass after drawing.</string>
+    <string name="refused_game_over">The deal is over.</string>
+    <string name="status_turn">Your turn: %1$s or another %2$s, or else draw.</string>
+    <string name="status_turn_wild">Your turn: %1$s, another %2$s or an 8, or else draw.</string>
+    <string name="status_penalty">You're under attack: send it back with a 2, or draw %1$d cards.</string>
+    <string name="status_drawn">Play the card you drew, or pass.</string>
+    <string name="status_thinking">%1$s is thinking…</string>
+    <string name="hint_nothing_fits">Nothing fits on the discard pile: draw.</string>
+    <string name="hint_take_penalty">You have no 2 to send it back: draw the %1$d cards.</string>
+    <string name="hint_stack">Send the attack back with your %1$s: the next player will draw.</string>
+    <string name="hint_play_drawn">The card you drew fits: play the %1$s.</string>
+    <string name="hint_attack">%2$s is close to winning: slow them down with the %1$s.</string>
+    <string name="hint_eight_only">Only your 8 works: play it and ask for %1$s, the suit you have most of.</string>
+    <string name="hint_follow_suit">Follow suit with the %1$s and keep your 8s for later.</string>
+    <string name="hint_switch_suit">Switch suits with the %1$s: you have more cards in that one.</string>
+    <string name="hint_reverse">Play the %1$s: the direction reverses and the shortest hand has to wait.</string>
+    <string name="hint_announce">And announce “Last card!” before you play.</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">Last card!</string>
+    <string name="bubble_forgot">Forgot! +2</string>
+    <string name="bubble_pass">I pass</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">Which suit do you ask for?</string>
+    <plurals name="suit_count">
+        <item quantity="one">%1$d in hand</item>
+        <item quantity="other">%1$d in hand</item>
+    </plurals>
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your deal is saved: you'll find it just as you left it.</string>
+    <string name="pause_rules">Rules in play</string>
+    <string name="pause_rule_line">%1$s: %2$s</string>
+    <string name="pause_base_rule">Play a card of the same suit or the same value. The first player with no cards left wins.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Restart the deal</string>
+    <string name="pause_home">Home</string>
+    <string name="handover_title">Player %1$d's turn</string>
+    <string name="handover_text">Pass the phone without peeking: your hand is hidden.</string>
+    <string name="handover_go">It's me, let's play</string>
+    <string name="seed_line">Deal no. %1$s · fingerprint %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s won this deal</string>
+    <string name="lost_replay">Replay the same deal</string>
+    <string name="tip_announce">Remember: before your last card, tap “Last card!”, or you draw 2 cards.</string>
+    <string name="tip_stack">Remember: keep a 2 to send an attack back instead of drawing.</string>
+    <string name="tip_eight">Remember: keep your 8 for when nothing else works.</string>
+    <string name="tip_follow">Remember: follow the suit you have the most cards in.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Nice move!</string>
+    <string name="win_title_1">Masterful hand!</string>
+    <string name="win_title_2">That's sweet!</string>
+    <string name="win_title_3">Unbeatable!</string>
+    <string name="win_title_4">What a game!</string>
+    <string name="win_title_5">The whole café is cheering!</string>
+    <string name="win_title_6">Well spotted!</string>
+    <string name="win_title_7">You've got the knack!</string>
+    <string name="win_praise_3">No hints, in %1$d turns: pure artistry.</string>
+    <string name="win_praise_hints">Won in %1$d turns. Next time, try it without hints.</string>
+    <string name="win_praise_2">Well played, in %1$d turns.</string>
+    <string name="win_praise_1">Won in %1$d turns. Aim for fewer turns to get the 3rd star.</string>
+    <string name="win_continue">Continue</string>
+    <string name="win_new_deal">New deal</string>
+    <string name="win_duo">Well done, player %1$d!</string>
+    <string name="win_chest_open">Chest of “%1$s” opened: a new card back!</string>
+    <string name="win_unlock">Next challenge: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Two players on the same phone: pass it back and forth each turn, and your hand stays hidden.</string>
+    <string name="setup_opponents">Around the table</string>
+    <string name="setup_rules">House rules</string>
+    <string name="setup_hand">%1$d cards in hand</string>
+    <string name="setup_hand_less">One card fewer</string>
+    <string name="setup_hand_more">One card more</string>
+    <string name="setup_play">Deal</string>
+    <string name="setup_resume">Resume the current deal</string>
+    <string name="setup_score">Free games: %1$d won out of %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Play a card of the same suit (cowries, drums, leaves, suns) or the same value as the discard pile.</string>
+    <string name="how_2">Nothing fits? Tap the draw pile. If the card you draw fits, you can play it; if not, pass.</string>
+    <string name="how_3">House rules arrive one at a time: the 8, the 2, the jack, the ace, then “Last card!”.</string>
+    <string name="how_4">Every deal has its own number: the same number deals exactly the same cards again.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Notebook</string>
+    <string name="album_progress">%1$d / %2$d challenges</string>
+    <string name="album_locked">Opens at challenge %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <string name="album_backs">Card backs</string>
+    <string name="album_backs_text">Each chest unlocks a new wax-print design. Tap the one you want.</string>
+    <string name="album_back">Back no. %1$d</string>
+    <string name="album_back_locked">Back no. %1$d, still locked</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d challenge won beyond the tournament</item>
+        <item quantity="other">%1$d challenges won beyond the tournament</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

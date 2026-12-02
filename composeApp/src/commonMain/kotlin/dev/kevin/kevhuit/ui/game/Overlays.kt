@@ -35,6 +35,7 @@ import dev.kevin.kevhuit.resources.pause_base_rule
 import dev.kevin.kevhuit.resources.pause_home
 import dev.kevin.kevhuit.resources.pause_restart
 import dev.kevin.kevhuit.resources.pause_resume
+import dev.kevin.kevhuit.resources.pause_rule_line
 import dev.kevin.kevhuit.resources.pause_rules
 import dev.kevin.kevhuit.resources.pause_saved
 import dev.kevin.kevhuit.resources.pause_title
@@ -112,7 +113,10 @@ fun PauseSheet(
         Text(stringResource(Res.string.pause_rules), style = MaquisTheme.type.bodyStrong)
         Text("• " + stringResource(Res.string.pause_base_rule), style = MaquisTheme.type.label)
         Rule.entries.filter { it in state.table.config.rules }.forEach {
-            Text("• " + stringResource(it.label) + " : " + stringResource(it.text), style = MaquisTheme.type.label)
+            Text(
+                "• " + stringResource(Res.string.pause_rule_line, stringResource(it.label), stringResource(it.text)),
+                style = MaquisTheme.type.label,
+            )
         }
         AppButton(
             stringResource(Res.string.pause_resume),

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Continuar o desafio %1$d</string>
+    <string name="home_daily_locked">Desafio do dia depois de %1$d desafios</string>
+    <string name="home_daily_done">Desafio do dia vencido</string>
+    <string name="upcoming">Em breve: %1$s (desafio %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d desafio</item>
+        <item quantity="other">Baú em %1$d desafios</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">O quintal</string>
+    <string name="stage_1">A feira</string>
+    <string name="stage_2">A roda do chá</string>
+    <string name="stage_3">O boteco</string>
+    <string name="stage_4">A festa do bairro</string>
+    <string name="stage_5">O grande torneio</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Desafio %1$d</string>
+    <string name="game_daily">Desafio do dia</string>
+    <string name="game_free">Partida livre</string>
+    <string name="game_duo">Dois jogadores</string>
+    <string name="game_hard">Desafio difícil</string>
+    <string name="game_beyond">Além do torneio</string>
+    <string name="game_pause">Pausa</string>
+    <plurals name="game_rules_count">
+        <item quantity="one">%1$d regra da casa</item>
+        <item quantity="other">%1$d regras da casa</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">Última!</string>
+    <string name="tool_announced">Anunciada</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_pass">Passar</string>
+    <string name="tool_restart">Recomeçar</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">búzios</string>
+    <string name="suit_tambour">tambores</string>
+    <string name="suit_feuille">folhas</string>
+    <string name="suit_soleil">sóis</string>
+    <string name="rank_as">ás</string>
+    <string name="rank_valet">valete</string>
+    <string name="rank_dame">dama</string>
+    <string name="rank_roi">rei</string>
+    <string name="card_label">%1$s de %2$s</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">J</string>
+    <string name="card_index_dame">Q</string>
+    <string name="card_index_roi">K</string>
+    <string name="state_playable">dá para jogar</string>
+    <string name="state_waiting">não serve agora</string>
+    <plurals name="pile_label">
+        <item quantity="one">Monte, %1$d carta</item>
+        <item quantity="other">Monte, %1$d cartas</item>
+    </plurals>
+    <string name="discard_label">Descarte: %1$s</string>
+    <string name="discard_asked">Descarte: %1$s. Naipe pedido: %2$s</string>
+    <string name="player_name">Jogador %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_moussa">Moussa</string>
+    <string name="opponent_fanta">Tia Fanta</string>
+    <string name="opponent_kofi">Seu Kofi</string>
+    <string name="opponent_awa_text">Ela joga no instinto e às vezes esquece de anunciar.</string>
+    <string name="opponent_moussa_text">Sempre com pressa: ele joga a carta mais alta assim que pode.</string>
+    <string name="opponent_fanta_text">Ela guarda os 8 para o fim e ataca quem chega perto de ganhar.</string>
+    <string name="opponent_kofi_text">Ele conta as cartas e sabe quais naipes faltam para você.</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">O 8</string>
+    <string name="rule_deux">O 2</string>
+    <string name="rule_valet">O valete</string>
+    <string name="rule_as">O ás</string>
+    <string name="rule_annonce">«Última!»</string>
+    <string name="rule_huit_text">Vai em cima de qualquer carta e escolhe o naipe pedido.</string>
+    <string name="rule_deux_text">O próximo compra 2 cartas, a não ser que devolva com outro 2 (vai somando).</string>
+    <string name="rule_valet_text">O próximo perde a vez.</string>
+    <string name="rule_as_text">O sentido do jogo se inverte (em dois, você joga de novo).</string>
+    <string name="rule_annonce_text">Antes de jogar a penúltima carta, anuncie «Última!»; se não, você compra 2 cartas.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">Jogue uma carta do mesmo naipe do descarte: toque no 7 de búzios.</string>
+    <string name="lesson_draw">Nenhuma carta serve: toque no monte para comprar uma.</string>
+    <string name="lesson_eight">Novidade: o 8 vai em cima de qualquer carta. Jogue e escolha o naipe pedido.</string>
+    <string name="lesson_two">Novidade: o 2 faz o próximo comprar 2 cartas. Jogue!</string>
+    <string name="lesson_jack">Novidade: o valete faz o próximo perder a vez.</string>
+    <string name="lesson_ace">Novidade: o ás inverte o sentido do jogo.</string>
+    <string name="lesson_announce">Novidade: só duas cartas na mão? Toque em «Última!» antes de jogar.</string>
+    <string name="refused_no_match">Precisa de uma carta de %1$s ou de valor %2$s.</string>
+    <string name="refused_not_your_turn">Espere a sua vez.</string>
+    <string name="refused_must_stack">Devolva com um 2, ou compre as %1$d cartas.</string>
+    <string name="refused_only_drawn">Depois de comprar, só a carta comprada pode ser jogada.</string>
+    <string name="refused_needs_suit">Escolha o naipe pedido.</string>
+    <string name="refused_not_in_hand">Essa carta não está na sua mão.</string>
+    <string name="refused_cannot_pass">Compre primeiro: só se passa depois de comprar.</string>
+    <string name="refused_game_over">A rodada acabou.</string>
+    <string name="status_turn">Sua vez: %1$s ou valor %2$s; se não, compre.</string>
+    <string name="status_turn_wild">Sua vez: %1$s, valor %2$s ou um 8; se não, compre.</string>
+    <string name="status_penalty">Você está sendo atacado: devolva com um 2, ou compre %1$d cartas.</string>
+    <string name="status_drawn">Jogue a carta comprada, ou passe.</string>
+    <string name="status_thinking">%1$s está pensando…</string>
+    <string name="hint_nothing_fits">Nada serve no descarte: compre.</string>
+    <string name="hint_take_penalty">Você não tem um 2 para devolver: compre as %1$d cartas.</string>
+    <string name="hint_stack">Devolva o ataque com seu %1$s: o próximo é que vai comprar.</string>
+    <string name="hint_play_drawn">A carta comprada serve: jogue seu %1$s.</string>
+    <string name="hint_attack">%2$s está perto de ganhar: segure o avanço com seu %1$s.</string>
+    <string name="hint_eight_only">Só o seu 8 serve: jogue e peça %1$s, o naipe que você mais tem.</string>
+    <string name="hint_follow_suit">Siga o naipe com seu %1$s e guarde os 8 para depois.</string>
+    <string name="hint_switch_suit">Mude de naipe com seu %1$s: você tem mais cartas desse.</string>
+    <string name="hint_reverse">Jogue seu %1$s: o sentido se inverte e a mão mais curta espera.</string>
+    <string name="hint_announce">E anuncie «Última!» antes de jogar.</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">Última!</string>
+    <string name="bubble_forgot">Esqueceu! +2</string>
+    <string name="bubble_pass">Passo</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">Qual naipe você pede?</string>
+    <plurals name="suit_count">
+        <item quantity="one">%1$d na mão</item>
+        <item quantity="other">%1$d na mão</item>
+    </plurals>
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">A rodada está salva: você vai encontrá-la do jeitinho que deixou.</string>
+    <string name="pause_rules">Regras em jogo</string>
+    <string name="pause_rule_line">%1$s: %2$s</string>
+    <string name="pause_base_rule">Jogue uma carta do mesmo naipe ou do mesmo valor. Quem ficar sem cartas primeiro ganha.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar a rodada</string>
+    <string name="pause_home">Início</string>
+    <string name="handover_title">Vez do jogador %1$d</string>
+    <string name="handover_text">Passe o celular sem olhar: a sua mão está escondida.</string>
+    <string name="handover_go">Sou eu, vou jogar</string>
+    <string name="seed_line">Rodada nº %1$s · impressão %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s ganhou esta rodada</string>
+    <string name="lost_replay">Jogar a mesma rodada de novo</string>
+    <string name="tip_announce">Lembre-se: antes da última carta, toque em «Última!», senão você compra 2 cartas.</string>
+    <string name="tip_stack">Lembre-se: guarde um 2 para devolver um ataque em vez de comprar.</string>
+    <string name="tip_eight">Lembre-se: guarde o 8 para quando nada mais servir.</string>
+    <string name="tip_follow">Lembre-se: siga o naipe em que você tem mais cartas.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Bela jogada!</string>
+    <string name="win_title_1">Mão de mestre!</string>
+    <string name="win_title_2">Arrasou!</string>
+    <string name="win_title_3">Imbatível!</string>
+    <string name="win_title_4">Que partida!</string>
+    <string name="win_title_5">O boteco inteiro te aplaude!</string>
+    <string name="win_title_6">Bem pensado!</string>
+    <string name="win_title_7">Você tem faro!</string>
+    <string name="win_praise_3">Sem dica, em %1$d vezes: obra de arte.</string>
+    <string name="win_praise_hints">Ganhou em %1$d vezes. Na próxima, tente sem dica.</string>
+    <string name="win_praise_2">Bem jogado, em %1$d vezes.</string>
+    <string name="win_praise_1">Ganhou em %1$d vezes. Tente terminar mais rápido para a 3ª estrela.</string>
+    <string name="win_continue">Continuar</string>
+    <string name="win_new_deal">Nova rodada</string>
+    <string name="win_duo">Parabéns, jogador %1$d!</string>
+    <string name="win_chest_open">Baú da etapa «%1$s» aberto: um verso de cartas novo!</string>
+    <string name="win_unlock">No próximo desafio: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Dois jogadores no mesmo celular: vocês passam o aparelho a cada vez, e a mão fica escondida.</string>
+    <string name="setup_opponents">Em volta da mesa</string>
+    <string name="setup_rules">Regras da casa</string>
+    <string name="setup_hand">%1$d cartas na mão</string>
+    <string name="setup_hand_less">Uma carta a menos</string>
+    <string name="setup_hand_more">Uma carta a mais</string>
+    <string name="setup_play">Dar as cartas</string>
+    <string name="setup_resume">Continuar a rodada em andamento</string>
+    <string name="setup_score">Partidas livres: %1$d vencidas de %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Jogue uma carta do mesmo naipe (búzios, tambores, folhas, sóis) ou do mesmo valor do descarte.</string>
+    <string name="how_2">Nada serve? Toque no monte. Se a carta comprada servir, você pode jogá-la; se não, passe.</string>
+    <string name="how_3">As regras da casa chegam uma a uma: o 8, o 2, o valete, o ás e depois «Última!».</string>
+    <string name="how_4">Cada rodada tem seu número: o mesmo número distribui exatamente as mesmas cartas.</string>
+    <string name="settings_fair">Aqui não tem anúncio, nem compra, nem vidas, nem espera, nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Caderno</string>
+    <string name="album_progress">%1$d / %2$d desafios</string>
+    <string name="album_locked">Abre no desafio %1$d</string>
+    <string name="album_stamp_done">Carimbo conquistado</string>
+    <string name="album_stamp_todo">Carimbo a conquistar</string>
+    <string name="album_backs">Versos das cartas</string>
+    <string name="album_backs_text">Cada baú libera uma estampa africana nova. Toque na que você quiser.</string>
+    <string name="album_back">Verso nº %1$d</string>
+    <string name="album_back_locked">Verso nº %1$d, ainda fechado</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d desafio vencido além do torneio</item>
+        <item quantity="other">%1$d desafios vencidos além do torneio</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do celular</string>
+</resources>

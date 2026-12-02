@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">चुनौती %1$d जारी रखें</string>
+    <string name="home_daily_locked">%1$d चुनौतियों के बाद आज की चुनौती</string>
+    <string name="home_daily_done">आज की चुनौती जीत ली</string>
+    <string name="upcoming">जल्द आ रहा है: %1$s (चुनौती %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d तारा</item>
+        <item quantity="other">%1$d तारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d चुनौती बाद संदूक</item>
+        <item quantity="other">%1$d चुनौतियों बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">आँगन</string>
+    <string name="stage_1">बाज़ार</string>
+    <string name="stage_2">शाम की चाय-बैठक</string>
+    <string name="stage_3">ढाबा</string>
+    <string name="stage_4">मोहल्ले का मेला</string>
+    <string name="stage_5">बड़ा टूर्नामेंट</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">चुनौती %1$d</string>
+    <string name="game_daily">आज की चुनौती</string>
+    <string name="game_free">खुली बाज़ी</string>
+    <string name="game_duo">दो खिलाड़ी</string>
+    <string name="game_hard">कड़ी चुनौती</string>
+    <string name="game_beyond">टूर्नामेंट से आगे</string>
+    <string name="game_pause">विराम</string>
+    <plurals name="game_rules_count">
+        <item quantity="one">मोहल्ले का %1$d नियम</item>
+        <item quantity="other">मोहल्ले के %1$d नियम</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">आखिरी!</string>
+    <string name="tool_announced">बोल दिया</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_pass">पास</string>
+    <string name="tool_restart">फिर से शुरू</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">कौड़ी</string>
+    <string name="suit_tambour">ढोल</string>
+    <string name="suit_feuille">पत्ती</string>
+    <string name="suit_soleil">सूरज</string>
+    <string name="rank_as">इक्का</string>
+    <string name="rank_valet">गुलाम</string>
+    <string name="rank_dame">बेगम</string>
+    <string name="rank_roi">बादशाह</string>
+    <string name="card_label">%1$s (%2$s)</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">J</string>
+    <string name="card_index_dame">Q</string>
+    <string name="card_index_roi">K</string>
+    <string name="state_playable">चल सकता है</string>
+    <string name="state_waiting">अभी नहीं चलेगा</string>
+    <plurals name="pile_label">
+        <item quantity="one">गड्डी, %1$d कार्ड</item>
+        <item quantity="other">गड्डी, %1$d कार्ड</item>
+    </plurals>
+    <string name="discard_label">फेंके गए कार्ड: %1$s</string>
+    <string name="discard_asked">फेंके गए कार्ड: %1$s। माँगा गया रंग: %2$s</string>
+    <string name="player_name">खिलाड़ी %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">आवा</string>
+    <string name="opponent_moussa">मूसा</string>
+    <string name="opponent_fanta">फ़ांटा मौसी</string>
+    <string name="opponent_kofi">कोफ़ी दादा</string>
+    <string name="opponent_awa_text">वह अंदाज़े से खेलती है, और कभी-कभी बोलना भूल जाती है।</string>
+    <string name="opponent_moussa_text">हमेशा जल्दी में: मौका मिलते ही सबसे बड़ा कार्ड चल देता है।</string>
+    <string name="opponent_fanta_text">वे अपने 8 आखिर के लिए बचाती हैं और जो जीत के करीब हो, उस पर हमला करती हैं।</string>
+    <string name="opponent_kofi_text">वे कार्ड गिनते हैं और जानते हैं कि आपके पास कौन-से रंग नहीं हैं।</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">8</string>
+    <string name="rule_deux">2</string>
+    <string name="rule_valet">गुलाम</string>
+    <string name="rule_as">इक्का</string>
+    <string name="rule_annonce">“आखिरी!”</string>
+    <string name="rule_huit_text">यह किसी भी कार्ड पर चलता है और रंग माँगता है।</string>
+    <string name="rule_deux_text">अगला खिलाड़ी 2 कार्ड उठाता है, जब तक वह अपने 2 से जवाब न दे (तब जुर्माना जुड़ता जाता है)।</string>
+    <string name="rule_valet_text">अगले खिलाड़ी की बारी छूट जाती है।</string>
+    <string name="rule_as_text">खेल की दिशा उलट जाती है (दो खिलाड़ियों में आप फिर से चलते हैं)।</string>
+    <string name="rule_annonce_text">आखिरी से पहला कार्ड चलने से पहले “आखिरी!” बोलें, नहीं तो 2 कार्ड उठाने पड़ेंगे।</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">फेंके गए कार्ड के रंग का कार्ड चलें: कौड़ी का 7 छुएँ।</string>
+    <string name="lesson_draw">कोई कार्ड नहीं चलता: एक कार्ड उठाने के लिए गड्डी छुएँ।</string>
+    <string name="lesson_eight">नया: 8 किसी भी कार्ड पर चलता है। उसे चलें, फिर माँगा जाने वाला रंग चुनें।</string>
+    <string name="lesson_two">नया: 2 अगले खिलाड़ी से 2 कार्ड उठवाता है। चलिए!</string>
+    <string name="lesson_jack">नया: गुलाम अगले खिलाड़ी की बारी छुड़वा देता है।</string>
+    <string name="lesson_ace">नया: इक्का खेल की दिशा उलट देता है।</string>
+    <string name="lesson_announce">नया: बस दो कार्ड बचे? चलने से पहले “आखिरी!” छुएँ।</string>
+    <string name="refused_no_match">रंग %1$s या मान %2$s चाहिए।</string>
+    <string name="refused_not_your_turn">अपनी बारी का इंतज़ार करें।</string>
+    <string name="refused_must_stack">2 से जवाब दें, या %1$d कार्ड उठाएँ।</string>
+    <string name="refused_only_drawn">उठाने के बाद सिर्फ़ उठाया हुआ कार्ड ही चल सकता है।</string>
+    <string name="refused_needs_suit">माँगा जाने वाला रंग चुनें।</string>
+    <string name="refused_not_in_hand">यह कार्ड आपके हाथ में नहीं है।</string>
+    <string name="refused_cannot_pass">पहले कार्ड उठाएँ: पास उठाने के बाद ही होता है।</string>
+    <string name="refused_game_over">बाज़ी खत्म हो गई।</string>
+    <string name="status_turn">आपकी बारी: रंग %1$s या मान %2$s, नहीं तो कार्ड उठाएँ।</string>
+    <string name="status_turn_wild">आपकी बारी: रंग %1$s, मान %2$s या कोई 8, नहीं तो कार्ड उठाएँ।</string>
+    <string name="status_penalty">आप पर हमला हुआ है: 2 से जवाब दें, या %1$d कार्ड उठाएँ।</string>
+    <string name="status_drawn">उठाया हुआ कार्ड चलें, या पास करें।</string>
+    <string name="status_thinking">%1$s सोच रहे हैं…</string>
+    <string name="hint_nothing_fits">फेंके गए कार्ड पर कुछ नहीं चलता: कार्ड उठाएँ।</string>
+    <string name="hint_take_penalty">जवाब देने के लिए आपके पास 2 नहीं है: %1$d कार्ड उठाएँ।</string>
+    <string name="hint_stack">अपने %1$s से हमला लौटा दें: अब अगला खिलाड़ी उठाएगा।</string>
+    <string name="hint_play_drawn">उठाया हुआ कार्ड चलता है: %1$s चलें।</string>
+    <string name="hint_attack">%2$s जीतने के करीब हैं: %1$s से उनकी रफ़्तार रोकें।</string>
+    <string name="hint_eight_only">बस आपका 8 चलता है: उसे चलें और रंग %1$s माँगें, वही आपके पास सबसे ज़्यादा है।</string>
+    <string name="hint_follow_suit">%1$s से रंग का साथ दें और अपने 8 बाद के लिए रखें।</string>
+    <string name="hint_switch_suit">%1$s से रंग बदलें: उस रंग के कार्ड आपके पास ज़्यादा हैं।</string>
+    <string name="hint_reverse">%1$s चलें: दिशा उलटेगी और सबसे छोटे हाथ वाले को इंतज़ार करना होगा।</string>
+    <string name="hint_announce">और चलने से पहले “आखिरी!” बोलें।</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">आखिरी!</string>
+    <string name="bubble_forgot">भूल गए! +2</string>
+    <string name="bubble_pass">पास</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">आप कौन-सा रंग माँगेंगे?</string>
+    <plurals name="suit_count">
+        <item quantity="one">हाथ में %1$d</item>
+        <item quantity="other">हाथ में %1$d</item>
+    </plurals>
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">बाज़ी सहेज ली गई है: लौटने पर सब वैसा ही मिलेगा।</string>
+    <string name="pause_rules">लागू नियम</string>
+    <string name="pause_rule_line">%1$s: %2$s</string>
+    <string name="pause_base_rule">उसी रंग या उसी मान का कार्ड चलें। जिसके कार्ड पहले खत्म हों, वह जीतता है।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">बाज़ी फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+    <string name="handover_title">खिलाड़ी %1$d की बारी</string>
+    <string name="handover_text">बिना झाँके फ़ोन आगे बढ़ाएँ: आपके कार्ड छिपे हैं।</string>
+    <string name="handover_go">मैं हूँ, चलो खेलें</string>
+    <string name="seed_line">बाज़ी नं. %1$s · छाप %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">यह बाज़ी %1$s ने जीती</string>
+    <string name="lost_replay">यही बाज़ी फिर से खेलें</string>
+    <string name="tip_announce">याद रखें: आखिरी कार्ड से पहले “आखिरी!” छुएँ, नहीं तो 2 कार्ड उठाने पड़ेंगे।</string>
+    <string name="tip_stack">याद रखें: कार्ड उठाने के बजाय हमला लौटाने के लिए एक 2 बचाकर रखें।</string>
+    <string name="tip_eight">याद रखें: अपना 8 तब के लिए रखें जब और कुछ न चले।</string>
+    <string name="tip_follow">याद रखें: उस रंग का साथ दें जिसके कार्ड आपके पास सबसे ज़्यादा हों।</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">शानदार चाल!</string>
+    <string name="win_title_1">उस्ताद का हाथ!</string>
+    <string name="win_title_2">धमाल!</string>
+    <string name="win_title_3">कोई टक्कर नहीं!</string>
+    <string name="win_title_4">क्या बाज़ी थी!</string>
+    <string name="win_title_5">पूरा ढाबा ताली बजा रहा है!</string>
+    <string name="win_title_6">खूब पहचाना!</string>
+    <string name="win_title_7">क्या सूझ-बूझ है!</string>
+    <string name="win_praise_3">बिना संकेत, %1$d चालों में: कमाल का खेल।</string>
+    <string name="win_praise_hints">%1$d चालों में जीत। अगली बार बिना संकेत के आज़माएँ।</string>
+    <string name="win_praise_2">बढ़िया खेले, %1$d चालों में।</string>
+    <string name="win_praise_1">%1$d चालों में जीत। तीसरे तारे के लिए और जल्दी जीतें।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+    <string name="win_new_deal">नई बाज़ी</string>
+    <string name="win_duo">शाबाश, खिलाड़ी %1$d!</string>
+    <string name="win_chest_open">“%1$s” का संदूक खुला: कार्डों की नई पीठ!</string>
+    <string name="win_unlock">अगली चुनौती में: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">एक ही फ़ोन पर दो खिलाड़ी: हर बारी पर फ़ोन एक-दूसरे को दें, कार्ड छिपे रहते हैं।</string>
+    <string name="setup_opponents">मेज़ के चारों ओर</string>
+    <string name="setup_rules">मोहल्ले के नियम</string>
+    <string name="setup_hand">हाथ में %1$d कार्ड</string>
+    <string name="setup_hand_less">एक कार्ड कम</string>
+    <string name="setup_hand_more">एक कार्ड ज़्यादा</string>
+    <string name="setup_play">कार्ड बाँटें</string>
+    <string name="setup_resume">चल रही बाज़ी जारी रखें</string>
+    <string name="setup_score">खुली बाज़ियाँ: %2$d में से %1$d जीतीं</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">फेंके गए कार्ड जैसे रंग (कौड़ी, ढोल, पत्ती, सूरज) या जैसे मान का कार्ड चलें।</string>
+    <string name="how_2">कुछ नहीं चलता? गड्डी छुएँ। उठाया हुआ कार्ड चले तो उसे चल सकते हैं; नहीं तो पास करें।</string>
+    <string name="how_3">मोहल्ले के नियम एक-एक कर आते हैं: 8, 2, गुलाम, इक्का, फिर “आखिरी!”।</string>
+    <string name="how_4">हर बाज़ी का अपना नंबर होता है: वही नंबर ठीक वही कार्ड फिर से बाँटता है।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न ख़रीदारी, न जानें, न इंतज़ार, न खाता। सब कुछ ऑफ़लाइन चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब कुछ मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">डायरी</string>
+    <string name="album_progress">%1$d / %2$d चुनौतियाँ</string>
+    <string name="album_locked">चुनौती %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी बाकी</string>
+    <string name="album_backs">कार्डों की पीठ</string>
+    <string name="album_backs_text">हर संदूक एक नया अफ़्रीकी छापे वाला डिज़ाइन खोलता है। जो पसंद हो, उसे छुएँ।</string>
+    <string name="album_back">पीठ नं. %1$d</string>
+    <string name="album_back_locked">पीठ नं. %1$d, अभी बंद</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबा सिलसिला: %1$d दिन</item>
+        <item quantity="other">सबसे लंबा सिलसिला: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">टूर्नामेंट से आगे %1$d चुनौती जीती</item>
+        <item quantity="other">टूर्नामेंट से आगे %1$d चुनौतियाँ जीतीं</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

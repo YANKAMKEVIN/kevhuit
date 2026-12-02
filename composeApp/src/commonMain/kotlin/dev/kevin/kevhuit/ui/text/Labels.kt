@@ -9,6 +9,10 @@ import dev.kevin.kevhuit.domain.model.Seat
 import dev.kevin.kevhuit.domain.model.Suit
 import dev.kevin.kevhuit.game.GameUiState
 import dev.kevin.kevhuit.resources.Res
+import dev.kevin.kevhuit.resources.card_index_as
+import dev.kevin.kevhuit.resources.card_index_dame
+import dev.kevin.kevhuit.resources.card_index_roi
+import dev.kevin.kevhuit.resources.card_index_valet
 import dev.kevin.kevhuit.resources.card_label
 import dev.kevin.kevhuit.resources.discard_asked
 import dev.kevin.kevhuit.resources.discard_label
@@ -80,6 +84,21 @@ fun rankName(rank: Rank): String =
         Rank.ROI -> stringResource(Res.string.rank_roi)
         else -> rank.short
     }
+
+/** Valeur écrite dans le coin d'une carte : « V », « D », « R » en français, « J », « Q », « K » ailleurs. */
+@Composable
+fun cardIndex(rank: Rank): String =
+    when (rank) {
+        Rank.AS -> stringResource(Res.string.card_index_as)
+        Rank.VALET -> stringResource(Res.string.card_index_valet)
+        Rank.DAME -> stringResource(Res.string.card_index_dame)
+        Rank.ROI -> stringResource(Res.string.card_index_roi)
+        else -> rank.short
+    }
+
+/** Les treize valeurs écrites dans la langue en cours, pour le dessin des cartes (hors composition). */
+@Composable
+fun cardIndices(): Map<Rank, String> = Rank.entries.associateWith { cardIndex(it) }
 
 /** « 8 de cauri » pour les lecteurs d'écran et les conseils. */
 @Composable

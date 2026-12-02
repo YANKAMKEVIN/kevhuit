@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Huit\ndu maquis</string>
+    <string name="app_title" translatable="false">Huit\ndu maquis</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -59,6 +59,11 @@
     <string name="rank_dame">dame</string>
     <string name="rank_roi">roi</string>
     <string name="card_label">%1$s de %2$s</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">V</string>
+    <string name="card_index_dame">D</string>
+    <string name="card_index_roi">R</string>
     <string name="state_playable">jouable</string>
     <string name="state_waiting">ne va pas maintenant</string>
     <plurals name="pile_label">
@@ -137,6 +142,7 @@
     <string name="pause_title">Pause</string>
     <string name="pause_saved">La donne est gardée : tu la retrouveras telle quelle.</string>
     <string name="pause_rules">Règles en jeu</string>
+    <string name="pause_rule_line">%1$s : %2$s</string>
     <string name="pause_base_rule">Pose une carte de la même couleur ou de la même valeur. Le premier qui n’a plus de cartes gagne.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer la donne</string>
@@ -217,4 +223,6 @@
         <item quantity="one">%1$d défi gagné au-delà du tournoi</item>
         <item quantity="other">%1$d défis gagnés au-delà du tournoi</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

@@ -36,6 +36,7 @@ import dev.kevin.kevhuit.ui.cards.CardInk
 import dev.kevin.kevhuit.ui.components.GhostHand
 import dev.kevin.kevhuit.ui.components.LocalAnimated
 import dev.kevin.kevhuit.ui.text.StateText
+import dev.kevin.kevhuit.ui.text.cardIndices
 import dev.kevin.kevhuit.ui.text.cardLabel
 import dev.kevin.kevhuit.ui.text.discardLabel
 import dev.kevin.kevhuit.ui.text.pileLabel
@@ -85,6 +86,7 @@ fun TableView(
     val measurer = rememberTextMeasurer(cacheSize = TEXT_CACHE)
     val labels = tableLabels(state)
     val type = MaquisTheme.type
+    val indices = cardIndices()
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val minTarget = with(density) { Dimens.minTarget.toPx() }
@@ -98,7 +100,7 @@ fun TableView(
                     minTarget,
                 )
             }
-        val paint = TablePaint(CardInk(measurer, type.number), labels, back, animated)
+        val paint = TablePaint(CardInk(measurer, type.number, indices), labels, back, animated)
         Canvas(Modifier.fillMaxSize().testTag("table")) { drawTable(g, state, scene, frame, paint) }
         Targets(g, state, onEvent)
         val pointed = pointerArea(g, state)

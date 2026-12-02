@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir con el reto %1$d</string>
+    <string name="home_daily_locked">Reto del día tras %1$d retos</string>
+    <string name="home_daily_done">Reto del día ganado</string>
+    <string name="upcoming">Próximamente: %1$s (reto %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d reto</item>
+        <item quantity="other">Cofre en %1$d retos</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">El patio</string>
+    <string name="stage_1">El mercado</string>
+    <string name="stage_2">La tertulia del té</string>
+    <string name="stage_3">La terraza</string>
+    <string name="stage_4">La fiesta del barrio</string>
+    <string name="stage_5">El gran torneo</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Reto %1$d</string>
+    <string name="game_daily">Reto del día</string>
+    <string name="game_free">Partida libre</string>
+    <string name="game_duo">Dos jugadores</string>
+    <string name="game_hard">Reto difícil</string>
+    <string name="game_beyond">Más allá del torneo</string>
+    <string name="game_pause">Pausa</string>
+    <plurals name="game_rules_count">
+        <item quantity="one">%1$d regla de la casa</item>
+        <item quantity="other">%1$d reglas de la casa</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_announce">¡Última!</string>
+    <string name="tool_announced">Anunciada</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_pass">Pasar</string>
+    <string name="tool_restart">Empezar de nuevo</string>
+
+    <!-- Cartes -->
+    <string name="suit_cauri">caurís</string>
+    <string name="suit_tambour">tambores</string>
+    <string name="suit_feuille">hojas</string>
+    <string name="suit_soleil">soles</string>
+    <string name="rank_as">as</string>
+    <string name="rank_valet">jota</string>
+    <string name="rank_dame">reina</string>
+    <string name="rank_roi">rey</string>
+    <string name="card_label">%1$s de %2$s</string>
+    <!-- Valeurs écrites dans le coin des cartes -->
+    <string name="card_index_as">A</string>
+    <string name="card_index_valet">J</string>
+    <string name="card_index_dame">Q</string>
+    <string name="card_index_roi">K</string>
+    <string name="state_playable">se puede jugar</string>
+    <string name="state_waiting">no entra por ahora</string>
+    <plurals name="pile_label">
+        <item quantity="one">Mazo, %1$d carta</item>
+        <item quantity="other">Mazo, %1$d cartas</item>
+    </plurals>
+    <string name="discard_label">Descarte: %1$s</string>
+    <string name="discard_asked">Descarte: %1$s. Palo pedido: %2$s</string>
+    <string name="player_name">Jugador %1$d</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_awa">Awa</string>
+    <string name="opponent_moussa">Moussa</string>
+    <string name="opponent_fanta">Tía Fanta</string>
+    <string name="opponent_kofi">Don Kofi</string>
+    <string name="opponent_awa_text">Juega por instinto, y a veces se le olvida anunciar.</string>
+    <string name="opponent_moussa_text">Siempre con prisa: pone su carta más alta en cuanto puede.</string>
+    <string name="opponent_fanta_text">Guarda sus 8 para el final y ataca a quien se acerca a la meta.</string>
+    <string name="opponent_kofi_text">Cuenta las cartas y sabe qué palos te faltan.</string>
+
+    <!-- Règles de quartier -->
+    <string name="rule_huit">El 8</string>
+    <string name="rule_deux">El 2</string>
+    <string name="rule_valet">La jota</string>
+    <string name="rule_as">El as</string>
+    <string name="rule_annonce">«¡Última!»</string>
+    <string name="rule_huit_text">Va sobre cualquier carta y elige el palo que se pide.</string>
+    <string name="rule_deux_text">El siguiente roba 2 cartas, salvo que lo devuelva con otro 2 (se van sumando).</string>
+    <string name="rule_valet_text">El siguiente pierde su turno.</string>
+    <string name="rule_as_text">El sentido del juego se invierte (a dos, vuelves a jugar).</string>
+    <string name="rule_annonce_text">Antes de poner tu penúltima carta, anuncia «¡Última!»; si no, robas 2 cartas.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_play">Pon una carta del mismo palo que el descarte: toca el 7 de caurís.</string>
+    <string name="lesson_draw">No entra ninguna carta: toca el mazo para robar una.</string>
+    <string name="lesson_eight">Novedad: el 8 va sobre cualquier carta. Ponlo y elige el palo que pides.</string>
+    <string name="lesson_two">Novedad: el 2 hace robar 2 cartas al siguiente. ¡Ponlo!</string>
+    <string name="lesson_jack">Novedad: la jota hace perder el turno al siguiente.</string>
+    <string name="lesson_ace">Novedad: el as invierte el sentido del juego.</string>
+    <string name="lesson_announce">Novedad: ¿solo te quedan dos cartas? Toca «¡Última!» antes de jugar.</string>
+    <string name="refused_no_match">Necesitas una carta de %1$s o de valor %2$s.</string>
+    <string name="refused_not_your_turn">Espera tu turno.</string>
+    <string name="refused_must_stack">Devuélvelo con un 2, o roba las %1$d cartas.</string>
+    <string name="refused_only_drawn">Después de robar, solo se puede poner la carta robada.</string>
+    <string name="refused_needs_suit">Elige el palo que pides.</string>
+    <string name="refused_not_in_hand">Esa carta no está en tu mano.</string>
+    <string name="refused_cannot_pass">Roba primero: solo se pasa después de robar.</string>
+    <string name="refused_game_over">La mano ha terminado.</string>
+    <string name="status_turn">Te toca: %1$s o valor %2$s; si no, roba.</string>
+    <string name="status_turn_wild">Te toca: %1$s, valor %2$s o un 8; si no, roba.</string>
+    <string name="status_penalty">Te atacan: devuélvelo con un 2, o roba %1$d cartas.</string>
+    <string name="status_drawn">Pon la carta robada, o pasa.</string>
+    <string name="status_thinking">%1$s está pensando…</string>
+    <string name="hint_nothing_fits">No entra nada sobre el descarte: roba.</string>
+    <string name="hint_take_penalty">No tienes un 2 para devolverlo: roba las %1$d cartas.</string>
+    <string name="hint_stack">Devuelve el ataque con tu %1$s: el siguiente tendrá que robar.</string>
+    <string name="hint_play_drawn">La carta que robaste entra: pon tu %1$s.</string>
+    <string name="hint_attack">%2$s está a punto de ganar: frena su avance con tu %1$s.</string>
+    <string name="hint_eight_only">Solo te sirve el 8: ponlo y pide %1$s, el palo del que más tienes.</string>
+    <string name="hint_follow_suit">Sigue el palo con tu %1$s y guarda tus 8 para más tarde.</string>
+    <string name="hint_switch_suit">Cambia de palo con tu %1$s: tienes más cartas de ese.</string>
+    <string name="hint_reverse">Pon tu %1$s: el sentido se invierte y la mano más corta espera.</string>
+    <string name="hint_announce">Y anuncia «¡Última!» antes de jugar.</string>
+
+    <!-- Bulles sur la table -->
+    <string name="bubble_announce">¡Última!</string>
+    <string name="bubble_forgot">¡Olvido! +2</string>
+    <string name="bubble_pass">Paso</string>
+
+    <!-- Fenêtres -->
+    <string name="suit_title">¿Qué palo pides?</string>
+    <plurals name="suit_count">
+        <item quantity="one">%1$d en la mano</item>
+        <item quantity="other">%1$d en la mano</item>
+    </plurals>
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">La mano está guardada: la encontrarás tal como la dejaste.</string>
+    <string name="pause_rules">Reglas en juego</string>
+    <string name="pause_rule_line">%1$s: %2$s</string>
+    <string name="pause_base_rule">Pon una carta del mismo palo o del mismo valor. El primero que se queda sin cartas gana.</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Reiniciar la mano</string>
+    <string name="pause_home">Inicio</string>
+    <string name="handover_title">Turno del jugador %1$d</string>
+    <string name="handover_text">Pasa el teléfono sin mirar: tu mano está oculta.</string>
+    <string name="handover_go">Soy yo, a jugar</string>
+    <string name="seed_line">Mano n.º %1$s · huella %2$s</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s ha ganado esta mano</string>
+    <string name="lost_replay">Volver a jugar la misma mano</string>
+    <string name="tip_announce">Recuerda: antes de tu última carta, toca «¡Última!»; si no, robas 2 cartas.</string>
+    <string name="tip_stack">Recuerda: guarda un 2 para devolver un ataque en vez de robar.</string>
+    <string name="tip_eight">Recuerda: guarda tu 8 para cuando no entre nada más.</string>
+    <string name="tip_follow">Recuerda: sigue el palo del que más cartas tienes.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">¡Buena jugada!</string>
+    <string name="win_title_1">¡Mano maestra!</string>
+    <string name="win_title_2">¡Qué pasada!</string>
+    <string name="win_title_3">¡Imbatible!</string>
+    <string name="win_title_4">¡Vaya partida!</string>
+    <string name="win_title_5">¡Toda la terraza te aplaude!</string>
+    <string name="win_title_6">¡Bien visto!</string>
+    <string name="win_title_7">¡Tienes olfato!</string>
+    <string name="win_praise_3">Sin pistas, en %1$d turnos: una obra maestra.</string>
+    <string name="win_praise_hints">Ganada en %1$d turnos. La próxima, prueba sin pistas.</string>
+    <string name="win_praise_2">Bien jugado, en %1$d turnos.</string>
+    <string name="win_praise_1">Ganada en %1$d turnos. Intenta acabar antes para la 3.ª estrella.</string>
+    <string name="win_continue">Continuar</string>
+    <string name="win_new_deal">Nueva mano</string>
+    <string name="win_duo">¡Bravo, jugador %1$d!</string>
+    <string name="win_chest_open">Cofre de la etapa «%1$s» abierto: ¡un reverso de cartas nuevo!</string>
+    <string name="win_unlock">En el próximo reto: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Dos jugadores en el mismo teléfono: os lo pasáis en cada turno y la mano queda oculta.</string>
+    <string name="setup_opponents">Alrededor de la mesa</string>
+    <string name="setup_rules">Reglas de la casa</string>
+    <string name="setup_hand">%1$d cartas en la mano</string>
+    <string name="setup_hand_less">Una carta menos</string>
+    <string name="setup_hand_more">Una carta más</string>
+    <string name="setup_play">Repartir</string>
+    <string name="setup_resume">Seguir con la mano en curso</string>
+    <string name="setup_score">Partidas libres: %1$d ganadas de %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo se juega</string>
+    <string name="how_1">Pon una carta del mismo palo (caurís, tambores, hojas, soles) o del mismo valor que el descarte.</string>
+    <string name="how_2">¿No entra ninguna? Toca el mazo. Si la carta robada entra, puedes ponerla; si no, pasa.</string>
+    <string name="how_3">Las reglas de la casa llegan una a una: el 8, el 2, la jota, el as y luego «¡Última!».</string>
+    <string name="how_4">Cada mano tiene su número: el mismo número reparte exactamente las mismas cartas.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Libreta</string>
+    <string name="album_progress">%1$d / %2$d retos</string>
+    <string name="album_locked">Se abre en el reto %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <string name="album_backs">Reversos</string>
+    <string name="album_backs_text">Cada cofre abre una tela wax nueva. Toca la que quieras.</string>
+    <string name="album_back">Reverso n.º %1$d</string>
+    <string name="album_back_locked">Reverso n.º %1$d, aún cerrado</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d reto ganado más allá del torneo</item>
+        <item quantity="other">%1$d retos ganados más allá del torneo</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

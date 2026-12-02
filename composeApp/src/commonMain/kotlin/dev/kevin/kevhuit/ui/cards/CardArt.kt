@@ -24,10 +24,14 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Ce qu'il faut pour écrire sur une carte : le mesureur de texte et la police des valeurs. */
+/**
+ * Ce qu'il faut pour écrire sur une carte : le mesureur de texte, la police des valeurs et les valeurs
+ * écrites dans la langue en cours ([indices], « V » ou « J » pour le valet).
+ */
 class CardInk(
     val measurer: TextMeasurer,
     val style: TextStyle,
+    val indices: Map<Rank, String>,
 )
 
 /**
@@ -48,7 +52,7 @@ fun DrawScope.drawCardFace(
     val corner = w * CORNER_TEXT
     val text =
         ink.measurer.measure(
-            card.rank.short,
+            ink.indices[card.rank] ?: card.rank.short,
             ink.style.copy(color = colors.dark, fontSize = corner.toSp()),
         )
     val pad = w * PAD
