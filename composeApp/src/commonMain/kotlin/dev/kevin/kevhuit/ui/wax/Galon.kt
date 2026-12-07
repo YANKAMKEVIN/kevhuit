@@ -25,7 +25,7 @@ fun Modifier.galon(
         val path = pinked(size, tooth)
         val line = Dimens.stitch.toPx()
         val dash = PathEffect.dashPathEffect(floatArrayOf(line * DASH_ON, line * DASH_OFF))
-        val inset = tooth + line * 2
+        val inset = tooth + line
         onDrawBehind {
             drawPath(path, color)
             drawLine(stitch, Offset(tooth, inset), Offset(size.width - tooth, inset), line, pathEffect = dash)

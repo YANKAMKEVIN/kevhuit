@@ -176,6 +176,7 @@ private fun WinButtons(
                 Modifier.testTag("victoire-accueil"),
                 ButtonStyle.GHOST,
                 small = true,
+                ink = MaquisColors.Paper,
             )
         }
     }

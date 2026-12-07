@@ -25,7 +25,7 @@ object Dimens {
     val iconButton = 48.dp
     val toolButton = 52.dp
     val icon = 24.dp
-    val fanCard = 56.dp
+    val fanCard = 64.dp
     val misprint = 3.dp
     val border = 2.dp
     val contentMaxWidth = 520.dp
@@ -47,6 +47,7 @@ object Dimens {
 
     /** Galon des consignes : hauteur des dents, couture ; lisière du haut des écrans. */
     val tooth = 4.dp
+    val stripInset = 6.dp
     val stitch = 1.5.dp
     val selvedge = 7.dp
 
@@ -65,7 +66,7 @@ object Dimens {
     val stamp = 64.dp
     val progressBar = 14.dp
     val hand = 54.dp
-    val messageStrip = 56.dp
+    val messageStrip = 60.dp
     val toolWidth = 76.dp
     val mascotSmall = 96.dp
     val titleOutline = 6.dp

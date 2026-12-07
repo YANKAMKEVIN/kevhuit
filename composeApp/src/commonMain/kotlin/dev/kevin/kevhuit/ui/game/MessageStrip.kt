@@ -75,7 +75,7 @@ fun MessageStrip(
 ) {
     val message = messageFor(state)
     Box(
-        modifier.fillMaxWidth().height(Dimens.messageStrip).padding(vertical = Spacing.xxs),
+        modifier.fillMaxWidth().height(Dimens.messageStrip),
         contentAlignment = Alignment.Center,
     ) {
         if (message != null) {
@@ -83,7 +83,7 @@ fun MessageStrip(
                 Modifier
                     .fillMaxSize()
                     .galon(message.tone.band, message.tone.stitch)
-                    .padding(horizontal = Spacing.l, vertical = Spacing.s)
+                    .padding(horizontal = Spacing.l, vertical = Dimens.stripInset)
                     .testTag("conseil")
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
