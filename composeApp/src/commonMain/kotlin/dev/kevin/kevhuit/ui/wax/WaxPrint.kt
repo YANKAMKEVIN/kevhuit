@@ -47,11 +47,11 @@ enum class Imprime(
     /** Le tapis de jeu, fond de tous les écrans : un wax clair, doré, qui laisse le texte se lire. */
     TAPIS(
         ground = MaquisColors.Mat,
-        ring = Color(0xFFF0CD7C),
-        heart = Color(0xFFDCD8B0),
-        dot = Color(0xFFE5C3B4),
-        seed = Color(0xFFE9D2B8),
-        tile = 76.dp,
+        ring = Color(0xFFF1D594),
+        heart = Color(0xFFE2DCB6),
+        dot = Color(0xFFE8CCBC),
+        seed = Color(0xFFECD7BD),
+        tile = 84.dp,
     ),
 
     /** Le dos des cartes-boutons : wax violet, or et vert, serré. */
