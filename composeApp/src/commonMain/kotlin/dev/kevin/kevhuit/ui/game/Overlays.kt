@@ -90,7 +90,12 @@ private fun CenterPanel(
 
 @Composable
 private fun Title(text: String) {
-    Text(text, style = MaquisTheme.type.title, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().semantics { heading() })
+    Text(
+        text,
+        style = MaquisTheme.type.title.copy(color = MaquisColors.Action),
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().semantics { heading() },
+    )
 }
 
 @Composable

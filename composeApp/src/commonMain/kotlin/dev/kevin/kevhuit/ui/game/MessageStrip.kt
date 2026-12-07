@@ -1,21 +1,18 @@
 package dev.kevin.kevhuit.ui.game
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -23,6 +20,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import dev.kevin.kevhuit.domain.campaign.Campaign
 import dev.kevin.kevhuit.domain.model.Rule
 import dev.kevin.kevhuit.game.GameUiState
@@ -44,14 +42,18 @@ import dev.kevin.kevhuit.ui.theme.Dimens
 import dev.kevin.kevhuit.ui.theme.MaquisColors
 import dev.kevin.kevhuit.ui.theme.MaquisTheme
 import dev.kevin.kevhuit.ui.theme.Spacing
+import dev.kevin.kevhuit.ui.wax.galon
 import org.jetbrains.compose.resources.stringResource
 
+/** Le ton d'une consigne : la couleur du galon, celle du texte et de sa couture. */
 private enum class Tone(
-    val border: Color,
+    val band: Color,
+    val text: Color,
+    val stitch: Color,
 ) {
-    INFO(MaquisColors.SandLine),
-    ADVICE(MaquisColors.Sun),
-    WARNING(MaquisColors.Danger),
+    INFO(MaquisColors.Action, MaquisColors.Paper, MaquisColors.Sun),
+    ADVICE(MaquisColors.Sun, MaquisColors.Ink, MaquisColors.ActionDeep),
+    WARNING(MaquisColors.Danger, MaquisColors.Paper, MaquisColors.Sun),
 }
 
 private class Message(
@@ -61,9 +63,10 @@ private class Message(
 )
 
 /**
- * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi le coup est refusé, l'indice demandé, la consigne du tutoriel, ce qu'il faut faire, qui
- * réfléchit, la règle qui arrive). Le ton se lit aussi à l'icône, jamais à la seule couleur du cadre.
+ * Le galon des consignes, de hauteur fixe : une bande de pagne crantée tendue d'un bord à l'autre, une
+ * seule phrase à la fois, la plus utile sur le moment (pourquoi le coup est refusé, l'indice demandé, la
+ * consigne du tutoriel, ce qu'il faut faire, qui réfléchit, la règle qui arrive). Le ton se lit à la
+ * couleur du galon et à l'icône, jamais à la seule couleur.
  */
 @Composable
 fun MessageStrip(
@@ -72,25 +75,29 @@ fun MessageStrip(
 ) {
     val message = messageFor(state)
     Box(
-        modifier.fillMaxWidth().height(Dimens.messageStrip).padding(horizontal = Spacing.m, vertical = Spacing.xxs),
+        modifier.fillMaxWidth().height(Dimens.messageStrip).padding(vertical = Spacing.xxs),
         contentAlignment = Alignment.Center,
     ) {
         if (message != null) {
             Row(
                 Modifier
-                    .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(MaquisColors.Paper)
-                    .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
-                    .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
+                    .fillMaxSize()
+                    .galon(message.tone.band, message.tone.stitch)
+                    .padding(horizontal = Spacing.l, vertical = Spacing.s)
                     .testTag("conseil")
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = MaquisColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = message.tone.text, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = MaquisTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(
+                    message.text,
+                    style = MaquisTheme.type.bodyStrong.copy(color = message.tone.text, lineHeight = STRIP_LINE),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -140,3 +147,5 @@ private fun turnText(state: GameUiState): String {
         stringResource(Res.string.status_turn, suit, rank)
     }
 }
+
+private val STRIP_LINE = 18.sp

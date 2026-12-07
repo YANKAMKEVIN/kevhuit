@@ -3,6 +3,7 @@ package dev.kevin.kevhuit.ui.game
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -39,6 +40,8 @@ class TablePaint(
     val back: Int,
     /** Animations en cours d'image (faux pendant les parcours automatisés). */
     val animated: Boolean,
+    /** Le wax du tapis de jeu (carreau imprimé une fois, répété). */
+    val mat: Brush,
 )
 
 /** Toute la table à l'instant [t] : natte, adversaires, pioche et défausse, main, cartes en vol, effets. */
@@ -49,7 +52,7 @@ fun DrawScope.drawTable(
     t: Long,
     paint: TablePaint,
 ) {
-    drawMat()
+    drawMat(paint.mat)
     val flying = scene.inFlight(t)
     drawSeats(g, state, flying, t, paint)
     drawDirection(g, state)
@@ -77,21 +80,14 @@ private fun scaleAt(
     spot: Spot,
 ): Float = if (spot is Spot.Hand && g.relative(spot.seat) != 0) OPPONENT_CARD else 1f
 
-/** La natte de raphia : un fond tressé, bordé de bois. */
-private fun DrawScope.drawMat() {
+/** Le tapis de jeu : un coupon de wax bordé de sa lisière violette et d'un filet d'or. */
+private fun DrawScope.drawMat(wax: Brush) {
     val radius = CornerRadius(size.minDimension * MAT_RADIUS)
-    drawRoundRect(MaquisColors.Wood, Offset.Zero, size, radius)
+    drawRoundRect(MaquisColors.Action, Offset.Zero, size, radius)
     val rim = size.minDimension * MAT_RIM
-    drawRoundRect(MaquisColors.Mat, Offset(rim, rim), Size(size.width - 2 * rim, size.height - 2 * rim), radius)
-    val step = size.minDimension * WEAVE
-    var y = rim + step
-    var row = 0
-    while (y < size.height - rim) {
-        val dash = PathEffect.dashPathEffect(floatArrayOf(step * 2, step), if (row % 2 == 0) 0f else step * 1.5f)
-        drawLine(MaquisColors.MatWeave, Offset(rim, y), Offset(size.width - rim, y), step * WEAVE_LINE, pathEffect = dash)
-        y += step
-        row++
-    }
+    drawRoundRect(MaquisColors.Sun, Offset(rim, rim), Size(size.width - 2 * rim, size.height - 2 * rim), radius)
+    val inner = rim * MAT_GOLD
+    drawRoundRect(wax, Offset(inner, inner), Size(size.width - 2 * inner, size.height - 2 * inner), radius)
 }
 
 /** Les adversaires (et le partenaire à deux), en haut : portrait, nom, cartes en main, tour et réflexion. */
@@ -270,8 +266,7 @@ val Pt.offset: Offset get() = Offset(x, y)
 const val OPPONENT_CARD = 0.45f
 private const val MAT_RADIUS = 0.06f
 private const val MAT_RIM = 0.018f
-private const val WEAVE = 0.035f
-private const val WEAVE_LINE = 0.35f
+private const val MAT_GOLD = 1.4f
 private const val TURN_RING = 1.14f
 private const val TURN_WIDTH = 0.12f
 private const val FAN_CARD = 0.36f

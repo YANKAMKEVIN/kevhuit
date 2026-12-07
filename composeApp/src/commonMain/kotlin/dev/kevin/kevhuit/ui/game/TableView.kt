@@ -43,6 +43,8 @@ import dev.kevin.kevhuit.ui.text.pileLabel
 import dev.kevin.kevhuit.ui.text.stateText
 import dev.kevin.kevhuit.ui.theme.Dimens
 import dev.kevin.kevhuit.ui.theme.MaquisTheme
+import dev.kevin.kevhuit.ui.wax.Imprime
+import dev.kevin.kevhuit.ui.wax.rememberWax
 import kotlin.math.roundToInt
 import dev.kevin.kevhuit.scene.Box as Area
 
@@ -87,6 +89,7 @@ fun TableView(
     val labels = tableLabels(state)
     val type = MaquisTheme.type
     val indices = cardIndices()
+    val mat = rememberWax(Imprime.TAPIS)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val minTarget = with(density) { Dimens.minTarget.toPx() }
@@ -100,7 +103,7 @@ fun TableView(
                     minTarget,
                 )
             }
-        val paint = TablePaint(CardInk(measurer, type.number, indices), labels, back, animated)
+        val paint = TablePaint(CardInk(measurer, type.number, indices), labels, back, animated, mat)
         Canvas(Modifier.fillMaxSize().testTag("table")) { drawTable(g, state, scene, frame, paint) }
         Targets(g, state, onEvent)
         val pointed = pointerArea(g, state)
