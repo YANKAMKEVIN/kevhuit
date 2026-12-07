@@ -8,21 +8,22 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevhuit.resources.Res
-import dev.kevin.kevhuit.resources.fredoka_bold
-import dev.kevin.kevhuit.resources.fredoka_semibold
 import dev.kevin.kevhuit.resources.nunito_bold
 import dev.kevin.kevhuit.resources.nunito_extrabold
 import dev.kevin.kevhuit.resources.nunito_regular
+import dev.kevin.kevhuit.resources.shrikhand_regular
 import dev.kevin.kit.ui.i18n.scriptAware
 import org.jetbrains.compose.resources.Font
 
 /**
- * Typographie : Fredoka, ronde et grasse, pour les titres, les boutons et les chiffres ;
- * Nunito pour le texte. Échelle courte : six tailles.
+ * Typographie : Shrikhand (SIL OFL, embarquée), le lettrage gras et penché des enseignes peintes et des
+ * lisières de pagne, pour le nom du jeu, les titres, les boutons et les chiffres ; Nunito pour le texte.
+ * Shrikhand n'a qu'une graisse : ses styles restent en poids normal (jamais de gras simulé). Échelle
+ * courte : six tailles.
  */
 @Immutable
 data class MaquisTypography(
-    /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
+    /** Nom du jeu et titres d'émotion (victoire) : grands, penchés, imprimés en deux passes. */
     val display: TextStyle,
     val title: TextStyle,
     val heading: TextStyle,
@@ -36,46 +37,42 @@ data class MaquisTypography(
 
 @Composable
 fun maquisTypography(): MaquisTypography {
-    val roundLatin =
-        FontFamily(
-            Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
-            Font(Res.font.fredoka_bold, FontWeight.Bold),
-        )
+    val paintedLatin = FontFamily(Font(Res.font.shrikhand_regular, FontWeight.Normal))
     val sansLatin =
         FontFamily(
             Font(Res.font.nunito_regular, FontWeight.Normal),
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    val round = scriptAware(roundLatin)
+    val painted = scriptAware(paintedLatin)
     val sans = scriptAware(sansLatin)
     return MaquisTypography(
         display =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 40.sp,
-                lineHeight = 44.sp,
-                color = MaquisColors.Sun,
+                fontFamily = painted,
+                fontWeight = FontWeight.Normal,
+                fontSize = 44.sp,
+                lineHeight = 46.sp,
+                color = MaquisColors.Action,
             ),
         title =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
+                fontFamily = painted,
+                fontWeight = FontWeight.Normal,
+                fontSize = 26.sp,
                 lineHeight = 32.sp,
                 color = MaquisColors.Ink,
             ),
         heading =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
+                fontFamily = painted,
+                fontWeight = FontWeight.Normal,
+                fontSize = 19.sp,
                 lineHeight = 24.sp,
                 color = MaquisColors.Ink,
             ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = MaquisColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaquisColors.Ink),
+        button = TextStyle(fontFamily = painted, fontWeight = FontWeight.Normal, fontSize = 20.sp, color = MaquisColors.Paper),
+        number = TextStyle(fontFamily = painted, fontWeight = FontWeight.Normal, fontSize = 20.sp, color = MaquisColors.Ink),
         body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = MaquisColors.Ink),
         bodyStrong =
             TextStyle(
