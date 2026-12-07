@@ -4,32 +4,35 @@ import androidx.compose.ui.graphics.Color
 import dev.kevin.kevhuit.domain.model.Suit
 
 /**
- * Palette du maquis : fond crème, encre brune, natte de raphia sous les cartes. Une seule couleur
- * d'action, le violet du bissap, qu'aucune enseigne n'utilise. Les quatre enseignes restent distinctes
- * pour les trois daltonismes (vérifié par les tests) et portent chacune son symbole.
+ * Palette du wax : le tapis de jeu est un pagne imprimé (fond crème doré, motifs or, vert et violet),
+ * les boutons sont des dos de cartes en wax violet, les fenêtres des faces de cartes crème. Encre brune
+ * pour le texte. Une seule couleur d'action, le violet du pagne, qu'aucune enseigne n'utilise. Les quatre
+ * enseignes restent distinctes pour les trois daltonismes (vérifié par les tests) et portent chacune
+ * son symbole.
  */
 object MaquisColors {
-    val Sand = Color(0xFFFBF1DE)
-    val SandDeep = Color(0xFFF3E2C4)
-    val SandLine = Color(0xFFDFC59A)
-    val Paper = Color(0xFFFFFBF3)
+    val Sand = Color(0xFFF6E3BA)
+    val SandDeep = Color(0xFFEED7A6)
+    val SandLine = Color(0xFFD9B97A)
+    val Paper = Color(0xFFFFF6E0)
     val Ink = Color(0xFF4A2B1A)
     val InkSoft = Color(0xFF6B4E3A)
     val InkFaint = Color(0x666B4E3A)
-    val Action = Color(0xFF7E3AA0)
-    val ActionLight = Color(0xFFA564C4)
-    val ActionDeep = Color(0xFF5A2675)
-    val Sun = Color(0xFFFFC53D)
-    val SunDeep = Color(0xFFD98A0B)
+    val Action = Color(0xFF6A2C91)
+    val ActionLight = Color(0xFF8A4BB0)
+    val ActionDeep = Color(0xFF4A1D66)
+    val Sun = Color(0xFFF4B41A)
+    val SunDeep = Color(0xFFC98A06)
     val Danger = Color(0xFFB8321F)
     val White = Color(0xFFFFFFFF)
     val Shadow = Color(0x33301808)
     val Scrim = Color(0xB82A1608)
 
-    /** La natte de raphia sur laquelle on joue, et le bois de la table. */
-    val Mat = Color(0xFFEBCB92)
-    val MatWeave = Color(0xFFD9B272)
-    val Wood = Color(0xFFA9713E)
+    /** Le vert du wax : deuxième couleur des motifs, jamais seule pour dire quelque chose. */
+    val Leaf = Color(0xFF12805C)
+
+    /** Le tapis de jeu en wax sur lequel on joue (le fond du pagne). */
+    val Mat = Color(0xFFF6E3BA)
 
     /** Face et tranche des cartes. */
     val CardFace = Color(0xFFFFFDF7)
