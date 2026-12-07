@@ -27,6 +27,7 @@
 
     <!-- Barre de partie -->
     <string name="game_challenge">挑战 %1$d</string>
+    <string name="verb_deal">发牌</string>
     <string name="game_daily">每日挑战</string>
     <string name="game_free">自由对局</string>
     <string name="game_duo">双人</string>

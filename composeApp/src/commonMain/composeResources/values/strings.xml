@@ -31,6 +31,8 @@
 
     <!-- Barre de partie -->
     <string name="game_challenge">Défi %1$d</string>
+    <!-- Le verbe du bouton d'action : on donne les cartes (le défi suit, dessous). -->
+    <string name="verb_deal">Donner</string>
     <string name="game_daily">Défi du jour</string>
     <string name="game_free">Partie libre</string>
     <string name="game_duo">À deux</string>

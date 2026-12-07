@@ -30,6 +30,7 @@
 
     <!-- Barre de partie -->
     <string name="game_challenge">Desafio %1$d</string>
+    <string name="verb_deal">Distribuir</string>
     <string name="game_daily">Desafio do dia</string>
     <string name="game_free">Partida livre</string>
     <string name="game_duo">Dois jogadores</string>

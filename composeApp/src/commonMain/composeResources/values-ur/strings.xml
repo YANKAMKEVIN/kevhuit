@@ -30,6 +30,7 @@
 
     <!-- Barre de partie -->
     <string name="game_challenge">چیلنج %1$d</string>
+    <string name="verb_deal">بانٹیں</string>
     <string name="game_daily">آج کا چیلنج</string>
     <string name="game_free">کھلی بازی</string>
     <string name="game_duo">دو کھلاڑی</string>
