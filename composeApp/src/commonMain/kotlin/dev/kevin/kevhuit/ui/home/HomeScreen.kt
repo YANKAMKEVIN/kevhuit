@@ -100,14 +100,14 @@ fun HomeScreenContent(
                     Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.l),
                     verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
                 ) {
-                    Box(Modifier.fillMaxWidth()) {
-                        Eventail(min(Dimens.fanCard, screen * FAN_SHARE), Modifier.align(Alignment.CenterEnd).padding(end = Spacing.l))
-                        PaintedTitle(stringResource(Res.string.app_title), Modifier.align(Alignment.CenterStart))
+                    PaintedTitle(stringResource(Res.string.app_title))
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Eventail(
+                            min(Dimens.fanCard, screen * FAN_SHARE),
+                            Modifier.align(Alignment.CenterEnd).padding(end = Spacing.xl),
+                        )
+                        Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                     }
-                    Mascot(
-                        Mood.HAPPY,
-                        Modifier.align(Alignment.CenterHorizontally).size(min(Dimens.mascot, screen * MASCOT_SHARE)),
-                    )
                     Journey(state, Modifier.align(Alignment.CenterHorizontally))
                 }
             }
@@ -283,6 +283,6 @@ private fun ModeIcon(
 
 private const val BUTTON_AT = 0.72f
 private const val MASCOT_SHARE = 0.18f
-private const val FAN_SHARE = 0.07f
+private const val FAN_SHARE = 0.08f
 private const val TITLE_TILT = -4f
 private const val PLAY_GROW = 0.05f
