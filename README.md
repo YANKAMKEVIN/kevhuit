@@ -34,6 +34,26 @@ Contenu :
 
 Margo, le margouillat des murs de la cour, est la mascotte : il réagit aux victoires et aux échecs.
 
+## L'habillage : dos de cartes en wax
+
+L'interface est faite de ce qui est sur la table : un tapis de pagne wax et un jeu de cartes.
+
+- **Matière** : le wax, imprimé en code (anneaux de puits, graines, pois) dans un carreau dessiné une
+  fois puis répété (`ui/wax/`). Wax clair et doré pour le tapis de tous les écrans, bordé en haut de sa
+  lisière violette ; wax violet, or et vert pour les dos de cartes.
+- **Lettrage** : Shrikhand (SIL OFL, embarquée avec sa licence dans `composeResources/files/licences/`)
+  pour le nom du jeu, les titres, les boutons et les chiffres ; Nunito pour le texte.
+- **Boutons** : l'action est un paquet de cartes dos en l'air, le mot en crème dans un cartouche ; le
+  secondaire, une carte face visible (un 8 et son symbole aux coins) ; les boutons à icône et les outils
+  de la partie, des cartes dos en l'air avec un médaillon. Les fenêtres sont des faces de cartes et les
+  consignes en partie un galon de pagne cranté dont la couleur (et l'icône) dit le ton.
+- **Verbe** : « Donner » (les cartes) lance le défi suivant.
+- **Mouvement** : à l'accueil, l'éventail de cartes derrière le nom du jeu s'ouvre et se referme de
+  quelques degrés (rotation de calques seulement, coupé quand les animations le sont). La partie ne
+  porte aucun décor animé.
+
+Palette : `#6A2C91` violet, `#F4B41A` or, `#12805C` vert, `#FFF6E0` crème.
+
 ## Architecture
 
 Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Android et iOS.
@@ -59,7 +79,7 @@ le défi du jour sont vérifiés gagnables dans les tests (joués par le conseil
 ./gradlew ktlintCheck detekt                       # style et analyse
 ./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, donne, IA, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
-./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
+./gradlew :composeApp:desktopTest                  # présentation, palette, habillage, parcours, captures (build/reports/captures/)
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau
 ./gradlew :androidApp:assembleDebug                # APK de développement
 python3 outils/sons.py                             # régénère la banque de sons (synthèse, déterministe)
@@ -83,5 +103,5 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône, cartes, dos et illustrations créés
+Polices Shrikhand et Nunito (SIL Open Font License). Sons, musique, icône, cartes, dos et illustrations créés
 pour le jeu, par synthèse et dessin en code.
