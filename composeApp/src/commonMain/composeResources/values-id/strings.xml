@@ -27,6 +27,7 @@
 
     <!-- Barre de partie -->
     <string name="game_challenge">Tantangan %1$d</string>
+    <string name="verb_deal">Bagikan</string>
     <string name="game_daily">Tantangan harian</string>
     <string name="game_free">Permainan bebas</string>
     <string name="game_duo">Berdua</string>

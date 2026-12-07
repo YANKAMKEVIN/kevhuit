@@ -42,6 +42,7 @@
 
     <!-- Barre de partie -->
     <string name="game_challenge">التحدي %1$d</string>
+    <string name="verb_deal">وزّع</string>
     <string name="game_daily">تحدي اليوم</string>
     <string name="game_free">لعبة حرّة</string>
     <string name="game_duo">لاعبان</string>

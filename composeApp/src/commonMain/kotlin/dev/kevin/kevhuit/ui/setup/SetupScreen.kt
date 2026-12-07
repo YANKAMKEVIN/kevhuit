@@ -48,11 +48,11 @@ import dev.kevin.kevhuit.resources.setup_rules
 import dev.kevin.kevhuit.resources.setup_score
 import dev.kevin.kevhuit.ui.components.AppButton
 import dev.kevin.kevhuit.ui.components.ButtonStyle
+import dev.kevin.kevhuit.ui.components.CardIconButton
 import dev.kevin.kevhuit.ui.components.MaquisIcons
 import dev.kevin.kevhuit.ui.components.MenuScaffold
 import dev.kevin.kevhuit.ui.components.Panel
 import dev.kevin.kevhuit.ui.components.Portrait
-import dev.kevin.kevhuit.ui.components.RoundIconButton
 import dev.kevin.kevhuit.ui.text.blurb
 import dev.kevin.kevhuit.ui.text.label
 import dev.kevin.kevhuit.ui.text.text
@@ -196,14 +196,14 @@ private fun HandRow(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Text(stringResource(Res.string.setup_hand, size), style = MaquisTheme.type.bodyStrong, modifier = Modifier.weight(1f))
-        RoundIconButton(
+        CardIconButton(
             MaquisIcons.Minus,
             stringResource(Res.string.setup_hand_less),
             { onEvent(SetupEvent.HandMinus) },
             Modifier.testTag("main-moins"),
             enabled = size > TableSetup.MIN_HAND,
         )
-        RoundIconButton(
+        CardIconButton(
             MaquisIcons.Plus,
             stringResource(Res.string.setup_hand_more),
             { onEvent(SetupEvent.HandPlus) },

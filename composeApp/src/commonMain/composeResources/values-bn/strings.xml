@@ -30,6 +30,7 @@
 
     <!-- Barre de partie -->
     <string name="game_challenge">চ্যালেঞ্জ %1$d</string>
+    <string name="verb_deal">বাঁটুন</string>
     <string name="game_daily">আজকের চ্যালেঞ্জ</string>
     <string name="game_free">মুক্ত খেলা</string>
     <string name="game_duo">দুজনে</string>

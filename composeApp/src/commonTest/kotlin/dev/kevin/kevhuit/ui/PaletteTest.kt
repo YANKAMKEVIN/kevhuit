@@ -5,6 +5,7 @@ import dev.kevin.kevhuit.domain.model.Suit
 import dev.kevin.kevhuit.ui.theme.MaquisColors
 import dev.kevin.kevhuit.ui.theme.colors
 import dev.kevin.kevhuit.ui.theme.edge
+import dev.kevin.kevhuit.ui.wax.Imprime
 import kotlin.math.cbrt
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -65,7 +66,14 @@ class PaletteTest {
                 "encre douce sur sable fonce" to (MaquisColors.InkSoft to MaquisColors.SandDeep),
                 "blanc sur son contour de bouton" to (MaquisColors.White to MaquisColors.ActionDeep),
                 "blanc sur le voile" to (MaquisColors.White to Color(0xFF2A1608)),
-                "encre sur la natte" to (MaquisColors.Ink to MaquisColors.Mat),
+                "encre sur le tapis" to (MaquisColors.Ink to MaquisColors.Mat),
+                "creme sur le dos de carte" to (MaquisColors.Paper to MaquisColors.Action),
+                "creme sur le cartouche" to (MaquisColors.Paper to MaquisColors.ActionDeep),
+                "or sur le cartouche" to (MaquisColors.Sun to MaquisColors.ActionDeep),
+                "creme sur le galon violet" to (MaquisColors.Paper to MaquisColors.Action),
+                "encre sur le galon d'or" to (MaquisColors.Ink to MaquisColors.Sun),
+                "creme sur le galon rouge" to (MaquisColors.Paper to MaquisColors.Danger),
+                "violet du titre sur la face de carte" to (MaquisColors.Action to MaquisColors.Paper),
                 "blanc sur la bulle d'annonce" to (MaquisColors.White to MaquisColors.Action),
                 "blanc sur la pastille de penalite" to (MaquisColors.White to MaquisColors.Danger),
                 "blanc sur la bulle de passe" to (MaquisColors.White to MaquisColors.InkSoft),
@@ -73,6 +81,23 @@ class PaletteTest {
         pairs.forEach { (name, colors) ->
             val ratio = contrast(colors.first, colors.second)
             assertTrue(ratio >= TEXT_CONTRAST, "$name : $ratio")
+        }
+    }
+
+    @Test
+    fun `le texte pose sur le tapis de wax se lit sur chaque couleur du motif`() {
+        Imprime.TAPIS.darkest.forEach { under ->
+            assertTrue(contrast(MaquisColors.Ink, under) >= TEXT_CONTRAST, "encre sur $under")
+            assertTrue(contrast(MaquisColors.InkSoft, under) >= TEXT_CONTRAST, "encre douce sur $under")
+            assertTrue(contrast(MaquisColors.Action, under) >= TEXT_CONTRAST, "titre violet sur $under")
+        }
+    }
+
+    @Test
+    fun `le motif du dos de carte se detache de son fond violet`() {
+        val back = Imprime.DOS
+        listOf(back.ring, back.heart, back.dot).forEach { motif ->
+            assertTrue(contrast(motif, back.ground) >= MOTIF_CONTRAST, "motif $motif sur le violet")
         }
     }
 
@@ -110,6 +135,9 @@ class PaletteTest {
     private companion object {
         const val TEXT_CONTRAST = 4.5
         const val SYMBOL_CONTRAST = 3.0
+
+        /** Un motif de wax se voit sur son fond sans crier : un écart net, pas un texte. */
+        const val MOTIF_CONTRAST = 1.5
 
         /** Écart de couleur (ΔE 1976) en dessous duquel deux teintes se confondent d'un coup d'œil. */
         const val MIN_DISTANCE = 12.0

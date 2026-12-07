@@ -6,6 +6,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,6 +45,7 @@ import dev.kevin.kevhuit.resources.game_challenge
 import dev.kevin.kevhuit.resources.pause_home
 import dev.kevin.kevhuit.resources.stars
 import dev.kevin.kevhuit.resources.streak
+import dev.kevin.kevhuit.resources.verb_deal
 import dev.kevin.kevhuit.resources.win_chest_open
 import dev.kevin.kevhuit.resources.win_continue
 import dev.kevin.kevhuit.resources.win_duo
@@ -62,7 +64,6 @@ import dev.kevin.kevhuit.ui.components.Mascot
 import dev.kevin.kevhuit.ui.components.Mood
 import dev.kevin.kevhuit.ui.components.OutlinedText
 import dev.kevin.kevhuit.ui.components.Panel
-import dev.kevin.kevhuit.ui.components.ProgressPill
 import dev.kevin.kevhuit.ui.text.label
 import dev.kevin.kevhuit.ui.text.stageName
 import dev.kevin.kevhuit.ui.text.victoryTitle
@@ -70,6 +71,7 @@ import dev.kevin.kevhuit.ui.theme.Dimens
 import dev.kevin.kevhuit.ui.theme.MaquisColors
 import dev.kevin.kevhuit.ui.theme.MaquisTheme
 import dev.kevin.kevhuit.ui.theme.Spacing
+import dev.kevin.kevhuit.ui.wax.Talon
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -118,9 +120,9 @@ fun WinOverlay(
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
                     MaquisTheme.type.display,
-                    MaquisColors.Ink,
+                    MaquisColors.ActionDeep,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(MaquisColors.White, MaquisColors.Sun)),
+                    fill = Brush.verticalGradient(listOf(MaquisColors.Paper, MaquisColors.Sun)),
                     outlineWidth = Dimens.titleOutline,
                 )
                 Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
@@ -158,13 +160,14 @@ private fun WinButtons(
     ) {
         AppButton(
             when (mode) {
-                is GameMode.Challenge -> stringResource(Res.string.game_challenge, mode.number + 1)
+                is GameMode.Challenge -> stringResource(Res.string.verb_deal)
                 is GameMode.Daily -> stringResource(Res.string.win_continue)
                 is GameMode.Table -> stringResource(Res.string.win_new_deal)
             },
             { onEvent(GameEvent.NextClicked) },
             Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
             ButtonStyle.PRIMARY,
+            detail = (mode as? GameMode.Challenge)?.let { stringResource(Res.string.game_challenge, it.number + 1) },
         )
         if (mode !is GameMode.Daily) {
             AppButton(
@@ -173,6 +176,7 @@ private fun WinButtons(
                 Modifier.testTag("victoire-accueil"),
                 ButtonStyle.GHOST,
                 small = true,
+                ink = MaquisColors.Paper,
             )
         }
     }
@@ -213,7 +217,7 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 
 /** Ce que la victoire rapporte : la phrase sur la performance, puis la prochaine récompense, toujours visible. */
 @Composable
-private fun Rewards(overlay: Overlay.Won) {
+private fun ColumnScope.Rewards(overlay: Overlay.Won) {
     Text(
         when {
             overlay.stars == MAX_STARS -> stringResource(Res.string.win_praise_3, overlay.turns)
@@ -234,7 +238,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            Talon(Campaign.STAGE - overlay.toChest, Campaign.STAGE, Modifier.align(Alignment.CenterHorizontally))
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = MaquisTheme.type.label,

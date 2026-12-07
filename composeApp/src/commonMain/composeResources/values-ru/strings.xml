@@ -36,6 +36,7 @@
 
     <!-- Barre de partie -->
     <string name="game_challenge">Испытание %1$d</string>
+    <string name="verb_deal">Сдать</string>
     <string name="game_daily">Испытание дня</string>
     <string name="game_free">Свободная игра</string>
     <string name="game_duo">Вдвоём</string>

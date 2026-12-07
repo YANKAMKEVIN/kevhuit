@@ -42,9 +42,9 @@ import dev.kevin.kevhuit.resources.tool_announced
 import dev.kevin.kevhuit.resources.tool_hint
 import dev.kevin.kevhuit.resources.tool_pass
 import dev.kevin.kevhuit.resources.tool_restart
+import dev.kevin.kevhuit.ui.components.CardIconButton
 import dev.kevin.kevhuit.ui.components.GhostHand
 import dev.kevin.kevhuit.ui.components.MaquisIcons
-import dev.kevin.kevhuit.ui.components.RoundIconButton
 import dev.kevin.kevhuit.ui.components.pulse
 import dev.kevin.kevhuit.ui.text.stageName
 import dev.kevin.kevhuit.ui.theme.Dimens
@@ -54,14 +54,14 @@ import dev.kevin.kevhuit.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, la donne au centre, recommencer à droite. */
+/** Barre du haut : la carte pause à gauche, la donne au centre (titre peint), la carte recommencer à droite. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
-        RoundIconButton(
+        CardIconButton(
             MaquisIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
@@ -69,10 +69,10 @@ fun GameTopBar(
         )
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
             val (title, subtitle) = titles(state)
-            Text(title, style = MaquisTheme.type.heading, modifier = Modifier.semantics { heading() })
-            Text(subtitle, style = MaquisTheme.type.label)
+            Text(title, style = MaquisTheme.type.heading.copy(color = MaquisColors.Action), modifier = Modifier.semantics { heading() })
+            Text(subtitle, style = MaquisTheme.type.label.copy(color = MaquisColors.Ink))
         }
-        RoundIconButton(
+        CardIconButton(
             MaquisIcons.Restart,
             stringResource(Res.string.tool_restart),
             { onEvent(GameEvent.RestartClicked) },
@@ -142,7 +142,7 @@ fun GameToolBar(
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre ; [selected] le remplit de soleil. */
+/** Un outil : une carte dos en l'air et son nom dessous. [urgent] la fait battre ; [selected] dore son médaillon. */
 @Composable
 private fun Tool(
     icon: ImageVector,
@@ -159,13 +159,13 @@ private fun Tool(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        RoundIconButton(
+        CardIconButton(
             icon = icon,
             contentDescription = label,
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (selected || urgent) MaquisColors.Sun else MaquisColors.Paper,
+            medallion = if (selected || urgent) MaquisColors.Sun else MaquisColors.Paper,
             modifier =
                 Modifier
                     .testTag(tag)

@@ -58,13 +58,13 @@ import dev.kevin.kevhuit.ui.cards.drawSuit
 import dev.kevin.kevhuit.ui.components.MaquisIcons
 import dev.kevin.kevhuit.ui.components.MenuScaffold
 import dev.kevin.kevhuit.ui.components.Panel
-import dev.kevin.kevhuit.ui.components.ProgressPill
 import dev.kevin.kevhuit.ui.text.stageName
 import dev.kevin.kevhuit.ui.theme.Dimens
 import dev.kevin.kevhuit.ui.theme.MaquisColors
 import dev.kevin.kevhuit.ui.theme.MaquisTheme
 import dev.kevin.kevhuit.ui.theme.Spacing
 import dev.kevin.kevhuit.ui.theme.colors
+import dev.kevin.kevhuit.ui.wax.Talon
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -126,7 +126,7 @@ private fun Stage(card: StageCard) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(stageName(card.index)), style = MaquisTheme.type.heading)
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                Talon(card.won, Campaign.STAGE)
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),

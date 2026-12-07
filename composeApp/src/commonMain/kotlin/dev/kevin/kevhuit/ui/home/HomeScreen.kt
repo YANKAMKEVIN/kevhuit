@@ -1,7 +1,9 @@
 package dev.kevin.kevhuit.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,15 +14,13 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -51,14 +51,14 @@ import dev.kevin.kevhuit.resources.settings_title
 import dev.kevin.kevhuit.resources.stars
 import dev.kevin.kevhuit.resources.streak
 import dev.kevin.kevhuit.resources.upcoming
+import dev.kevin.kevhuit.resources.verb_deal
 import dev.kevin.kevhuit.ui.components.AppButton
 import dev.kevin.kevhuit.ui.components.ButtonStyle
+import dev.kevin.kevhuit.ui.components.CardIconButton
 import dev.kevin.kevhuit.ui.components.MaquisIcons
 import dev.kevin.kevhuit.ui.components.Mascot
 import dev.kevin.kevhuit.ui.components.Mood
-import dev.kevin.kevhuit.ui.components.OutlinedText
-import dev.kevin.kevhuit.ui.components.ProgressPill
-import dev.kevin.kevhuit.ui.components.RoundIconButton
+import dev.kevin.kevhuit.ui.components.Panel
 import dev.kevin.kevhuit.ui.components.ScreenBackground
 import dev.kevin.kevhuit.ui.components.pulse
 import dev.kevin.kevhuit.ui.text.label
@@ -67,6 +67,8 @@ import dev.kevin.kevhuit.ui.theme.Dimens
 import dev.kevin.kevhuit.ui.theme.MaquisColors
 import dev.kevin.kevhuit.ui.theme.MaquisTheme
 import dev.kevin.kevhuit.ui.theme.Spacing
+import dev.kevin.kevhuit.ui.wax.Eventail
+import dev.kevin.kevhuit.ui.wax.Talon
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -78,9 +80,10 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 }
 
 /**
- * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain défi. Autour : le titre, Margo,
- * l'étape en cours, le prochain coffre et la règle qui arrive. Les autres façons de jouer (défi du jour,
- * partie libre, à deux) sont de petites icônes sous le bouton.
+ * L'accueil, posé sur le tapis de wax : le nom du jeu peint en biais à gauche, Margo devant un éventail de
+ * dos de cartes qui respire, l'étape en cours sur une face de carte (le chemin du coffre compté en cartes)
+ * et, sous le pouce, le paquet « Donner » qui lance le prochain défi. Les autres façons de jouer (défi du
+ * jour, partie libre, à deux) sont de petites cartes sous le paquet.
  */
 @Composable
 fun HomeScreenContent(
@@ -95,19 +98,17 @@ fun HomeScreenContent(
                 TopRow(state, onEvent)
                 Column(
                     Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.l),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
                 ) {
-                    OutlinedText(
-                        stringResource(Res.string.app_title),
-                        MaquisTheme.type.display,
-                        MaquisColors.Ink,
-                        Modifier.semantics { heading() },
-                        fill = Brush.verticalGradient(listOf(MaquisColors.White, MaquisColors.Sun)),
-                        outlineWidth = Dimens.logoOutline,
-                    )
-                    Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascotBig, screen * MASCOT_SHARE)))
-                    Journey(state)
+                    PaintedTitle(stringResource(Res.string.app_title))
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Eventail(
+                            min(Dimens.fanCard, screen * FAN_SHARE),
+                            Modifier.align(Alignment.CenterEnd).padding(end = Spacing.xl),
+                        )
+                        Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
+                    }
+                    Journey(state, Modifier.align(Alignment.CenterHorizontally))
                 }
             }
             Column(
@@ -117,7 +118,7 @@ fun HomeScreenContent(
             ) {
                 val beat by pulse(active = state.level == 1 && !state.inProgress)
                 AppButton(
-                    stringResource(if (state.inProgress) Res.string.home_resume else Res.string.game_challenge, state.level),
+                    stringResource(if (state.inProgress) Res.string.home_resume else Res.string.verb_deal, state.level),
                     { onEvent(HomeEvent.PlayClicked) },
                     Modifier
                         .widthIn(min = Dimens.buttonMinWidth)
@@ -127,10 +128,36 @@ fun HomeScreenContent(
                             scaleY = 1f + beat * PLAY_GROW
                         },
                     ButtonStyle.PRIMARY,
+                    detail = if (state.inProgress) null else stringResource(Res.string.game_challenge, state.level),
                 )
                 Modes(state, onEvent)
             }
         }
+    }
+}
+
+/**
+ * Le nom du jeu, peint en Shrikhand, penché, aligné à gauche : un passage d'or décalé sous le violet,
+ * comme l'impression à deux couleurs d'un wax quand les rouleaux ne tombent pas tout à fait juste.
+ */
+@Composable
+private fun PaintedTitle(
+    title: String,
+    modifier: Modifier = Modifier,
+) {
+    val type = MaquisTheme.type.display
+    Box(
+        modifier
+            .padding(start = Spacing.s, top = Spacing.xs)
+            .graphicsLayer { rotationZ = TITLE_TILT }
+            .semantics { heading() },
+    ) {
+        Text(
+            title,
+            style = type.copy(color = MaquisColors.Sun),
+            modifier = Modifier.offset(x = Dimens.misprint, y = Dimens.misprint).clearAndSetSemantics {},
+        )
+        Text(title, style = type)
     }
 }
 
@@ -141,6 +168,7 @@ private fun TopRow(
     onEvent: (HomeEvent) -> Unit,
 ) {
     val starsLabel = pluralStringResource(Res.plurals.stars, state.stars, state.stars)
+    val chip = RoundedCornerShape(Dimens.cartouche)
     Row(
         Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
@@ -148,8 +176,8 @@ private fun TopRow(
     ) {
         Row(
             Modifier
-                .clip(CircleShape)
-                .background(MaquisColors.Paper)
+                .background(MaquisColors.Paper, chip)
+                .border(Dimens.faceLine, MaquisColors.CardEdge, chip)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xs)
                 .clearAndSetSemantics { contentDescription = starsLabel },
             verticalAlignment = Alignment.CenterVertically,
@@ -159,13 +187,13 @@ private fun TopRow(
             Text("${state.stars}", style = MaquisTheme.type.number)
         }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
-            RoundIconButton(
+            CardIconButton(
                 MaquisIcons.Album,
                 stringResource(Res.string.album_title),
                 { onEvent(HomeEvent.AlbumClicked) },
                 Modifier.testTag("carnet"),
             )
-            RoundIconButton(
+            CardIconButton(
                 MaquisIcons.Settings,
                 stringResource(Res.string.settings_title),
                 { onEvent(HomeEvent.SettingsClicked) },
@@ -175,35 +203,35 @@ private fun TopRow(
     }
 }
 
-/** Où en est la campagne : l'étape en cours, le chemin jusqu'au prochain coffre, la règle qui arrive. */
+/**
+ * Où en est la campagne, sur une face de carte : l'étape en cours, le chemin jusqu'au prochain coffre
+ * (une carte posée par défi gagné), la règle qui arrive.
+ */
 @Composable
-private fun Journey(state: HomeUiState) {
-    Column(
-        Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-    ) {
+private fun Journey(
+    state: HomeUiState,
+    modifier: Modifier = Modifier,
+) {
+    Panel(modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) {
         val beyond = state.level > Campaign.LEVELS
         Text(
             stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)),
             style = MaquisTheme.type.heading,
-            textAlign = TextAlign.Center,
         )
         if (!beyond) {
-            ProgressPill((Campaign.STAGE - state.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth(PILL_WIDTH))
+            Talon(Campaign.STAGE - state.toChest, Campaign.STAGE)
             Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = MaquisTheme.type.label)
         }
         state.nextRule?.let {
             Text(
                 stringResource(Res.string.upcoming, stringResource(it.label), Campaign.introducedAt(it)),
                 style = MaquisTheme.type.label,
-                textAlign = TextAlign.Center,
             )
         }
     }
 }
 
-/** Les autres façons de jouer, en petites icônes : le défi du jour (fermé au début), la partie libre, à deux. */
+/** Les autres façons de jouer, en petites cartes : le défi du jour (fermé au début), la partie libre, à deux. */
 @Composable
 private fun Modes(
     state: HomeUiState,
@@ -228,7 +256,7 @@ private fun Modes(
     }
 }
 
-/** Une petite icône de mode, son nom dessous (jamais l'icône seule). */
+/** Une petite carte de mode, son nom dessous (jamais l'icône seule). */
 @Composable
 private fun ModeIcon(
     icon: ImageVector,
@@ -242,7 +270,7 @@ private fun ModeIcon(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        RoundIconButton(icon, label, onClick, Modifier.testTag(tag), enabled = enabled, size = Dimens.modeIcon)
+        CardIconButton(icon, label, onClick, Modifier.testTag(tag), enabled = enabled, size = Dimens.modeIcon)
         Text(
             label,
             style = MaquisTheme.type.label,
@@ -254,6 +282,7 @@ private fun ModeIcon(
 }
 
 private const val BUTTON_AT = 0.72f
-private const val MASCOT_SHARE = 0.24f
-private const val PILL_WIDTH = 0.7f
+private const val MASCOT_SHARE = 0.18f
+private const val FAN_SHARE = 0.08f
+private const val TITLE_TILT = -4f
 private const val PLAY_GROW = 0.05f
